@@ -1,132 +1,318 @@
-# Scriptorium
+<div align="center">
 
-**Scriptorium** is a strictly **instruction-and-reference-only** agentic skill for authoring, organizing, and reviewing **Obsidian Markdown learning notes**. The entire repository (`SKILL.md`, `core/`, `docs/`, `skills/`, and `evaluations/`) consists purely of declarative Markdown instructions, templates, domain subtemplates, routing metadata, and manual evaluation rubrics—with **zero** executable scripts, custom validators, stored sample vaults, or pre-generated educational note bundles.
+<sup> O P E N &nbsp; S O U R C E &nbsp; · &nbsp; A G E N T &nbsp; S K I L L </sup>
+
+# S C R I P T O R I U M
+
+### Turn information into understanding.
+
+**Your AI-powered learning companion for Obsidian.**
+
+Transform complex topics, lecture PDFs, research papers and video transcripts<br>
+into self-contained notes you can actually learn from.
+
+[![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=for-the-badge&logo=obsidian&logoColor=white)](https://obsidian.md/)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-24292f?style=for-the-badge&logo=github&logoColor=white)](SKILL.md)
+[![MIT License](https://img.shields.io/badge/License-MIT-0F766E?style=for-the-badge)](LICENSE)
+
+[![Stars](https://img.shields.io/github/stars/AayushPandey2/notes-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/notes-skill/stargazers)
+[![Forks](https://img.shields.io/github/forks/AayushPandey2/notes-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/notes-skill/forks)
+[![Last commit](https://img.shields.io/github/last-commit/AayushPandey2/notes-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/notes-skill/commits/main/)
+
+[**Get started**](#-getting-started) &nbsp;·&nbsp; [Features](#-what-you-can-do) &nbsp;·&nbsp; [Commands](#-commands) &nbsp;·&nbsp; [Examples](#-try-it-yourself)
+
+<br>
+
+| 6 commands | 7 note formats | 12 presets | 21 specialized subjects |
+| :---: | :---: | :---: | :---: |
+
+</div>
 
 ---
 
-## Repository-local skills
+## ✦ A better way to learn
 
-Open the full checkout as the project or workspace so the agent can discover `scriptorium` and the six `scribe-*` skills using the paths below.
+The problem with most AI-generated notes is that they tell you **what to remember**, but rarely teach you **why it matters or how it works**.
 
-| Agent | Discovery path |
-|---|---|
-| Claude Code | `.claude/skills/` |
-| Codex and Antigravity | `.agents/skills/` |
-| Gemini CLI | `.gemini/skills/` or `.agents/skills/` |
+Scriptorium is an open-source agent skill designed to change that. Instead of simply compressing information, it guides your AI assistant to explain topics from the foundations, connect ideas, unpack mathematics, develop examples, and organize the result into native Obsidian Markdown.
 
-The discovery files forward to the canonical instructions in `SKILL.md` and `skills/`. A copied wrapper needs the surrounding checkout to resolve its references.
+> **Don't just save what you read. Understand what you save.**
 
-### Upload to Claude
+## ✦ What you can do
 
-For the six slash-menu entries in Claude Desktop Chat or Cowork, open **Plugins** and upload a plugin ZIP. For one combined Scriptorium skill, use the **Skills** upload instead. Create the corresponding ZIP from a checkout of this repository:
+<table>
+<tr>
+<td width="50%" valign="top">
+<h3>✦ Learn from first principles</h3>
+Build textbook-style notes with intuition, prerequisites, mechanisms, mathematical reasoning and common misconceptions.
+</td>
+<td width="50%" valign="top">
+<h3>✦ Turn sources into study material</h3>
+Convert lecture PDFs, syllabi, papers and other supplied references into structured notes while respecting the original material.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3>✦ Study video lectures</h3>
+Create transcript-grounded notes with clickable timestamps, clear explanations and relevant, permitted educational visuals.
+</td>
+<td valign="top">
+<h3>✦ Understand the mathematics</h3>
+Learn the meaning of equations, symbols, assumptions and derivations through worked examples and interpretation.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3>✦ Connect theory and practice</h3>
+Explore algorithms, implementation guides, analytical experiments, code examples and practical failure cases without executing educational code.
+</td>
+<td valign="top">
+<h3>✦ Master what you've learned</h3>
+Generate practice sets, interview questions, cheat sheets and mock exams, or test yourself with an interactive quiz.
+</td>
+</tr>
+<tr>
+<td valign="top">
+<h3>✦ Clear your doubts</h3>
+Ask questions about your existing notes and receive answers grounded in your own vault, with links to relevant headings.
+</td>
+<td valign="top">
+<h3>✦ Improve existing notes</h3>
+Audit notes for missing prerequisites, mathematical errors, incomplete explanations, source issues and presentation problems.
+</td>
+</tr>
+</table>
 
-```sh
+## ✦ Getting started
+
+Scriptorium is an instruction-only skill for compatible AI agents. There is no separate application, Python environment or Obsidian plugin to install.
+
+### 01 — Clone the repository
+
+```bash
+git clone https://github.com/AayushPandey2/notes-skill.git
+cd notes-skill
+```
+
+Open the entire checkout as a workspace in your preferred agent.
+
+| AI agent | Skill discovery |
+| :--- | :--- |
+| Claude Code | [`.claude/skills/`](.claude/skills/) |
+| Codex | [`.agents/skills/`](.agents/skills/) |
+| Antigravity | [`.agents/skills/`](.agents/skills/) |
+| Gemini CLI | [`.gemini/skills/`](.gemini/skills/) or `.agents/skills/` |
+| Claude Desktop / Cowork | Upload a plugin or skill ZIP |
+
+Keep the full checkout intact so that skill references resolve. If your agent does not expose slash commands, request the skill by name. Availability varies by host and version.
+
+<details>
+<summary><b>Install in Claude Desktop or Cowork</b></summary>
+
+<br>
+
+Run either of the following commands from the cloned repository:
+
+```bash
+# Plugin with all six public commands
 git archive --format=zip --output=../scriptorium-plugin.zip HEAD \
   .claude-plugin SKILL.md LICENSE router.md core docs skills
+```
 
-git archive --format=zip --prefix=scriptorium/ --output=../scriptorium-skill.zip HEAD \
+```bash
+# Single combined skill
+git archive --format=zip --prefix=scriptorium/ \
+  --output=../scriptorium-skill.zip HEAD \
   SKILL.md LICENSE router.md core docs skills
 ```
 
-These commands archive committed `HEAD` only. The plugin archive places [the manifest](.claude-plugin/plugin.json) at the root, and the skill archive uses a single `scriptorium/` folder. Both include the policies required by the canonical skills. [Claude plugin installation](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [Claude custom skill installation](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+Upload the plugin ZIP through **Plugins**, or the combined skill ZIP through **Skills**. These commands package committed files only.
 
-## 1. Public Commands (`skills/`)
+[Claude plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [Custom skill guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
-| Command | Entrypoint | What It Does | Writes to Vault? |
-|---|---|---|---|
-| `/scribe-notes` | [skills/scribe-notes/SKILL.md](skills/scribe-notes/SKILL.md) | Creates or revises notes per `artifact_policy` in [master-registry.yaml](docs/dispatch/master-registry.yaml) and the resolved `artifact_plan` (`M1`/`M2` default to conditional bundles up to 3 files; `M3`–`M7` emit single/implementation artifacts). | Yes (notes, conditional companions, inspected local assets) |
-| `/scribe-ytnotes` | [skills/scribe-ytnotes/SKILL.md](skills/scribe-ytnotes/SKILL.md) | Creates one self-contained, transcript-first note per video using conditional downloaded web visuals when helpful/permitted and clickable timestamps (no lab, no frame capture). | Yes (1 note per video + conditional local web images) |
-| `/scribe-doubt` | [skills/scribe-doubt/SKILL.md](skills/scribe-doubt/SKILL.md) | Answers questions strictly from existing vault notes with exact `[[Note Title#Heading]]` citations. | No (read-only) |
-| `/scribe-quiz` | [skills/scribe-quiz/SKILL.md](skills/scribe-quiz/SKILL.md) | Runs an interactive, one-question-per-turn recall or viva quiz grounded in existing vault notes. | No by default (optional body review note only if requested) |
-| `/scribe-audit` | [skills/scribe-audit/SKILL.md](skills/scribe-audit/SKILL.md) | Audits existing vault notes read-only across theory, math, prerequisites, lab integrity, evidence, presentation, and consistency dimensions. | No (read-only by default) |
-| `/scribe-setfolder` | [skills/scribe-setfolder/SKILL.md](skills/scribe-setfolder/SKILL.md) | Sets or inspects the default Obsidian vault and target notes folder. | Config only (`~/.scriptorium-config.json`) |
+</details>
 
-The root skill establishes the order of authority. The routing policy separates format, knowledge type, subject and practical investigation. The destination policy resolves explicit paths, environment settings and saved configuration in that order. [Root skill](SKILL.md) · [Routing policy](docs/dispatch/routing-policy.md) · [Destination policy](docs/procedures/authoring/pre-gen-gate.md)
-
----
-
-## 2. How the Authoring Workflow Operates
-
-1. **Intent & Route Resolution:** [router.md](router.md) and [routing-policy.md](docs/dispatch/routing-policy.md) select the output format (`M1`–`M7`, or `video-notes.md` for `/scribe-ytnotes`) and load only the needed files via [docs/README.md](docs/README.md), governed by the **8-stage generalized authoring lifecycle** in [runtime_pipeline.md](core/runtime_pipeline.md).
-2. **Destination & Safety Gate:** [pre-gen-gate.md](docs/procedures/authoring/pre-gen-gate.md) resolves paths without premature folder creation, preserves custom YAML/notes, and prevents accidental overwrites.
-3. **Research & Source Fidelity:** [research-engine.md](docs/procedures/sourcing/research-engine.md) and [source-fidelity.md](docs/procedures/sourcing/source-fidelity.md) ground claims with locators, respect source-only boundaries, and mark unconfirmed claims `[UNVERIFIED]`.
-4. **Self-Contained Layered Teaching, Theory Quality & Unified Math Policy:** [teaching_core.md](core/teaching_core.md) and [theory_quality_contract.md](core/theory_quality_contract.md) enforce beginner-first progression throughout chapters, prerequisite closure, separated metadata, clickable Obsidian TOC links, progressive abstraction, multi-perspective explanations, forward/reverse reasoning, ideal-to-real model progression, epistemic claim classification, and textbook-clear prose. [curriculum-discovery.md](docs/procedures/authoring/curriculum-discovery.md) and [subject-theory-profiles.md](docs/blueprints/components/subject-theory-profiles.md) provide research-driven syllabus discovery across all 21 specialized subjects plus `general`, shared internal concept records, and a misconception library. [math_gates.md](core/math_gates.md) enforces concrete-to-abstract math progression, operator-by-operator buildup, visible reasoning units, focused derivation folds, and strict bound/notation verification.
-5. **Distributed Web-Only Visuals & 4-Level Source Hierarchy:** [representations.md](docs/procedures/authoring/representations.md) enforces strict web-sourced educational image retrieval across relevant sections using a 4-level hierarchy (`supplied source` $\to$ `verified web raster` $\to$ `prose/tables/traces` $\to$ `attributed link`, disabled under `strict` source-only mode), adaptive sizing, before/image/caption/after teaching, and an absolute ban on AI/native image generation, programmatic plots, custom SVG, Mermaid, and ASCII diagrams.
-6. **Artifact Cardinality & Experimental Labs (Python Default; Opt-In Rust):** The extensible `artifact_plan` in [adaptive-engine.md](docs/procedures/authoring/adaptive-engine.md) and `artifact_policy` in [master-registry.yaml](docs/dispatch/master-registry.yaml) control bundle emission (`M1`/`M2` default to conditional bundles resolved against source constraints and user overrides; `M3`/`M4`/`M6`/`M7` emit single artifacts; `M5` emits an implementation guide without duplicating an identical lab; `/scribe-ytnotes` emits one self-contained note per video). [experimental-lab.md](docs/procedures/authoring/experimental-lab.md) and `docs/blueprints/investigations/` enforce 3-attribute experiment integrity (*Origin*, *Method*, *Verification*), non-executed static/analytical review disclosures, and strict language discipline (**Python by default** for ML labs, honoring explicitly requested stacks—**Rust is strictly opt-in and never included by default**).
-7. **Sequential Beginner Pass & Manual Review Gates:** [adversarial-theory-review.md](docs/procedures/review/adversarial-theory-review.md) and [verification-checklist.md](docs/procedures/review/verification-checklist.md) enforce Stage 6 earliest-defect beginner review, collapsed-state coherence, Gates A–J, the Strict Visual Acceptance Gate, and Critical Defect Overrides before saving, followed by post-save saved-file inspection.
-
----
-
-## 3. Output Formats, Domains, Presets & Labs (`docs/blueprints/`)
-
-- **Formats (`formats/`):**
-  - `M1` [deep-notes.md](docs/blueprints/formats/deep-notes.md) — First-principles comprehensive notes & collections
-  - `M2` [study-notes.md](docs/blueprints/formats/study-notes.md) — Source-ordered lecture/PDF/chapter study notes
-  - `M3` [quick-reference.md](docs/blueprints/formats/quick-reference.md) — Dense cheat sheets & reference cards
-  - `M4` [worked-solutions.md](docs/blueprints/formats/worked-solutions.md) — Step-by-step problem solving
-  - `M5` [implementation-guide.md](docs/blueprints/formats/implementation-guide.md) — Algorithms, systems, models & software implementation guides
-  - `M6` [assessment.md](docs/blueprints/formats/assessment.md) — Tiered active-recall practice sets
-  - `M7` [synthesis-revision.md](docs/blueprints/formats/synthesis-revision.md) — Cross-note comparisons, paper breakdowns & revision packs
-  - [video-notes.md](docs/blueprints/formats/video-notes.md) — Single-file, transcript-first notes with conditional web visuals for `/scribe-ytnotes`
-- **Knowledge-Type Subtemplates (`domains/`):** [conceptual.md](docs/blueprints/domains/conceptual.md), [mathematical.md](docs/blueprints/domains/mathematical.md), [computational.md](docs/blueprints/domains/computational.md), [scientific.md](docs/blueprints/domains/scientific.md), [empirical.md](docs/blueprints/domains/empirical.md), [historical.md](docs/blueprints/domains/historical.md).
-- **Presets (`presets/`):** `atomic-card`, `command-reference`, `comparison-guide`, `concept-map`, `flashcards`, `formula-sheet`, `lecture-order`, `mock-exam`, `paper-breakdown`, `quick-summary`, `revision-pack`, `syntax-reference`.
-- **Subject Theory & Investigation Blueprints (`subjects/` & `investigations/`):** Mapped cleanly via [subject-registry.yaml](docs/dispatch/subject-registry.yaml) across `21` specialized subject theory blueprints plus the `general` fallback (`22` registry entries total: `machine_learning`, `deep_learning`, `generative_ai`, `programming`, `algorithms`, `fullstack`, `cybersecurity`, `electrical`, `operating_systems`, `computer_architecture`, `numerical_computing`, `information_theory`, `networking`, `databases`, `devops`, `distributed_systems`, `mathematics`, `statistics`, `physics`, `chemistry`, `biology`, and `general`), with safety boundaries in [security-education.md](docs/procedures/safety/security-education.md) and [physical-lab-safety.md](docs/procedures/safety/physical-lab-safety.md).
-
----
-
-## 4. Repository File Structure
+### 02 — Choose your notes folder
 
 ```text
-scriptorium/
-├── .agents/skills.json              # Skill discovery manifest pointing to skills/
-├── SKILL.md                         # Root entrypoint & authoring rule
-├── router.md                        # Master format selector (M1–M7 & video-notes)
-├── README.md                        # Project overview, workflows & directory map
-├── LICENSE                          # MIT License
-├── skills/                          # Public slash-command entrypoints
-│   ├── scribe-notes/SKILL.md
-│   ├── scribe-ytnotes/SKILL.md
-│   ├── scribe-doubt/SKILL.md
-│   ├── scribe-quiz/SKILL.md
-│   ├── scribe-audit/SKILL.md
-│   └── scribe-setfolder/SKILL.md
-├── core/                            # Cross-command authoring & teaching rules
-│   ├── runtime_pipeline.md          # Direct-authoring workflow (no scripts)
-│   ├── teaching_core.md             # Zero-prerequisite flow, tiered concepts & voice
-│   ├── theory_quality_contract.md   # Progressive abstraction, perspectives, claim status & transfer
-│   ├── math_gates.md                # Objective-driven math profiles & formula folds
-│   ├── authoring_rules.md           # Obsidian Markdown, presentation & prose rules
-│   └── footer_widgets.md            # Vault navigation footer cues
-├── docs/                            # Selectively loaded references
-│   ├── README.md                    # Reference loading index
-│   ├── design/                      # System overview & template-module catalog
-│   ├── dispatch/                    # master-registry.yaml, subject-registry.yaml & routing-policy.md
-│   ├── properties/                  # properties-policy.md & tag-taxonomy.md
-│   ├── specs/                       # migration-notes.md
-│   ├── blueprints/                  # Formats, domains, subjects, presets, components & labs
-│   │   ├── formats/                 # M1–M7 + video-notes.md
-│   │   ├── domains/                 # 6 knowledge-type subtemplates
-│   │   ├── subjects/                # 21 domain-specific theory blueprints
-│   │   ├── presets/                 # 12 specialized output presets
-│   │   ├── components/              # Module catalog, example engineering & subject/misconception profiles
-│   │   └── investigations/          # 22 domain experimental lab templates
-│   └── procedures/                  # Conditional authoring, sourcing, safety, learning, updating & review
-│       ├── authoring/               # Adaptive planning, concept reasoning, learner model, consistency, mastery, playbooks, contracts, visuals, gate
-│       ├── sourcing/                # Research engine, claim verification, source fidelity & recommendations
-│       ├── learning/                # Spaced-retrieval & retention strategy
-│       ├── safety/                  # Security education & physical/wet-lab safety policies
-│       ├── updating/                # Revision, lifecycle & safe vault linking
-│       └── review/                  # Manual verification gate, educational editor & adversarial theory review
-└── evaluations/                     # Declarative manual scenarios, triggers, rubrics & benchmark protocol
-    ├── evals.json                   # Manual scenarios, some requiring evaluator-supplied inputs
-    ├── trigger_eval.json            # Declarative command-triggering queries
-    ├── benchmark-protocol.md        # Manual blind comparison & scoring methodology
-    └── rubrics/                     # Manual theory, practical & presentation rubrics
+/scribe-setfolder /path/to/ObsidianVault/Learning
 ```
+
+Choose a folder inside your Obsidian vault. Scriptorium remembers the destination for future requests. Direct vault writes require host permission; if unavailable, notes can be delivered as Markdown files or copyable text, depending on host capabilities.
+
+### 03 — Create your first note
+
+```text
+/scribe-notes Teach me gradient descent from first principles.
+Include intuition, mathematics, worked examples and practice questions.
+```
+
+That's it. Specify your learning level, desired depth or source restrictions in natural language whenever needed.
+
+## ✦ Commands
+
+| Command | Description |
+| :--- | :--- |
+| [`/scribe-notes`](skills/scribe-notes/SKILL.md) | Create or revise notes, reference sheets, practice sets and implementation guides. |
+| [`/scribe-ytnotes`](skills/scribe-ytnotes/SKILL.md) | Turn a video transcript into timestamped study notes. |
+| [`/scribe-doubt`](skills/scribe-doubt/SKILL.md) | Answer doubts using existing vault notes. |
+| [`/scribe-quiz`](skills/scribe-quiz/SKILL.md) | Practice active recall, one question at a time. |
+| [`/scribe-audit`](skills/scribe-audit/SKILL.md) | Review existing notes and identify educational or technical problems. |
+| [`/scribe-setfolder`](skills/scribe-setfolder/SKILL.md) | Set or inspect the default destination for notes. |
+
+Doubt, quiz and audit commands leave existing notes unchanged by default. Configuration is stored in `~/.scriptorium-config.json`.
+
+## ✦ One skill. Many ways to study.
+
+| Learning goal | What Scriptorium can produce |
+| :--- | :--- |
+| Understand a topic deeply | Comprehensive first-principles notes |
+| Prepare from lectures or PDFs | Structured, source-ordered study notes |
+| Revise quickly | Cheat sheets, formula sheets and syntax references |
+| Improve problem-solving | Step-by-step worked solutions |
+| Learn to build something | Implementation and algorithm guides |
+| Test your knowledge | Flashcards, practice sets and mock exams |
+| Connect or compare ideas | Revision packs, comparisons and paper breakdowns |
+| Study a video lecture | Transcript-first notes with timestamps |
+
+<details>
+<summary><b>Explore all 12 specialized presets</b></summary>
+
+<br>
+
+`Atomic cards` · `Command references` · `Comparison guides` · `Concept maps (text-based)` · `Flashcards` · `Formula sheets` · `Lecture-order notes` · `Mock exams` · `Paper breakdowns` · `Quick summaries` · `Revision packs` · `Syntax references`
+
+</details>
+
+## ✦ Made for your Obsidian vault
+
+<div align="center">
+
+**Your notes. Your knowledge base. Your control.**
+
+</div>
+
+Scriptorium produces native Obsidian Markdown, with support for properties, callouts, internal links, LaTeX mathematics, tables and attributed educational images where appropriate. No Dataview, Templater or custom CSS is required.
+
+For example, a comprehensive learning request may produce a collection like this:
+
+```text
+Learning/
+└── Gradient Descent/
+    ├── Gradient Descent.md
+    ├── Gradient Descent - Experimental Lab.md
+    └── Gradient Descent - Cheatsheet & Interview Q&A.md
+```
+
+| Note | Purpose |
+| :--- | :--- |
+| **Theory** | Learn the concepts, reasoning, equations and examples. |
+| **Experimental lab** | Explore practical behavior through analytical examples and non-executed code. |
+| **Cheatsheet & Q&A** | Revise the essentials and practice explaining or applying them. |
+
+Companion notes are conditional, not mandatory. Request a single file whenever you prefer. The layout above is illustrative, not a sample vault included in the repository.
+
+## ✦ Built for curious minds
+
+| Field | Topics |
+| :--- | :--- |
+| **Artificial intelligence** | Machine learning, deep learning, generative AI |
+| **Computer science** | Programming, algorithms, operating systems, computer architecture, numerical computing, information theory |
+| **Software engineering** | Full-stack development, databases, networking, DevOps, distributed systems, cybersecurity |
+| **Mathematics & science** | Mathematics, statistics, physics, chemistry, biology, electrical engineering |
+
+Other subjects are supported through general educational guidance.
+
+## ✦ Try it yourself
+
+<details open>
+<summary><b>✦ Learn a difficult concept</b></summary>
+
+<br>
+
+```text
+/scribe-notes Teach me self-attention from scratch.
+Explain Q, K and V, tensor shapes, masking and multi-head attention.
+Use a numerical example and explain common mistakes.
+```
+
+</details>
+<details>
+<summary><b>✦ Prepare for an exam</b></summary>
+
+<br>
+
+```text
+/scribe-notes Create study notes from the attached lecture PDF.
+Preserve the original topic order and solve its practice questions.
+Use only the supplied material.
+```
+
+</details>
+<details>
+<summary><b>✦ Create a quick reference</b></summary>
+
+<br>
+
+```text
+/scribe-notes Create a single-file NumPy cheat sheet for machine learning.
+Cover broadcasting, array shapes, indexing and vectorized operations.
+Include concise examples and common errors.
+```
+
+</details>
+<details>
+<summary><b>✦ Learn from a video</b></summary>
+
+<br>
+
+```text
+/scribe-ytnotes <video URL or transcript>
+Create a self-contained study note with clickable timestamps.
+Disclose any inaccessible transcript material or un-narrated visuals.
+```
+
+</details>
+<details>
+<summary><b>✦ Ask, practice and improve</b></summary>
+
+<br>
+
+```text
+/scribe-doubt Why do neural networks need nonlinear activations?
+
+/scribe-quiz Quiz me on backpropagation, one question at a time.
+
+/scribe-audit Review my linear algebra notes for conceptual gaps.
+```
+
+</details>
+
+## ✦ Learning without shortcuts
+
+Scriptorium emphasizes clear explanations, factual and mathematical correctness, source fidelity and manual review before publishing notes. It is designed to disclose missing evidence instead of inventing it, preserve user content, and respect source and vault permissions.
+
+> [!NOTE]
+> Scriptorium is an instruction-only skill, not a verified execution or testing engine. Output quality depends on the host model and available tools. It does not execute educational code, generate educational images, watch video frames, or guarantee perfect factual accuracy or live Obsidian rendering. Video notes rely on accessible transcripts; permitted visual material comes from existing sources.
+
+[Read the skill instructions](SKILL.md) · [Explore documentation](docs/README.md) · [Manual evaluation protocol](evaluations/benchmark-protocol.md)
+
+## ✦ Contributing
+
+Ideas, bug reports and improvements are welcome. Help make Scriptorium more useful, accurate and accessible for learners across disciplines.
+
+[Report an issue](https://github.com/AayushPandey2/notes-skill/issues/new) · [Submit a pull request](https://github.com/AayushPandey2/notes-skill/pulls) · [License](LICENSE)
 
 ---
 
-## 5. Manual Evaluation, Limits & Maintenance
+<div align="center">
 
-- **Honest verification & manual evaluation:** Scriptorium relies solely on direct Markdown authoring and manual checklist review; all scenarios in `evaluations/` are evaluated manually on freshly generated outputs using evaluator-supplied material under [benchmark-protocol.md](evaluations/benchmark-protocol.md). It does not provide automated script validators, code execution, automatic YAML parsing, cryptographic publication receipts, atomic multi-file transactions, or live Obsidian UI rendering checks.
-- **Maintenance:** Keep executable scripts and generated note bundles out of the repository entirely, update affected callers and declarative `evaluations/` scenarios when modifying shared rules, and see [migration-notes.md](docs/specs/migration-notes.md) and [LICENSE](LICENSE) for history and licensing.
+### Knowledge worth keeping is knowledge worth understanding.
+
+If Scriptorium helps you learn, consider giving the project a star.
+
+[![Star on GitHub](https://img.shields.io/badge/Star_on_GitHub-7C3AED?style=for-the-badge&logo=github&logoColor=white)](https://github.com/AayushPandey2/notes-skill)
+
+<sub>Made for the endlessly curious. Released under the MIT License.</sub>
+
+</div>

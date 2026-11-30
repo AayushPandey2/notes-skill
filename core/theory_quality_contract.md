@@ -30,17 +30,6 @@ Evaluate substantive concepts across nine interrelated learning capabilities map
 
 When a concept admits multiple valid approaches (for example, explaining **eigenvectors** via *geometric invariant directions*, *algebraic $Av = \lambda v$*, *computational characteristic equations/eigensolvers*, *structural invariant subspaces*, or *applied PCA/stability*), choose the **primary perspective** that best establishes the central intuition for the learner's goal and depth. Add a secondary perspective only when it contributes genuine non-redundant insight and connect them explicitly—disconnected parallel perspectives increase cognitive load without deepening understanding.
 
-| Discipline | Complementary Perspectives |
-|---|---|
-| **ML** | Geometric, probabilistic, optimization, computational |
-| **Calculus** | Algebraic, graphical, numerical, limiting behavior |
-| **Programming** | Syntax, semantics, memory, execution |
-| **Physics** | Mathematical, physical, experimental |
-| **Chemistry** | Macroscopic, molecular, symbolic, energetic |
-| **Biology** | Structural, functional, molecular, evolutionary |
-| **Economics** | Graphical, mathematical, behavioral, empirical |
-| **History** | Political, economic, social, institutional |
-| **Philosophy** | Logical, conceptual, historical, critical |
 
 ## 4. Forward and Reverse Reasoning
 

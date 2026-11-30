@@ -1,50 +1,50 @@
-# Scriptorium development handoff — Prompt 15
+# Scriptorium development handoff — Prompt 23
 
-## Current system identities
+## Current state
 
-- **Production candidate:** H, `beecf2bce22df9e612f26ff7604989571c9ccfd1`, unchanged and unaccepted. G remains `173ca50f13bc9bcf4af1826c67492d5c6d9ed84d`. Candidate I does not exist.
-- **Development branch/starting commit:** `NewApproach` at `4b01ae22e278d2043783579b1a2c2415619848ad`. The current documentation HEAD is recoverable with `git rev-parse HEAD`.
-- **Evaluation protocol:** EP14, unchanged in Prompt 15.
-- **Host capability profile:** `HCP15-unchanged-blocked`.
-- **Production modifications:** none. No runtime, routing, visual, source, metadata, or math instruction changed.
+- Branch/HEAD: `NewApproach` at `97f4f7ee72478522329bbf0b8f459f26e76d9e0d`; changes remain uncommitted. Preserve the pre-existing `README.md` modification, tracked historical report deletions and unrelated work.
+- Frozen production: H `beecf2bce22df9e612f26ff7604989571c9ccfd1`, unaccepted.
+- I-R1 preset: `e6592150adfe6ebac30e893f75b4e86888e437a34f517f1c604aa26ec19d86d8`.
+- Candidate J runtime: `9e84dc6972e3a325666bc2eff7f5882d2e11af38aaf10469582d46790afdc7f8`; J-A.
+- Preferred development baseline K: theory contract `771c998b45b9f290b99f89aa8eb0c72f1a91d3226a0fa560284613fa095a49cd`; composite `1cb162cca546b1353afc63f64efb1fd451b21c0074390ddb74e6eba4d79a1eee`; K-A.
+- Candidate L remains non-promoted: composite `b3fcb3f92f07a98e63e06078f75f3b208c2d7465d413d49c326c38999a28d2c5`; L-B.
+- Candidate M experiment: adaptive engine `9dd987ffb49b892baf700fb6fec6f4bb6ec33589c3d0ab9f0cbca8be21fc795f`; composite `a6a17fb95660c5db7b998ee3e5f1523843398c2f55efac3ba81e8ede291b1705`; M-D. M is preserved externally and not retained in live production.
+- EP14 `cf9ef95cf93d932053cd137f49f7a57ff4db26084037a71061ff90c1bada466e`, unchanged. Host A19-PASS, unchanged.
+- Transition: T23-D — insufficient cross-domain evidence. Broad release readiness is not established.
 
-Read `scriptorium_p15_host_resolution_and_visual_validation_report.md` for the full evidence record. No release readiness is claimed.
+## Template routing findings
 
-## Prompt 15 outcome
+Candidate K explicitly resolves master format, broad knowledge type, academic subject and practical/lab profile. It does not independently resolve the whole-note primary purpose represented by Concept, Math, Code, Hybrid, Limits or Survey.
 
-The current host inventory still exposes web discovery and `view_image` for an existing local file, but no general compliant existing-image URL-to-local-binary operation. The only potentially changed route was checked once: CUA returned `apps: []`, `browsers: []`, and `Browsers: Error: The browser access host is unavailable`, matching Prompt 14. No newly exposed relevant integration was present. Prompt 13's escalated `curl` remains outside Scriptorium's non-execution authoring contract and was not repeated.
+Concept, Math and Code have reasonably explicit existing routes. Hybrid, Limits and Survey are compositionally expressible but lack authoritative primary-purpose activation and asymmetric depth selection. M2 Concept/Math/Code routes respect source permissions but share a generic source-ordered composition. Static same-domain, cross-domain and mixed-request checks confirmed that the major gap is routing/depth activation rather than absent teaching primitives.
 
-Selected outcome: **H15-C**.
+The Prompt 22 parity reference was updated in place with the nine-profile routing matrix and Prompt 23 status. Historical execution requirements remain superseded by the non-execution authoring contract.
 
-```text
-Compliant acquisition: BLOCKED
-Local binary persistence: NOT RUN
-Generation-agent capability: UNAVAILABLE
-Visual inspection of a new asset: NOT RUN
-Natural M1 generation: NOT RUN
-Independent EP14 evaluation: NOT RUN
-Strict-source negative control: NOT APPLICABLE
-```
+## Candidate M and evidence
 
-The dependent experiments were stopped before prompt/topic preregistration because their capability prerequisite failed. This is not a failed H generation, and it does not waive H's applicable visual benchmark gap.
+M added one internal request/chapter-level `primary_content_shape` decision to the existing adaptive engine, mapping six shapes to existing authorities. It created no public mode, router, registry, file, retrieval dependency or visible heading requirement.
 
-## Preserved findings
+- Footprint relative to K: one file, +15 physical lines, +11 nonblank lines, +2,257 conditional bytes. Experimental total: 444,308 bytes; always-loaded remains 6,647 bytes.
+- Hybrid thin-lens pair completed. Both K and M preserved one asymmetric fixture across geometry, equation, hand trace, written Python, predicted output, failure diagnosis and transfer. Both used the inspected local asset and made no execution claim. M made correspondence and residual debugging especially explicit; K already satisfied the requested shape.
+- Strict-source Hardy–Weinberg pair completed. Both preserved source order, equations and diagnostic uncertainty without unauthorized enrichment. Manual verdict: accepted with disclosed source gaps; zero observed Critical defects.
+- The planned K/M cross-domain Limits pair produced no note because both independent contexts reached the provider usage limit. Independent reviewer contexts were then unavailable. No score or result is imputed.
 
-- EP14 remains the prospective bundle/visual evaluation protocol. No score or rule changed in Prompt 15.
-- The runtime/EP14 scope distinction may legitimately allow a bounded publishable fallback to fail a richer benchmark. The shared theory rubric's retrieval-failure/inapplicability phrase remains ambiguous relative to EP14. No Prompt 15 artifact produced a contradictory verdict, so no runtime defect or policy edit is established.
-- Prompt 14's metadata calibration remains narrow positive evidence: the complete fixture passed and the fixture missing `tags`/`domain` required repair. No new failure justified another metadata test or instruction.
-- The pre-existing working-tree deletion of `scriptorium_p11_implementation_report.md` remains preserved. Protected release fixtures, the real user vault, and remote branches were untouched.
+Decision M-D: the intervention is structurally coherent and partial evidence shows no regression, but meaningful cross-domain improvement and independent acceptance were not established. K remains preferred and the live adaptive engine was restored byte-for-byte to K.
 
-## Evidence locations and retention
+## Footprint and integrity
 
-Prompt 15 scratch evidence:
+- Preferred K production: 142 files, 3,636 physical lines, 442,051 bytes.
+- Always-loaded: 6,647 bytes; conditional: 435,404 bytes.
+- All six commands, mode identifiers, source precedence, mathematical gates, visual rules, destination safety and host infrastructure remain intact.
+- No repository-local diagnostics, vault writes, protected fixture changes, code execution, Git-history rewrite or remote push occurred.
 
-`/home/main/.gemini/antigravity/brain/13219d6f-eaa5-479d-812b-ce2ec1dfa512/scratch/p15_diagnostics/`
+## Durable evidence
 
-It contains manifests, current capability inventory/delta, the blocked acquisition gate, runtime/EP14 comparison, candidate decision, blockers, and `artifact_hashes.txt`. There are no placeholder natural-generation/review/control artifacts. The tracked Prompt 15 report preserves the conclusion if scratch later disappears. The scratch directory has project precedent but no formal retention guarantee. Original Prompt 12 and most Prompt 13 packages remain unavailable.
-
-Measured Prompt 15 activity: 0 fresh generations, 0 independent artifact reviews, 0 acquisition attempts, 0 successful acquisitions, 0 new persisted/inspected assets, 0 authoring repairs, 1 browser inventory check, and 2 relevant tool-inventory searches. Model identity was exposed as `gpt-5.6-sol`; reasoning setting, provider token/cache counters, exact returned instruction bytes, and centralized complete tool logs were unavailable.
+- Updated parity reference: `/home/main/.local/share/scriptorium/development-archive/p22/historical_templates/original_template_feature_parity.md`
+- Candidate M reconstruction and complete replacement: `/home/main/.local/share/scriptorium/development-archive/p23/candidate_m/`
+- Four completed artifacts and frozen strict fixture: `/home/main/.local/share/scriptorium/development-archive/p23/generated_artifacts/`
+- Prompt 22 Candidate L evidence remains under `/home/main/.local/share/scriptorium/development-archive/p22/candidate_l/`.
 
 ## Exact next action
 
-Do not run another identical diagnostic without a host change. The owner must provision or explicitly authorize a constrained purpose-built existing-image acquisition operation accessible to the generation context, or accept fallback-only behavior with unmet applicable local-visual benchmarks. Once it exists, run one direct acquisition/persistence/inspection validation, one frozen natural visually meaningful H task, one fresh EP14 review with actual assets, and one strict-source negative control. Keep H and EP14 unchanged so the effect is attributable to host capability.
+Before broad Prompt 24 collection work, run one bounded closure when independent contexts are available: complete the frozen K/M Hardy–Weinberg Limits pair and blind review the existing Hybrid, Limits and strict pairs. If M then earns M-A, use its internal content shape per chapter; otherwise keep K and treat shape selection as explicit collection-planning data without changing production. Do not repeat the completed Hybrid or strict generations, consume protected fixtures, promote an experimental candidate, or declare release readiness.
