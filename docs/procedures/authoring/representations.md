@@ -1,4 +1,4 @@
-# Visuals and Media (Web-Sourced Images Only)
+# Visuals and Media (Web-Sourced Images Only — `VIS-001`)
 
 Before drafting—beginning during section-level curriculum discovery and concept organization—inspect every major section to decide where an existing visual will materially remove guesswork. Place retrieved visuals at exact teaching transitions alongside the relevant explanation—never waited on until the end of drafting as a single token image, never clustered only in the introduction, never dumped in a trailing gallery, and never forced as decorative stock imagery.
 
@@ -8,7 +8,7 @@ Before drafting—beginning during section-level curriculum discovery and concep
 
 Select visuals according to distinct educational functions (**Structural, Sequential, Mathematical, Geometrical, Comparative, Diagnostic, Physical/Biological/Experimental, Historical/Geographical**) rather than imposing a fixed universal quota or accepting a single token image as sufficient. On visually rich comprehensive chapters, retrieve and **distribute multiple distinct web-sourced images across different relevant sections**—such as foundational intuition, math/geometry, structure, mechanisms, algorithmic steps, parameter behavior, comparisons, worked examples (where matching figures exist), limitations/failure cases, and advanced concepts. Treat a visually rich comprehensive note containing only one image as a likely educational failure requiring review.
 
-When visuals are warranted and permitted (`source_policy != strict`), actively pursue existing web retrieval across reputable sources (**Wikimedia Commons, university educational resources, OpenStax and open textbooks, official technical documentation, established educational sites, research publications with reuse permissions, reputable scientific organizations**—preferring openly licensed and public-domain works) in this strict **4-level source hierarchy**:
+When visuals are warranted and `external_visuals` permission is granted ([source-fidelity.md](../sourcing/source-fidelity.md)), actively pursue existing web retrieval across reputable sources (**Wikimedia Commons, university educational resources, OpenStax and open textbooks, official technical documentation, established educational sites, research publications with reuse permissions, reputable scientific organizations**—preferring openly licensed and public-domain works) in this strict **4-level source hierarchy**:
 
 1. **Supplied source figure:** Existing diagram/plot from the user's supplied material (`M2` / source-grounded notes, preserved where permitted).
 2. **Verified existing educational web raster figure:** High-clarity `.png`, `.jpg`, `.jpeg`, `.webp` retrieved from reputable web sources via permitted web/download tools, with checked source, reuse rights, and attribution, and visually inspected before embedding. Never confuse an image-search result snippet, webpage URL, or thumbnail with a verified downloadable image.
@@ -24,7 +24,7 @@ When visuals are warranted and permitted (`source_policy != strict`), actively p
 | **Historical & Geographical** | Retrieve verified timelines, causal/spatial maps, or archival primary figures where chronology, space, or evidence governs understanding |
 | **Simple definitions / verbal distinctions** | No image needed unless an existing visual resolves a misleading contrast |
 
-**Source-Only & Forbidden Formats:** When `source_policy = strict`, external web browsing and downloading are **disabled**—use only supplied source figures or prose/tables/traces. **Never use AI/native image generation, custom SVG, Mermaid, ASCII art/diagrams, or programmatic plotting scripts.**
+**Visual Applicability vs. Availability & Forbidden Formats (`VIS-001`):** Distinguish five states without manipulating benchmark applicability: *(A) educationally unnecessary* (visual teaching inapplicable), *(B) useful but externally prohibited* (`external_visuals` denied—use supplied figures or prose/tables/traces), *(C) useful and available* (acquire, inspect locally, and attribute), *(D) necessary but unavailable* (honest fallback + limitation disclosure; publication may still be `accepted_with_disclosed_limitations` without satisfying a richer visual benchmark), and *(E) fabricated or misleading* (Critical defect). Keep the absolute prohibition on generated/drawn visuals above intact in every state.
 
 ## 2. Multi-Representation Selection & Complementary Modalities
 

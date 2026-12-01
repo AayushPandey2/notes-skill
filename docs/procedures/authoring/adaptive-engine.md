@@ -11,11 +11,13 @@ Maintain **one compact internal plan** structured at three levels rather than re
 artifact_plan:
   artifacts:
     - id: <artifact-id>
-      role: <theory | experimental_lab | mastery_pack | moc | video_note | reference | assessment | synthesis>
+      role: <theory | experimental_lab | mastery_pack | moc | video_note | reference | implementation_guide | assessment | synthesis>
       master: <M1..M7 | video_notes>
+      preset: <none | preset-id>
       action: <create | update>
       filename: <intended filename>
       required: <true | false>
+      planning_status: <planned | omitted>
       dependencies: []
   omitted_artifacts: []
   permissions:

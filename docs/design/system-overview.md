@@ -21,7 +21,11 @@ For note creation, follow the eight-stage lifecycle in [runtime_pipeline.md](../
 
 The MCP service currently exposes `acquire_existing_image` and accepts only the `scriptorium-eval` destination identifier. A host must separately install and configure it, including an approved staging root; this repository does not provide that host registration or connect the tool to a user's configured vault. The service and its integration probe can test the staging workflow, but this is not evidence of an installed-skill integration or an end-to-end note workflow.
 
-The service does not assess image copyright, scientific accuracy, or educational suitability. Its result currently leaves license and creator metadata empty. The educational workflow's source-permission, rights-checking, attribution, and image-inspection requirements still apply independently; the service grants no permission to browse in strict-source mode, write to arbitrary destinations, generate images, or bypass host authorization.
+The service does not assess image copyright, scientific accuracy, or educational suitability. Its result currently leaves license and creator metadata empty. The educational workflow's source-permission, rights-checking, attribution, and image-inspection requirements still apply independently; the service grants no permission to browse in strict-source mode, write to arbitrary destinations, generate images, or bypass host authorization. Platform support: the service relies on POSIX directory descriptors and advisory file locking (`fcntl.flock`, `os.O_NOFOLLOW`, `os.O_DIRECTORY`, `dir_fd`); Linux/POSIX is supported, and Windows is unsupported and untested.
+
+## Maintainer validation and CI boundaries
+
+Repository maintenance checks (`tools/validate_repository.py`, `tools/package_skills.py`, `tools/install_skills.py`, `tests/test_repository_integrity.py`, `tests/test_packaging_and_install.py`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-only deterministic tools wired into `.github/workflows/repository-integrity.yml`. They validate static Markdown links, heading anchors, JSON/YAML syntax, registry targets, platform adapter parity, reproducible self-contained skill packaging, and offline MCP safety invariants—never educational note quality, live network downloads, or LLM execution, and never invoked during ordinary authoring.
 
 ## Evaluation and compatibility limits
 

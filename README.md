@@ -96,41 +96,26 @@ cd notes-skill
 
 Open the entire checkout as a workspace in your preferred agent.
 
-| AI agent | Skill discovery |
-| :--- | :--- |
-| Claude Code | [`.claude/skills/`](.claude/skills/) |
-| Codex | [`.agents/skills/`](.agents/skills/) |
-| Antigravity | [`.agents/skills/`](.agents/skills/) |
-| Gemini CLI | [`.gemini/skills/`](.gemini/skills/) or `.agents/skills/` |
-| Claude Desktop / Cowork | Upload a plugin or skill ZIP |
+| Platform | Installation mechanism | Evidence | Notes |
+| :--- | :--- | :--- | :--- |
+| Antigravity | Workspace [`.agents/skills/`](.agents/skills/) or `dist/portable/` | `L4` | Verified checkout discovery & retrieval |
+| OpenAI Codex CLI | `dist/codex/` (`.agents/skills/scriptorium/`) or workspace | `L2` | Static package verified (`SKILL.md` standard) |
+| Claude Code | `dist/claude-plugin/` or `.claude/skills/` | `L2` | Static plugin & skill package verified |
+| Gemini CLI | `dist/gemini/` (`.gemini/skills/scriptorium/`) or workspace | `L2` | Static package verified |
+| GitHub Copilot | `dist/copilot/` (`.github/skills/scriptorium/`) | `L2` | Static package verified |
+| Claude Desktop / Cowork | Upload `dist/claude-plugin/scriptorium-claude-plugin.zip` or `dist/portable/scriptorium-portable.zip` | `L1` | Documented upload; local vault requires host access |
+| ChatGPT (Web / Custom GPTs / Projects) | Manual import of `SKILL.md` / selected references | `L1` | No native `SKILL.md` directory discovery or local vault |
 
-Keep the full checkout intact so that skill references resolve. If your agent does not expose slash commands, request the skill by name. Availability varies by host and version.
-
-<details>
-<summary><b>Install in Claude Desktop or Cowork</b></summary>
-
-<br>
-
-Run either of the following commands from the cloned repository:
+Do **not** copy a lone `.agents/skills/scribe-notes/` subfolder out of the checkout—it links back to the repository root. For standalone installation, build self-contained packages and install/update/uninstall safely:
 
 ```bash
-# Plugin with all six public commands
-git archive --format=zip --output=../scriptorium-plugin.zip HEAD \
-  .claude-plugin SKILL.md LICENSE router.md core docs skills
+python3 tools/package_skills.py --target all --check
+python3 tools/install_skills.py --install --package dist/portable/scriptorium-portable.zip --dest ~/.agents/skills
+python3 tools/install_skills.py --update --package dist/portable/scriptorium-portable.zip --dest ~/.agents/skills
+python3 tools/install_skills.py --uninstall --dest ~/.agents/skills
 ```
 
-```bash
-# Single combined skill
-git archive --format=zip --prefix=scriptorium/ \
-  --output=../scriptorium-skill.zip HEAD \
-  SKILL.md LICENSE router.md core docs skills
-```
-
-Upload the plugin ZIP through **Plugins**, or the combined skill ZIP through **Skills**. These commands package committed files only.
-
-[Claude plugin guide](https://support.claude.com/en/articles/13837440-use-plugins-in-claude) · [Custom skill guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-
-</details>
+If your agent does not expose `/scribe-*` slash commands directly, invoke the skill by name or request the task in natural language.
 
 ### 02 — Choose your notes folder
 
@@ -138,7 +123,7 @@ Upload the plugin ZIP through **Plugins**, or the combined skill ZIP through **S
 /scribe-setfolder /path/to/ObsidianVault/Learning
 ```
 
-Choose a folder inside your Obsidian vault. Scriptorium remembers the destination for future requests. Direct vault writes require host permission; if unavailable, notes can be delivered as Markdown files or copyable text, depending on host capabilities.
+Choose a folder inside your Obsidian vault. On local hosts with persistent home storage, Scriptorium stores this in `~/.scriptorium-config.json` (or honors `SCRIPTORIUM_VAULT_PATH`). Cloud-hosted sessions cannot read local config files and will use an explicit session path or deliver copyable/downloadable Markdown instead.
 
 ### 03 — Create your first note
 
@@ -299,7 +284,7 @@ Scriptorium emphasizes clear explanations, factual and mathematical correctness,
 
 ## ✦ Contributing
 
-Ideas, bug reports and improvements are welcome. Help make Scriptorium more useful, accurate and accessible for learners across disciplines.
+Ideas, bug reports and improvements are welcome. Help make Scriptorium more useful, accurate and accessible for learners across disciplines. Maintainers can run deterministic repository checks (`python3 tools/validate_repository.py`) and offline MCP tests (`uv run pytest -q tests/test_server.py` inside `host_infrastructure/image_acquisition_mcp/`); these tools are never invoked during educational note authoring.
 
 [Report an issue](https://github.com/AayushPandey2/notes-skill/issues/new) · [Submit a pull request](https://github.com/AayushPandey2/notes-skill/pulls) · [License](LICENSE)
 

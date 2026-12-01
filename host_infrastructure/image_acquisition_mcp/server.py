@@ -617,7 +617,7 @@ def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedIma
     root_fd = _open_verified_directory(destination_root)
     assets_fd: int | None = None
     quota_fd: int | None = None
-    temp_name: str | None = None
+    owned_temp_name: str | None = None
     linked_final_name: str | None = None
     completed = False
     try:
@@ -657,17 +657,18 @@ def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedIma
 
         for _ in range(20):
             token = secrets.token_hex(4)
-            temp_name = f".{asset_name}-{token}.part"
+            candidate_temp_name = f".{asset_name}-{token}.part"
             final_name = f"{asset_name}-{token}{image.extension}"
             try:
                 temp_fd = os.open(
-                    temp_name,
+                    candidate_temp_name,
                     os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW,
                     0o600,
                     dir_fd=assets_fd,
                 )
             except FileExistsError:
                 continue
+            owned_temp_name = candidate_temp_name
             try:
                 _write_all(temp_fd, image.data)
                 os.fsync(temp_fd)
@@ -675,7 +676,7 @@ def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedIma
                 os.close(temp_fd)
             try:
                 os.link(
-                    temp_name,
+                    owned_temp_name,
                     final_name,
                     src_dir_fd=assets_fd,
                     dst_dir_fd=assets_fd,
@@ -683,11 +684,11 @@ def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedIma
                 )
                 linked_final_name = final_name
             except FileExistsError:
-                os.unlink(temp_name, dir_fd=assets_fd)
-                temp_name = None
+                os.unlink(owned_temp_name, dir_fd=assets_fd)
+                owned_temp_name = None
                 continue
-            os.unlink(temp_name, dir_fd=assets_fd)
-            temp_name = None
+            os.unlink(owned_temp_name, dir_fd=assets_fd)
+            owned_temp_name = None
             os.fsync(assets_fd)
             completed = True
             return f"assets/{final_name}"
@@ -702,9 +703,9 @@ def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedIma
                 os.unlink(linked_final_name, dir_fd=assets_fd)
             except OSError:
                 pass
-        if temp_name is not None and assets_fd is not None:
+        if owned_temp_name is not None and assets_fd is not None:
             try:
-                os.unlink(temp_name, dir_fd=assets_fd)
+                os.unlink(owned_temp_name, dir_fd=assets_fd)
             except OSError:
                 pass
         if assets_fd is not None:
@@ -757,9 +758,9 @@ async def acquire_existing_image(
             if source_page_url is not None:
                 await _validate_public_url(source_page_url)
             downloaded = await _download_image(source_url)
-            image = _validate_image(downloaded.data, expected_media_type)
+            image = await asyncio.to_thread(_validate_image, downloaded.data, expected_media_type)
             await RESOURCE_GOVERNOR.record_decoded_image(image)
-            relative_path = _persist_atomic(destination_root, asset_name, image)
+            relative_path = await asyncio.to_thread(_persist_atomic, destination_root, asset_name, image)
             return AcquisitionResult(
                 status="success",
                 resolved_source_url=downloaded.resolved_url,

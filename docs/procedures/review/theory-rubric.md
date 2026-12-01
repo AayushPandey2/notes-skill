@@ -1,6 +1,6 @@
 # Canonical Theory Quality Rubric (`M1` & Comprehensive Theory)
 
-*Single canonical authority for the 10-dimension `M1` theory quality rubric, accessible to both Stage 5 runtime self-review ([verification-checklist.md](verification-checklist.md)) and independent benchmark evaluation ([benchmark-protocol.md](../../../evaluations/benchmark-protocol.md) and [rubrics/theory.md](../../../evaluations/rubrics/theory.md)). Apply criteria proportionally to the intended artifact (`M1`/`M2` theory vs. strict-source note) rather than penalizing material intentionally omitted by `artifact_plan` or `source_policy`.*
+*Single canonical authority for the 10-dimension `M1` theory quality rubric, accessible to both `VERIFY-5` runtime self-review ([verification-checklist.md](verification-checklist.md)) and independent benchmark evaluation ([benchmark-protocol.md](../../../evaluations/benchmark-protocol.md) and [rubrics/theory.md](../../../evaluations/rubrics/theory.md)). Apply criteria proportionally to the intended artifact (`M1`/`M2` theory vs. strict-source note) rather than penalizing material intentionally omitted by `artifact_plan` or `source_policy`.*
 
 ## 1. Evidence & Scoring Scale
 
@@ -15,7 +15,7 @@ Every criterion requires **citing concrete output passages**. Author self-attest
 
 ## 2. Author Self-Review vs. Independent Evaluation
 
-- **Author Self-Review (Stage 5 runtime check):** Check generated passages against every applicable dimension below before saving and honestly disclose when no independent reviewer context evaluated the work.
+- **Author Self-Review (`VERIFY-5` runtime check):** Check generated passages against every applicable dimension below before saving and honestly disclose when no independent reviewer context evaluated the work.
 - **Independent Benchmark Evaluation (`evaluations/`):** Use anonymized candidate outputs in a separate reviewer context without author self-attestation, grading strictly from observed passages ([benchmark-protocol.md](../../../evaluations/benchmark-protocol.md)).
 
 ## 3. Ten Weighted Dimensions & Mandatory Integrity Overrides

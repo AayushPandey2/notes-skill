@@ -685,3 +685,83 @@ async def test_timeout_is_structured(monkeypatch: pytest.MonkeyPatch, tmp_path: 
         "safe_error_message": "The image request timed out.",
         "retryable": True,
     }
+
+
+def test_persist_atomic_temp_collision_preserves_existing_part_and_succeeds(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "stage"
+    _configure_destination(monkeypatch, root)
+    image = server._validate_image(_image_bytes("PNG"), None)
+    existing_part = root / "assets" / ".asset-aaaa1111.part"
+    existing_part.write_bytes(b"preexisting-part")
+    unrelated = root / "assets" / "keep.png"
+    unrelated.write_bytes(b"keep")
+    tokens = iter(["aaaa1111", "bbbb2222"])
+    monkeypatch.setattr(server.secrets, "token_hex", lambda _: next(tokens))
+
+    rel = server._persist_atomic(root, "asset", image)
+    assert rel == "assets/asset-bbbb2222.png"
+    assert existing_part.read_bytes() == b"preexisting-part"
+    assert unrelated.read_bytes() == b"keep"
+
+
+def test_persist_atomic_all_temp_collisions_preserve_existing_files(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "stage"
+    _configure_destination(monkeypatch, root)
+    image = server._validate_image(_image_bytes("PNG"), None)
+    existing_part = root / "assets" / ".asset-deadbeef.part"
+    existing_part.write_bytes(b"do-not-delete")
+    monkeypatch.setattr(server.secrets, "token_hex", lambda _: "deadbeef")
+
+    with pytest.raises(server.AcquisitionFailure) as exc_info:
+        server._persist_atomic(root, "asset", image)
+    assert exc_info.value.category == "storage_failure"
+    assert existing_part.read_bytes() == b"do-not-delete"
+
+
+def test_persist_atomic_open_failure_before_ownership_preserves_existing_files(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "stage"
+    _configure_destination(monkeypatch, root)
+    image = server._validate_image(_image_bytes("PNG"), None)
+    existing_part = root / "assets" / ".asset-cafe1234.part"
+    existing_part.write_bytes(b"owned-elsewhere")
+    monkeypatch.setattr(server.secrets, "token_hex", lambda _: "cafe1234")
+    real_open = server.os.open
+
+    def fail_temp_open(path, flags, *args, **kwargs):
+        if isinstance(path, str) and path.endswith(".part"):
+            raise PermissionError("simulated open failure")
+        return real_open(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(server.os, "open", fail_temp_open)
+    with pytest.raises(server.AcquisitionFailure) as exc_info:
+        server._persist_atomic(root, "asset", image)
+    assert exc_info.value.category == "storage_failure"
+    assert existing_part.read_bytes() == b"owned-elsewhere"
+
+
+def test_persist_atomic_final_collision_cleans_owned_temp_and_preserves_existing_final(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "stage"
+    _configure_destination(monkeypatch, root)
+    image = server._validate_image(_image_bytes("PNG"), None)
+    existing_final = root / "assets" / "asset-11111111.png"
+    existing_final.write_bytes(b"existing-final")
+    tokens = iter(["11111111", "22222222"])
+    monkeypatch.setattr(server.secrets, "token_hex", lambda _: next(tokens))
+
+    rel = server._persist_atomic(root, "asset", image)
+    assert rel == "assets/asset-22222222.png"
+    assert existing_final.read_bytes() == b"existing-final"
+    assert not (root / "assets" / ".asset-11111111.part").exists()
+    assert not (root / "assets" / ".asset-22222222.part").exists()

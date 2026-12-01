@@ -1,6 +1,6 @@
 # Reference index
 
-Load only **Required** and applicable **Conditional** guidance for the current stage and objective (do **not** auto-read **Informational** files during normal authoring). Start with [router.md](../router.md) for a note route and the selected master under `blueprints/formats/`.
+Navigation aid only (canonical policy ownership and dependency activation live in [policy-registry.yaml](dispatch/policy-registry.yaml) and [runtime_pipeline.md](../core/runtime_pipeline.md)). Load only **Required** and applicable **Conditional** guidance for the current stage and objective (do **not** auto-read **Informational** files during normal authoring). Start with [router.md](../router.md) for a note route and the selected master under `blueprints/formats/`.
 
 | Need | Read | Classification |
 |---|---|---|

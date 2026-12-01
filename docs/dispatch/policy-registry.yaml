@@ -1,0 +1,169 @@
+# Canonical declarative dependency and policy-ownership registry.
+# Instructions only; never requires an executable resolver during educational authoring.
+registry_version: 1
+
+resolution_order:
+  - determine_command
+  - establish_safety_and_authorization
+  - resolve_artifact_intent
+  - resolve_source_permissions
+  - resolve_master_and_preset
+  - resolve_artifact_plan
+  - resolve_subject_and_knowledge_type
+  - identify_math_visual_practical_safety_needs
+  - retrieve_applicable_policies
+  - retrieve_specialist_blueprints
+  - compose_and_verify
+
+policies:
+  governance_precedence:
+    id: GOV-001
+    path: SKILL.md
+    stage: AUTHOR-1
+    classification: required
+    activation: always
+
+  authoring_lifecycle:
+    id: LIFE-001
+    path: core/runtime_pipeline.md
+    stage: AUTHOR-1
+    classification: conditional
+    activation:
+      commands: [scribe-notes, scribe-ytnotes]
+
+  source_fidelity:
+    id: SRC-001
+    path: docs/procedures/sourcing/source-fidelity.md
+    stage: AUTHOR-1
+    classification: conditional
+    activation:
+      any: [supplied_source, restricted_source_policy, external_verification]
+    permissions_registry: docs/procedures/sourcing/research-policy-registry.json
+
+  research_engine:
+    id: RES-001
+    path: docs/procedures/sourcing/research-engine.md
+    stage: AUTHOR-2
+    classification: conditional
+    prerequisites: [SRC-001]
+    activation:
+      all: [external_verification_or_research_permitted]
+
+  destination_gate:
+    id: GATE-001
+    path: docs/procedures/authoring/pre-gen-gate.md
+    stage: AUTHOR-1
+    classification: conditional
+    activation:
+      any: [vault_destination_used, vault_revision_or_indexing, fallback_packaging]
+
+  adaptive_planning:
+    id: PLAN-001
+    path: docs/procedures/authoring/adaptive-engine.md
+    stage: AUTHOR-1
+    classification: conditional
+    activation:
+      masters: [M1, M2, M5, M7, video_notes]
+    exclusions: [M3, M4, M6, read_only_commands]
+
+  curriculum_discovery:
+    id: CURR-001
+    path: docs/procedures/authoring/curriculum-discovery.md
+    stage: AUTHOR-2
+    classification: conditional
+    prerequisites: [SRC-001]
+    activation:
+      masters: [M1, M2, M5, M7]
+    exclusions: [M3, strict_source_only]
+
+  teaching_core:
+    id: TEACH-001
+    path: core/teaching_core.md
+    stage: AUTHOR-3
+    classification: conditional
+    activation:
+      masters: [M1, M2, M4, M5, M7, video_notes]
+    exclusions: [M3, M6]
+
+  theory_quality:
+    id: QUAL-001
+    path: core/theory_quality_contract.md
+    stage: AUTHOR-5
+    classification: conditional
+    activation:
+      masters: [M1, M2, M5, M7, video_notes]
+    exclusions: [M3, M6]
+
+  mathematics:
+    id: MATH-001
+    path: core/math_gates.md
+    stage: AUTHOR-5
+    classification: conditional
+    activation:
+      any: [consequential_math, consequential_units, consequential_bounds, mathematical_verification]
+
+  visual_representations:
+    id: VIS-001
+    path: docs/procedures/authoring/representations.md
+    stage: AUTHOR-4
+    classification: conditional
+    prerequisites: [SRC-001]
+    activation:
+      any: [visuals_planned, supplied_figure_present]
+
+  example_engineering:
+    id: EX-001
+    path: docs/blueprints/components/example-engineering.md
+    stage: AUTHOR-4
+    classification: conditional
+    activation:
+      masters: [M1, M4, M5, M6]
+
+  experimental_lab:
+    id: LAB-001
+    path: docs/procedures/authoring/experimental-lab.md
+    stage: AUTHOR-4
+    classification: conditional
+    activation:
+      artifact_roles: [experimental_lab, implementation_guide]
+
+  authoring_formatting:
+    id: FMT-001
+    path: core/authoring_rules.md
+    stage: AUTHOR-5
+    classification: required
+    activation:
+      commands: [scribe-notes, scribe-ytnotes]
+
+  metadata_properties:
+    id: META-001
+    path: docs/properties/properties-policy.md
+    stage: AUTHOR-5
+    classification: required
+    activation:
+      commands: [scribe-notes, scribe-ytnotes]
+
+  adversarial_review:
+    id: REV-001
+    path: docs/procedures/review/adversarial-theory-review.md
+    stage: AUTHOR-6
+    classification: conditional
+    activation:
+      masters: [M1, M2, M5, M7, video_notes]
+    exclusions: [M3, narrow_lookup]
+
+  verification_acceptance:
+    id: PUB-001
+    path: docs/procedures/review/verification-checklist.md
+    stage: AUTHOR-7
+    classification: required
+    activation:
+      commands: [scribe-notes, scribe-ytnotes, scribe-audit]
+
+  theory_rubric:
+    id: RUB-001
+    path: docs/procedures/review/theory-rubric.md
+    stage: AUTHOR-7
+    classification: conditional
+    activation:
+      any: [comprehensive_M1_review, independent_M1_grading, command_scribe_audit]

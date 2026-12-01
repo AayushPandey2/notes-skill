@@ -7,26 +7,26 @@ Distinguish these six distinct activities cleanly:
 1. **Authoring:** Composing learning units and examples.
 2. **Sequential beginner review (closed-fold):** Start-to-finish beginner pass fixing the earliest unresolved gap before dependent sections.
 3. **Open-fold mathematical & technical inspection:** Checking derivations, bounds, code snippets, visuals, and citations with folds open.
-4. **Artifact acceptance (Stages 1–5 + Gates A–J):** Resolving the pre-save publication decision below (this is **author self-review** unless a separate reviewer context ran).
-5. **Post-publication saved-file inspection (Stage 6):** Reopening written vault/disk files to verify saved metadata, links, and assets.
+4. **Artifact acceptance (`VERIFY-1`–`VERIFY-5` + Gates A–J):** Resolving the pre-save publication decision below (this is **author self-review** unless a separate reviewer context ran).
+5. **Post-publication saved-file inspection (`VERIFY-6`):** Reopening written vault/disk files to verify saved metadata, links, and assets.
 6. **Independent benchmark grading:** Blind, evidence-cited evaluation under [theory.md](../../../evaluations/rubrics/theory.md) using the canonical rubric in [theory-rubric.md](theory-rubric.md).
 
-## Pre-Publication Stages (Stages 1–5 — Before Saving)
+## Pre-Publication Stages (`VERIFY-1`–`VERIFY-5` — Before Saving, invoked at `AUTHOR-7`)
 
-### Stage 1 — Subject, Theory, Evidence & Editorial Correctness (Before Saving)
-- Check actual passages against their intended objectives and support. For substantive theory, use [the theory contract](../../../core/theory_quality_contract.md); apply [claim verification](../sourcing/claim-verification.md), [editorial review](educational-editor.md) and [adversarial review](adversarial-theory-review.md) when applicable. Assess mathematical soundness here and inspect mathematical presentation in stage 5.
+### `VERIFY-1` — Subject, Theory, Evidence & Editorial Correctness (Before Saving)
+- Check actual passages against their intended objectives and support. For substantive theory, use [the theory contract](../../../core/theory_quality_contract.md); apply [claim verification](../sourcing/claim-verification.md), [editorial review](educational-editor.md) and [adversarial review](adversarial-theory-review.md) when applicable. Assess mathematical soundness here and inspect mathematical presentation in `VERIFY-5`.
 
-### Stage 2 — Artifact Selection & Source Compliance (Before Saving)
+### `VERIFY-2` — Artifact Selection & Source Compliance (Before Saving)
 - Verify emitted files against the **resolved `artifact_plan`** ([adaptive-engine.md](../authoring/adaptive-engine.md), `artifact_policy` in [master-registry.yaml](../../dispatch/master-registry.yaml)), active `docs/blueprints/formats/` + presets, and explicit user overrides—confirming no unsupported companion labs/cheatsheets were emitted under `M3`, `M4`, `M6`, `M7`, `/scribe-ytnotes`, standalone `M5`, single-file requests, or restrictive `strict` sources.
 - Confirm active [source-fidelity.md](../sourcing/source-fidelity.md) permissions (`strict`, etc.) and video transcript-only limits ([video-notes.md](../../blueprints/formats/video-notes.md)) were respected, unconfirmed claims carry `[UNVERIFIED]`, and unverified gaps are disclosed honestly.
 
-### Stage 3 — Disciplinary Completeness & Misconception Boundaries (Before Saving)
+### `VERIFY-3` — Disciplinary Completeness & Misconception Boundaries (Before Saving)
 - Verify active primary/secondary `docs/blueprints/subjects/` obligations ([subject-registry.yaml](../../dispatch/subject-registry.yaml)) and domain-appropriate examples/misconceptions ([subject-theory-profiles.md](../../blueprints/components/subject-theory-profiles.md) only when activated), confirming unrelated subject rules (e.g., ML datasets, unrequested Rust) did not leak.
 
-### Stage 4 — Lab Correctness, Experiment Integrity & Safety Compliance (Before Saving)
+### `VERIFY-4` — Lab Correctness, Experiment Integrity & Safety Compliance (Before Saving)
 - Confirm the [root non-execution rule](../../../SKILL.md#scriptorium) and any active [security](../safety/security-education.md) or [physical-lab](../safety/physical-lab-safety.md) boundaries. For a lab or implementation, inspect the actual trace and snippets using the applicable [lab integrity rules](../authoring/experimental-lab.md) and selected practical guidance.
 
-### Stage 5 — Presentation, Mathematics, Visuals, Metadata, Links & Bounded Acceptance (Before Saving)
+### `VERIFY-5` — Presentation, Mathematics, Visuals, Metadata, Links & Bounded Acceptance (Before Saving)
 - Check the draft against the applicable [authoring rules](../../../core/authoring_rules.md) and [properties policy](../../properties/properties-policy.md). Apply [revision-and-linking.md](../updating/revision-and-linking.md) when revising existing notes, emitting multi-artifact bundles, or writing internal vault wikilinks (skip for genuinely standalone new compact notes containing no vault wikilinks). For substantive mathematics, read with folds closed and open, then apply the [math policy](../../../core/math_gates.md), including its table rules. If an artifact needs figures, apply the [visual policy](../authoring/representations.md) and confirm each required asset is inspected and ready to publish.
 **Ten Independent Educational Acceptance Gates (Gates A–J):** Check each applicable gate against concrete passages before approving the artifact; mark a gate inapplicable only when genuinely outside the resolved format or strict-source scope:
 
@@ -45,11 +45,11 @@ Distinguish these six distinct activities cleanly:
 
 **Acceptance threshold, Critical Defect Override & Final Learner-Experience Test:** Comprehensive `M1` notes require an overall manual rubric score $\ge 85/100$, $\ge 4/5$ in applicable essential dimensions, and **zero unresolved Critical defects** under the single canonical [theory rubric](theory-rubric.md). **Never accept an educationally incomplete note merely because its YAML, LaTeX delimiters, callouts, and isolated equations look structurally clean.** Reject any draft regardless of aggregate score if it contains an unresolved Critical defect: serious factual misinformation, consequential mathematical errors (including invalid bounds, wrong equality/tie-policy logic, or empirical tendencies stated as monotonic guarantees), missing essential prerequisites, **severe beginner accessibility failures** (such as an analogy-to-formalism cliff or unexplained composite operators), **major omissions in the declared curriculum** (or compressed late sections), **prohibited image generation** (any AI/native-generated image, programmatic plot, custom SVG, or redrawn figure), **visually rich comprehensive chapters passing with only one token image or placeholder embeds**, fabricated visual assets or sources, source-integrity violations, **essential reasoning hidden in collapsed folds or delegated to companion notes**, or serious safety/authorization violations. Ask the final learner-experience test before finalizing: *"Could a motivated beginner with the declared starting knowledge read this chapter independently, understand why the subject works, follow its mathematics, interpret its figures, and solve representative unfamiliar problems?"* Whenever a verified defect appears—especially a mathematical or numerical error—trace to its earliest occurrence, repair the governing equation/calculation first, propagate the fix through all dependent prose, examples, summary tables, figures, and companions (never patching only a final number), re-verify affected dimensions, and disclose remaining limitations honestly. Apply the strict publication transitions below—never downgrade unresolved Critical defects into ordinary limitations.
 
-- **Bounded Acceptance & Publication Transitions:** Resolve acceptance per artifact in the resolved `artifact_plan` instead of looping indefinitely when sources or tools remain unavailable:
+- **Bounded Acceptance & Publication Transitions:** Distinguish planning status (`planned`, `omitted`), quality-review status (`accepted`, `accepted_with_disclosed_limitations`, `repair_required`, `blocked`), publication decision (`published`, `withheld`), and filesystem write outcome (`written`, `partial_write`, `write_failed`—an `accepted` artifact can still fail on write, and a successful write never proves acceptance). Resolve acceptance per artifact in `artifact_plan` instead of looping indefinitely when sources or tools remain unavailable:
 
 | Artifact Acceptance Status | Required Publication Action |
 |---|---|
-| `accepted` | Publish authorized artifact to approved destination and proceed to Stage 6 |
+| `accepted` | Publish authorized artifact to approved destination (`published`) and run `VERIFY-6` |
 | `accepted_with_disclosed_limitations` | Publish only permitted, supported content with explicit disclosure (allowed **only** when zero unresolved Critical defects remain) |
 | `repair_required` | Repair affected content and downstream bundle dependencies, then re-review; **do not publish** |
 | `blocked` | **Do not publish** or represent the blocked artifact as completed; explain what blocks completion |
@@ -75,7 +75,7 @@ quality_manifest:
   unresolved_gaps: []
 ```
 
-## Post-Publication Stage (Stage 6 — After Saving)
+## Post-Publication Stage (`VERIFY-6` — After Saving, invoked at `AUTHOR-8`)
 
-### Stage 6 — Actual Saved-File Integrity (After Saving)
+### `VERIFY-6` — Actual Saved-File Integrity (After Saving)
 - Reopen actual saved files and check the applicable metadata profile or preservation rule, local asset targets, wikilinks and unrelated content. On a partial write, reconcile links in the saved artifacts under the [link policy](../updating/revision-and-linking.md) and report which files exist.

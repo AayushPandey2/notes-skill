@@ -4,9 +4,11 @@ version = "0.1.0"
 description = "Constrained existing-raster-image acquisition MCP server for Scriptorium host infrastructure"
 requires-python = ">=3.11"
 dependencies = [
+  "httpcore>=1,<2",
   "httpx>=0.28,<1",
   "mcp>=2,<3",
   "pillow>=12,<13",
+  "pydantic>=2,<3",
 ]
 
 [dependency-groups]
