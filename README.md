@@ -85,7 +85,7 @@ Audit notes for missing prerequisites, mathematical errors, incomplete explanati
 
 ## ✦ Getting started
 
-Scriptorium is an instruction-only skill for compatible AI agents. There is no separate application, Python environment or Obsidian plugin to install.
+Scriptorium's educational authoring skill is instruction-only; installing it requires no separate application, Python environment or Obsidian plugin. This repository also contains optional host infrastructure and maintainer-side evaluation material, which are not required or automatically invoked by the skill. See the [repository architecture overview](docs/design/system-overview.md) for their current status and boundaries.
 
 ### 01 — Clone the repository
 
