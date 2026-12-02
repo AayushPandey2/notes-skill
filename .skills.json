@@ -1,0 +1,45 @@
+{
+  "name": "scriptorium",
+  "version": "2.1.0-rc.1",
+  "description": "Create, audit, and study Obsidian notes with six Scriptorium skills.",
+  "entrypoint": "SKILL.md",
+  "router": "router.md",
+  "skills_dir": "skills",
+  "entries": [
+    {
+      "name": "scriptorium",
+      "path": "SKILL.md",
+      "description": "Create, audit, and study Obsidian learning notes from topics, supplied sources, PDFs, and videos; answer questions or quiz from existing vault notes; and configure the target notes folder. Use for learning-note requests, quality audits, and /scribe-* commands, not ordinary code or document editing."
+    },
+    {
+      "name": "scribe-notes",
+      "path": "skills/scribe-notes/SKILL.md"
+    },
+    {
+      "name": "scribe-ytnotes",
+      "path": "skills/scribe-ytnotes/SKILL.md"
+    },
+    {
+      "name": "scribe-doubt",
+      "path": "skills/scribe-doubt/SKILL.md"
+    },
+    {
+      "name": "scribe-quiz",
+      "path": "skills/scribe-quiz/SKILL.md"
+    },
+    {
+      "name": "scribe-audit",
+      "path": "skills/scribe-audit/SKILL.md"
+    },
+    {
+      "name": "scribe-setfolder",
+      "path": "skills/scribe-setfolder/SKILL.md"
+    }
+  ],
+  "discovery_roots": [
+    ".agents/skills",
+    ".claude/skills",
+    ".gemini/skills",
+    ".github/skills"
+  ]
+}

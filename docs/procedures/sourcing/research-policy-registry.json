@@ -1,0 +1,96 @@
+{
+  "version": 3,
+  "permission_dimensions": [
+    "external_verification",
+    "supplementary_explanation",
+    "external_visuals",
+    "curriculum_expansion",
+    "external_practice"
+  ],
+  "modes": {
+    "R-S0": {
+      "source_policy": "strict",
+      "external_research": "forbidden",
+      "permissions": {
+        "external_verification": false,
+        "supplementary_explanation": false,
+        "external_visuals": false,
+        "curriculum_expansion": false,
+        "external_practice": false
+      },
+      "use_when": "The user limits the note to supplied material."
+    },
+    "R-S1": {
+      "source_policy": "source_first",
+      "external_research": "targeted_verification",
+      "permissions": {
+        "external_verification": "only_if_permitted",
+        "supplementary_explanation": "only_if_permitted",
+        "external_visuals": "only_if_permitted",
+        "curriculum_expansion": false,
+        "external_practice": false
+      },
+      "use_when": "The user permits outside verification while keeping the supplied source primary."
+    },
+    "R-S2": {
+      "source_policy": "expanded",
+      "external_research": "labeled_supplementation",
+      "permissions": {
+        "external_verification": true,
+        "supplementary_explanation": true,
+        "external_visuals": true,
+        "curriculum_expansion": "minor_bridges_only",
+        "external_practice": true
+      },
+      "use_when": "The user permits added explanations or examples beyond the source."
+    },
+    "R-I": {
+      "source_policy": "independent",
+      "external_research": "permitted",
+      "permissions": {
+        "external_verification": true,
+        "supplementary_explanation": true,
+        "external_visuals": true,
+        "curriculum_expansion": true,
+        "external_practice": true
+      },
+      "use_when": "No supplied source controls the content."
+    },
+    "R-C": {
+      "source_policy": "comparative",
+      "external_research": "permitted",
+      "permissions": {
+        "external_verification": true,
+        "supplementary_explanation": true,
+        "external_visuals": true,
+        "curriculum_expansion": true,
+        "external_practice": true
+      },
+      "use_when": "The task compares claims or methods across sources."
+    },
+    "R-L": {
+      "source_policy": "comparative",
+      "external_research": "documented_search",
+      "permissions": {
+        "external_verification": true,
+        "supplementary_explanation": true,
+        "external_visuals": true,
+        "curriculum_expansion": true,
+        "external_practice": true
+      },
+      "use_when": "The learner requests an extensive literature review."
+    },
+    "R-R": {
+      "source_policy": "independent",
+      "external_research": "permitted",
+      "permissions": {
+        "external_verification": true,
+        "supplementary_explanation": true,
+        "external_visuals": true,
+        "curriculum_expansion": true,
+        "external_practice": true
+      },
+      "use_when": "The task is to recommend further-learning resources."
+    }
+  }
+}

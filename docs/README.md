@@ -1,0 +1,23 @@
+# Reference index
+
+Navigation aid only (canonical policy ownership and dependency activation live in [policy-registry.yaml](dispatch/policy-registry.yaml) and [runtime_pipeline.md](../core/runtime_pipeline.md)). Load only **Required** and applicable **Conditional** guidance for the current stage and objective (do **not** auto-read **Informational** files during normal authoring). Start with [router.md](../router.md) for a note route and the selected master under `blueprints/formats/`.
+
+| Need | Read | Classification |
+|---|---|---|
+| Direct-authoring execution pipeline & stage dependencies | [runtime pipeline](../core/runtime_pipeline.md) | Required (`scribe-notes` / `scribe-ytnotes`) |
+| Ambiguous or combined output | [routing policy](dispatch/routing-policy.md), [master registry](dispatch/master-registry.yaml), [subject registry](dispatch/subject-registry.yaml) | Required (routing) / Conditional (`subject-registry`) |
+| Existing notes, paths, YAML, and tags | [destination gate](procedures/authoring/pre-gen-gate.md), [properties](properties/properties-policy.md), [tags](properties/tag-taxonomy.md) | Required (`scribe-notes` / `ytnotes`; lookup-only for read-only cmds) |
+| Broad topic collection or unfamiliar discipline | [adaptive planning](procedures/authoring/adaptive-engine.md), [concept reasoning](procedures/authoring/concept-reasoning.md), [learner model](procedures/authoring/learner-model.md), [curriculum discovery](procedures/authoring/curriculum-discovery.md), [knowledge consistency](procedures/authoring/knowledge-consistency.md), [composition](procedures/authoring/composition-contract.md) | Conditional (`M1`/`M2`/`M5`/`M7` / bundles) |
+| Subject-specific theory, labs & misconceptions | [subject theory profiles & misconceptions](blueprints/components/subject-theory-profiles.md), [example engineering](blueprints/components/example-engineering.md), `blueprints/subjects/`, `blueprints/investigations/` | Conditional (by subject, `artifact_plan`, worked trace) |
+| Security or physical/wet-lab safety boundaries | [security education](procedures/safety/security-education.md), [physical lab safety](procedures/safety/physical-lab-safety.md) | Conditional (mandatory when triggered by topic/subject) |
+| Supplied source or disputed claim | [research](procedures/sourcing/research-engine.md), [claim verification](procedures/sourcing/claim-verification.md), [source fidelity](procedures/sourcing/source-fidelity.md) | Conditional (source supplied / restricted / research) |
+| Supplemental command or authoring branch | [command playbooks](procedures/authoring/command-playbooks.md) | Conditional (read only the matching branch; canonical command entrypoints and the runtime pipeline remain authoritative) |
+| Figure or visual diagram | [visual guidance](procedures/authoring/representations.md) | Conditional (visuals planned or figure supplied) |
+| New content note's companion investigation & Q&A bundle | [experimental lab contract](procedures/authoring/experimental-lab.md), [cheatsheet and interview Q&A pack](procedures/authoring/cheatsheet-interview.md), [mastery design](procedures/authoring/mastery-design.md) | Conditional (`artifact_plan`) |
+| Existing note revision & retention | [revision and linking](procedures/updating/revision-and-linking.md), [retention strategy](procedures/learning/revision-strategy.md) | Conditional (revisions, wikilinks, retention) |
+| Read-only existing-note quality audit (`/scribe-audit`) | [scribe-audit skill](../skills/scribe-audit/SKILL.md), [canonical theory rubric](procedures/review/theory-rubric.md), [adversarial theory review](procedures/review/adversarial-theory-review.md) | Required (`/scribe-audit`) |
+| Before saving notes | [manual verification](procedures/review/verification-checklist.md), [canonical theory rubric](procedures/review/theory-rubric.md), [educational editor](procedures/review/educational-editor.md), [adversarial theory review](procedures/review/adversarial-theory-review.md) | Required (`verification-checklist`, `theory-rubric` for `M1`) / Conditional (`editor`, `adversarial`) |
+
+The [template catalog](design/template-module-catalog.md) maps masters, variants, and subtemplates; [module catalog](blueprints/components/module-catalog.md) gives conditional teaching moves. Read one selected variant or subtemplate, not the full directories.
+
+**Informational (do not auto-load or execute during authoring):** [Repository architecture](design/system-overview.md), [migration history](specs/migration-notes.md), and the optional host infrastructure described in the architecture overview. The image-acquisition MCP is not connected to the installed skill and is restricted to its evaluation staging destination.
