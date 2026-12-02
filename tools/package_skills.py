@@ -28,7 +28,7 @@ FORBIDDEN_PERSONAL_PATTERNS = (re.compile(r"/home/main/"), re.compile(r"C:\\\\Us
 PROFILES: dict[str, dict[str, str]] = {
     "portable": {"skill_subdir": "scriptorium", "zip_name": "scriptorium-portable.zip"},
     "codex": {"skill_subdir": ".agents/skills/scriptorium", "zip_name": "scriptorium-codex.zip"},
-    "claude": {"skill_subdir": "skills/scriptorium", "zip_name": "scriptorium-claude-plugin.zip"},
+    "claude": {"skill_subdir": ".claude/skills/scriptorium", "zip_name": "scriptorium-claude.zip"},
     "gemini": {"skill_subdir": ".gemini/skills/scriptorium", "zip_name": "scriptorium-gemini.zip"},
     "copilot": {"skill_subdir": ".github/skills/scriptorium", "zip_name": "scriptorium-copilot.zip"},
 }
@@ -42,10 +42,10 @@ def _source_commit(repo_root: Path) -> str:
 
 
 def _plugin_meta(repo_root: Path) -> dict[str, Any]:
-    p = repo_root / ".claude-plugin" / "plugin.json"
+    p = repo_root / ".skills.json"
     if p.is_file():
         return json.loads(p.read_text(encoding="utf-8"))
-    return {"name": "scriptorium", "version": "2.0.0", "description": "Scriptorium educational note-generation skill."}
+    return {"name": "scriptorium", "version": "2.1.0-rc.1", "description": "Create, audit, and study Obsidian notes with six Scriptorium skills."}
 
 
 def _collect_runtime_files(repo_root: Path) -> list[str]:
@@ -93,7 +93,7 @@ def build_profile(repo_root: Path, output_dir: Path, profile: str) -> dict[str, 
     spec = PROFILES[profile]
     meta = _plugin_meta(repo_root)
     commit = _source_commit(repo_root)
-    profile_root = output_dir / ("claude-plugin" if profile == "claude" else profile)
+    profile_root = output_dir / profile
     if profile_root.exists():
         shutil.rmtree(profile_root)
     skill_root = profile_root / spec["skill_subdir"]
@@ -113,11 +113,6 @@ def build_profile(repo_root: Path, output_dir: Path, profile: str) -> dict[str, 
             data = src.read_bytes()
         dst.write_bytes(data)
         manifest_files.append({"path": rel, "sha256": _sha256_bytes(data), "size": len(data)})
-
-    if profile == "claude":
-        cp_dir = profile_root / ".claude-plugin"
-        cp_dir.mkdir(parents=True, exist_ok=True)
-        (cp_dir / "plugin.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
     manifest = {
         "package_name": meta.get("name", "scriptorium"),
@@ -195,9 +190,9 @@ def verify_package(skill_root: Path) -> list[str]:
 
 
 def sync_adapters(repo_root: Path) -> list[str]:
-    """Synchronize workspace discovery wrappers under .agents/.claude/.gemini from canonical SKILL.md & skills/."""
+    """Synchronize workspace discovery wrappers under .agents/.claude/.gemini/.github from canonical SKILL.md & skills/."""
     updated: list[str] = []
-    prefixes = (".agents/skills", ".claude/skills", ".gemini/skills")
+    prefixes = (".agents/skills", ".claude/skills", ".gemini/skills", ".github/skills")
     root_text = (repo_root / "SKILL.md").read_text(encoding="utf-8")
     root_fm = vr._parse_frontmatter(root_text) or {}
     root_desc = str(root_fm.get("description", "")).strip()

@@ -18,7 +18,7 @@ from urllib.parse import unquote
 import yaml
 
 SKIP_DIRS = {".git", ".venv", "venv", "__pycache__", ".pytest_cache", "node_modules"}
-ADAPTER_PREFIXES = (".agents/skills/", ".claude/skills/", ".gemini/skills/")
+ADAPTER_PREFIXES = (".agents/skills/", ".claude/skills/", ".gemini/skills/", ".github/skills/")
 
 
 @dataclass

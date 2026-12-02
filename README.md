@@ -98,15 +98,25 @@ Open the entire checkout as a workspace in your preferred agent.
 
 | Platform | Installation mechanism | Evidence | Notes |
 | :--- | :--- | :--- | :--- |
-| Antigravity | Workspace [`.agents/skills/`](.agents/skills/) or `dist/portable/` | `L4` | Verified checkout discovery, retrieval & isolated runtime |
+| Antigravity | Workspace [`.agents/skills/`](.agents/skills/), [`.skills.json`](.skills.json), or `dist/portable/` | `L4` | Verified checkout discovery, retrieval & isolated runtime |
 | OpenAI Codex CLI | `dist/codex/` (`.agents/skills/scriptorium/`) or workspace | `L2` | Static package & install verified (`SKILL.md`); live Codex CLI untested |
-| Claude Code | `dist/claude-plugin/` or `.claude/skills/` | `L2` | Static plugin & skill package verified; live Claude Code CLI untested |
-| Gemini CLI | `dist/gemini/` (`.gemini/skills/scriptorium/`) or workspace | `L2` | Static package verified; live Gemini CLI untested |
-| GitHub Copilot | `dist/copilot/` (`.github/skills/scriptorium/`) | `L2` | Static package verified; live Copilot execution untested |
-| Claude Desktop / Cowork | Upload `dist/claude-plugin/scriptorium-claude-plugin.zip` or `dist/portable/scriptorium-portable.zip` | `L1` | Documented upload only; no dedicated profile or local vault |
+| Claude Code | `dist/claude/` or [`.claude/skills/`](.claude/skills/) | `L2` | Static skill package verified; live Claude Code CLI untested |
+| Gemini CLI | `dist/gemini/` or [`.gemini/skills/`](.gemini/skills/) | `L2` | Static package verified; live Gemini CLI untested |
+| GitHub Copilot | `dist/copilot/` or [`.github/skills/`](.github/skills/) | `L2` | Static package verified; live Copilot execution untested |
+| Claude Desktop / Cowork | Upload `dist/claude/scriptorium-claude.zip` or `dist/portable/scriptorium-portable.zip` | `L1` | Documented upload only; no dedicated profile or local vault |
 | ChatGPT (Web / Custom GPTs / Projects) | Manual import of `SKILL.md` / selected references | `L1` | No native `SKILL.md` directory discovery, dedicated build, or local vault |
 
-Do **not** copy a lone `.agents/skills/scribe-notes/` subfolder out of the checkout—it links back to the repository root. For standalone installation, build self-contained packages and install/update/uninstall safely (`install_skills.py` installs the single `scriptorium/` bundle rather than separate top-level `/scribe-*` directories):
+Do **not** copy a lone `.agents/skills/scribe-notes/` subfolder out of the checkout—it links back to the repository root.
+
+#### Windows PowerShell (install `scriptorium` + all 6 `/scribe-*` commands for all agents)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/install_skills.ps1
+```
+
+This installs the self-contained `scriptorium` runtime **and** top-level `scribe-notes`, `scribe-ytnotes`, `scribe-doubt`, `scribe-quiz`, `scribe-audit`, and `scribe-setfolder` entrypoints into `~/.agents/skills`, `~/.claude/skills`, `~/.gemini/skills`, `~/.codex/skills`, and `~/.copilot/skills` so every agent discovers all commands directly. Target specific agents with `-Agents gemini,claude` or uninstall with `-Uninstall`.
+
+#### Cross-platform Python installer (single `scriptorium/` bundle)
 
 ```bash
 python3 tools/package_skills.py --target all --check
@@ -115,7 +125,7 @@ python3 tools/install_skills.py --update --package dist/portable/scriptorium-por
 python3 tools/install_skills.py --uninstall --dest ~/.agents/skills
 ```
 
-Standalone `scriptorium/` bundles expose `/scribe-*` definitions inside `skills/`; if your host only discovers top-level skill directories or does not expose `/scribe-*` slash commands natively, invoke `scriptorium` by name or request the task in natural language.
+Repository checkouts expose all 7 skills via [`.skills.json`](.skills.json), [`.agents/skills.json`](.agents/skills.json), and synced adapter directories (`.agents/skills/`, `.claude/skills/`, `.gemini/skills/`, `.github/skills/`). Standalone `scriptorium/` ZIP bundles expose `/scribe-*` definitions inside `skills/`; if your host only discovers top-level skill directories, use `tools/install_skills.ps1` or invoke `scriptorium` by name.
 
 ### 02 — Choose your notes folder
 
