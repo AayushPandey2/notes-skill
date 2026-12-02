@@ -33,3 +33,33 @@ Every criterion requires **citing concrete output passages**. Author self-attest
 | **Writing Tone & Continuity (`5%`)** | University-textbook prose with natural pauses, chapter continuity, and clear causal transitions | Compressed research-paper shorthand, multi-step dense sentences, robotic meta-headings, internal-template leakage, or disconnected sections |
 | **Formatting & Reading Experience (`5%`)** | Native Obsidian H1–H4 headings, semantic callouts (`[!info]`..`[!abstract]-`), 3 progressive disclosure layers, spacing, and compact tables cleanly applied | Broken callouts/tables, oversized collapsed blocks, wide formula-stuffed cells, fragmented prose, or hidden essential reasoning |
 | **Mandatory Integrity Conditions *(Non-overrideable)*** | Honors active `source_policy` permissions, safety boundaries, non-execution rules, domain neutrality (no leaked ML boilerplate in non-ML topics), and epistemic distinctions | Critical correctness, safety, source-integrity, authorization, or essential-prerequisite defects; fabricated assets/citations; or script generation — **fails acceptance regardless of numerical score** |
+
+## 4. Canonical 11-Criterion Editorial & Presentation Scoring Rubric
+
+Evaluate editorial, formatting, mathematical typesetting, and visual presentation quality using these exact weights (totaling `100%`). Every criterion score requires cited evidence from the inspected note; never fabricate scores or mark renderer-dependent dimensions verified when live Obsidian rendering did not run:
+
+| Criterion | Weight | Observable Evidence Standard |
+|---|---:|---|
+| **Document architecture** | 10% | Clear adaptive hierarchy, single H1, balanced H2–H4 depth, accurate TOC, zero empty boilerplate |
+| **Paragraph readability** | 12% | One primary teaching move per paragraph, natural 30–80 word flow, zero walls of text or 1-sentence fragmentation |
+| **Language and writing quality** | 10% | Calm textbook educator voice, split multi-claim sentences, zero banned filler/dramatic clichés, precise terminology |
+| **Spacing and whitespace** | 8% | Single blank lines around all blocks, clean callout `>` quoting, restrained dividers, UTF-8/LF source hygiene |
+| **Mathematical presentation** | 15% | Vertical `aligned` derivations, separated governing equations, selective `\boxed{}`, local notation, 8-part worked examples |
+| **Typography and emphasis** | 7% | Semantic bold/italics/inline-code separation, official capitalization, restrained parentheses, non-color accessibility |
+| **Visual hierarchy** | 10% | Immediate distinction across concepts, definitions, equations, examples, warnings, advanced folds, and checkpoints |
+| **Diagram and figure integration** | 10% | Purposeful web/supplied visuals (zero generated images), adjacent Before/Image/Caption/After flow, concise non-redundant captions, valid local assets |
+| **Tables, lists and callouts** | 8% | Compact right-aligned numeric tables, valid list continuity, short focused callouts, flat checkpoints without 3-level nesting |
+| **Navigation and Markdown integrity** | 5% | Valid YAML, valid internal anchors/wikilinks, balanced code fences/math delimiters, zero unresolved placeholders |
+| **Responsive readability** | 5% | Clean narrow-screen equation/table/callout/image behavior; **mark `unverified` unless live desktop & mobile Obsidian rendering was inspected** |
+| **Total** | **100%** | Weighted sum across verified dimensions; Critical structural failure overrides any aggregate score |
+
+### Editorial Score Interpretation
+
+| Score | Interpretation |
+|---:|---|
+| `95–100` | Exceptional editorial quality (requires strong evidence across all applicable dimensions) |
+| `90–94` | Excellent |
+| `80–89` | Strong, with refinement needed |
+| `70–79` | Acceptable draft |
+| `60–69` | Significant revision required |
+| `< 60` | Poor presentation quality |

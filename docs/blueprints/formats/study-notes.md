@@ -1,8 +1,6 @@
 # Format Blueprint: M2 — Study Notes (Source-Anchored)
 
-*Master ID: `M2` (`study_notes`, variant: `lecture-order.md`). Default artifact policy: `theory_bundle` per [master-registry.yaml](../../dispatch/master-registry.yaml). Use line-1 Standard Obsidian Properties YAML (`topic`, `tags`, `master_topic`, `domain`, `note_type: study-notes`) per [properties-policy.md](../../properties/properties-policy.md).*
-
-# <Topic / Source Title>
+*Master ID: `M2` (`study_notes`, variant: `lecture-order.md`). Default artifact policy: `theory_bundle` per [master-registry.yaml](../../dispatch/master-registry.yaml). Use line-1 Standard Obsidian Properties YAML (`topic`, `tags`, `master_topic`, `domain`, `note_type: study-notes`) per [properties-policy.md](../../properties/properties-policy.md), followed by a single `# <Topic / Source Title>` `H1` heading and the canonical formatting rules in [authoring_rules.md](../../../core/authoring_rules.md).*
 
 ## 1. Source Context & Learning Goals
 

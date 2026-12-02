@@ -23,9 +23,9 @@ The MCP service currently exposes `acquire_existing_image` and accepts only the 
 
 The service does not assess image copyright, scientific accuracy, or educational suitability. Its result currently leaves license and creator metadata empty. The educational workflow's source-permission, rights-checking, attribution, and image-inspection requirements still apply independently; the service grants no permission to browse in strict-source mode, write to arbitrary destinations, generate images, or bypass host authorization. Platform support: the service relies on POSIX directory descriptors and advisory file locking (`fcntl.flock`, `os.O_NOFOLLOW`, `os.O_DIRECTORY`, `dir_fd`); Linux/POSIX is supported, and Windows is unsupported and untested.
 
-## Maintainer validation and CI boundaries
+## Maintainer packaging and CI boundaries
 
-Repository maintenance checks (`tools/validate_repository.py`, `tools/package_skills.py`, `tools/install.py`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-only deterministic tools wired into `.github/workflows/repository-integrity.yml`. They validate static Markdown links, heading anchors, JSON/YAML syntax, registry targets, platform adapter parity, reproducible self-contained skill packaging, and offline MCP safety invariants—never educational note quality, live network downloads, or LLM execution, and never invoked during ordinary authoring.
+Repository maintenance scripts (`package.json`, `scripts/cli.mjs`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-side tools wired into `.github/workflows/repository-integrity.yml`. They handle reproducible self-contained skill packaging, cross-agent installation/updating/uninstallation, wrapper synchronization, and offline MCP safety tests—never invoked during ordinary educational runtime authoring (`core/authoring_rules.md` `FMT-001` governs authoring instructions). Live Obsidian desktop/mobile UI rendering remains distinct from static syntax inspection and is reported honestly as `unverified` unless explicitly rendered in Obsidian.
 
 ## Compatibility limits
 

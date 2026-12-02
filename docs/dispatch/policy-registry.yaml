@@ -160,6 +160,14 @@ policies:
     activation:
       commands: [scribe-notes, scribe-ytnotes, scribe-audit]
 
+  educational_editor:
+    id: EDIT-001
+    path: docs/procedures/review/educational-editor.md
+    stage: AUTHOR-7
+    classification: conditional
+    activation:
+      masters: [M1, M2, M4, M5, M6, M7, video_notes]
+
   theory_rubric:
     id: RUB-001
     path: docs/procedures/review/theory-rubric.md

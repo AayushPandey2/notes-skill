@@ -1,0 +1,22 @@
+{
+  "name": "scriptorium",
+  "version": "2.1.0-rc.1",
+  "description": "Create, audit, and study Obsidian notes with six Scriptorium skills.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "bin": {
+    "scriptorium": "./scripts/cli.mjs"
+  },
+  "scripts": {
+    "skill:install": "node scripts/cli.mjs install",
+    "skill:install:all": "node scripts/cli.mjs install --all",
+    "skill:update": "node scripts/cli.mjs update",
+    "skill:uninstall": "node scripts/cli.mjs uninstall",
+    "skill:dry-run": "node scripts/cli.mjs install --dry-run",
+    "skill:package": "node scripts/cli.mjs package --target all --check",
+    "sync-adapters": "node scripts/cli.mjs sync-adapters"
+  }
+}

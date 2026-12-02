@@ -27,7 +27,32 @@ Distinguish these six distinct activities cleanly:
 - Confirm the [root non-execution rule](../../../SKILL.md#scriptorium) and any active [security](../safety/security-education.md) or [physical-lab](../safety/physical-lab-safety.md) boundaries. For a lab or implementation, inspect the actual trace and snippets using the applicable [lab integrity rules](../authoring/experimental-lab.md) and selected practical guidance.
 
 ### `VERIFY-5` — Presentation, Mathematics, Visuals, Metadata, Links & Bounded Acceptance (Before Saving)
-- Check the draft against the applicable [authoring rules](../../../core/authoring_rules.md) and [properties policy](../../properties/properties-policy.md). Apply [revision-and-linking.md](../updating/revision-and-linking.md) when revising existing notes, emitting multi-artifact bundles, or writing internal vault wikilinks (skip for genuinely standalone new compact notes containing no vault wikilinks). For substantive mathematics, read with folds closed and open, then apply the [math policy](../../../core/math_gates.md), including its table rules. If an artifact needs figures, apply the [visual policy](../authoring/representations.md) and confirm each required asset is inspected and ready to publish.
+- Check the draft against the canonical editorial contract in [authoring_rules.md](../../../core/authoring_rules.md) (`FMT-001`) and [properties policy](../../properties/properties-policy.md). Apply [revision-and-linking.md](../updating/revision-and-linking.md) when revising existing notes, emitting multi-artifact bundles, or writing internal vault wikilinks (skip for genuinely standalone new compact notes containing no vault wikilinks). For substantive mathematics, read with folds closed and open, then apply [math_gates.md](../../../core/math_gates.md) (`MATH-001`), including vertical alignment and table rules. If an artifact needs figures, apply [representations.md](../authoring/representations.md) (`VIS-001`) and confirm each required asset is inspected and ready to publish.
+
+#### Mandatory Structural Checks (`F01`–`F20`) & Editorial Heuristics (`E01`–`E20`)
+Verify every generated note against all 20 mandatory structural checks (`F01`–`F20`—hard requirements where Critical/Major failures block unconditional acceptance) and evaluate the 20 editorial heuristics (`E01`–`E20` in [educational-editor.md](educational-editor.md)—configurable review triggers, never blind auto-rejections):
+
+| ID | Mandatory Structural Check | ID | Mandatory Structural Check |
+|---|---|---|---|
+| `F01` | Valid UTF-8 source without replacement chars | `F11` | No accidental trailing whitespace (preserve intentional `  ` hard breaks) |
+| `F02` | Valid line-1 YAML frontmatter (no duplicate keys) | `F12` | Valid local asset references (existence, path, case, dimensions) |
+| `F03` | Exactly one document-level `H1` title | `F13` | No unintended empty sections |
+| `F04` | Valid `H1`–`H4` hierarchy (no skips, bold pseudo-headings, or numbering drift) | `F14` | No unresolved placeholders (`<Topic>`, `TBD`, `[insert ...]`) |
+| `F05` | Valid internal navigation (`[[#Heading]]`, `[label](#anchor)`) | `F15` | No conflicting duplicated heading anchors |
+| `F06` | Balanced code fences (matching delimiter char and length) | `F16` | Valid file paths (no `..` traversal or invalid/missing local links) |
+| `F07` | Balanced math delimiters (`$` / `$$`, flush-left display blocks) | `F17` | Required single blank-line block separation (no stacked blank lines) |
+| `F08` | Valid table structure (valid separators, uniform column counts) | `F18` | Consistent LF line endings, no unintended tabs, final newline |
+| `F09` | Valid Obsidian callout syntax (`> [!type]`, quoted interior lines) | `F19` | Valid math environment nesting (`\begin{...}`/`\end{...}`, balanced `{}`) |
+| `F10` | Valid list indentation & ordered-list continuity | `F20` | Preservation of required mathematical and educational content |
+
+#### Seven Rendering Layers & Actionable Finding Format
+Evaluate and report the seven rendering layers distinctly—**never claim live Obsidian desktop/mobile rendering passed from static source inspection or generic Markdown preview alone**:
+- *Static / source layers:* **(1)** Markdown source quality, **(2)** Markdown syntax correctness, **(3)** Static mathematical syntax & environment balance.
+- *Renderer / device layers (mark `unverified` unless live rendered):* **(4)** Target Obsidian renderer behavior, **(5)** Light/dark/custom theme presentation, **(6)** Desktop readability, **(7)** Mobile narrow-screen readability.
+
+Record findings with actionable specificity (never vague `"Formatting could be improved"`):
+- `Rule ID` · `File` · `Line or Section` · `Finding` · `Severity` (`critical` / `major` / `moderate` / `minor` by actual impact) · `Evidence` · `Recommended Correction` · `Validation Status`.
+
 **Ten Independent Educational Acceptance Gates (Gates A–J):** Check each applicable gate against concrete passages before approving the artifact; mark a gate inapplicable only when genuinely outside the resolved format or strict-source scope:
 
 | Acceptance Gate | Observable Evidence Required |

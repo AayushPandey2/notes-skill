@@ -1,35 +1,47 @@
-# Cognitive Load, Editorial Quality & Reader Accessibility
+# Cognitive Load, Editorial Review Pass & Quality Heuristics (`EDIT-001`)
 
 ## Purpose
 
-Review substantive notes from the **reader's perspective** so prose is clear, learnable, and accessible across laptops, tablets, and plain Obsidian without plugins—strictly honoring the **Educational & Mathematical Depth Preservation Contract** in [theory_quality_contract.md](../../../core/theory_quality_contract.md) (never trimming unique educational information, consequential mathematical derivation steps, intermediate transformations, or formula-construction explanations merely for length). Apply **Three-Level Progressive Disclosure** ([authoring_rules.md](../../../core/authoring_rules.md)): keep essential intuition, definitions, governing mechanisms, assumptions, and failure conditions in the *Main reading path* (visible prose); keep consequential intermediate equations in the main path, move full derivations as appropriate, extended algebra, optional formal proofs, line-by-line code walkthroughs, and extra calculations to *Expandable detail*; and link deep prerequisites or related topics as *Linked reference*.
+Review substantive notes from the **reader's perspective** under [authoring_rules.md](../../../core/authoring_rules.md) (`FMT-001`) and [math_gates.md](../../../core/math_gates.md) (`MATH-001`) so prose is clear, well-paced, mathematically readable, and accessible across desktop and mobile without plugins—strictly honoring the **Educational & Mathematical Depth Preservation Contract** in [theory_quality_contract.md](../../../core/theory_quality_contract.md) (never trimming unique educational information, consequential derivation steps, intermediate transformations, or formula explanations merely for length).
 
-## 1. Editorial Dimensions & Productive vs. Redundant Repetition
+## 1. Editorial Pass Responsibilities (`AUTHOR-5` / `AUTHOR-7`)
 
-Distinguish **redundant repetition** (restating a definition verbatim immediately after explaining it $\to$ merge or link to canonical home) from **productive retrieval repetition** (deliberate brief recaps or cross-context comparisons that aid memory $\to$ preserve).
+Inspect and refine every substantive draft across these editorial dimensions while preserving full mathematical and conceptual meaning:
+- **Structure & headings:** Adaptive document architecture, consistent Title Case capitalization, optional parent-child numbering accuracy, concise non-compound headings, and TOC alignment.
+- **Paragraphs & prose:** Semantic paragraph boundaries (30–80 word / 2–4 sentence flexible heuristic; no 1-sentence fragmentation), clear sentence splitting, calm textbook voice, and elimination of banned AI/transitional filler.
+- **Whitespace & typography:** Block-level blank-line separation, source hygiene, semantic bold/italic/inline-code usage, official capitalization, and restrained punctuation.
+- **Mathematics & worked examples:** Vertical `aligned` derivations (no horizontal `\implies` chains), separated independent equations, compact local `Where:` notation, heading-framed 8-part worked examples (`### Worked Example — <Title>`), and narrow-screen overflow avoidance.
+- **Callouts, tables, lists & visuals:** Short focused callouts (no multi-stage worked examples or 3-level nested boxes), compact right-aligned numeric tables, continuous lists (no subsections buried inside list items), adjacent visual placement, concise captions distinct from prose interpretations, and mobile readability.
 
-| Editorial Defect | Targeted Repair |
-|---|---|
-| **Repeated definition** | Merge or refer to canonical home |
-| **Dense / overloaded passage** | Split at logical boundary; introduce notation/terms progressively |
-| **Structural fragmentation** | Combine closely related micro-sections into one coherent flow |
-| **Essential reasoning hidden in folds** | Restore core explanation to visible prose (notes must stay readable with all callouts collapsed) |
-| **Repeated callouts** | Consolidate into purposeful callouts |
-| **False depth, dramatic tone & AI signatures** | Replace dramatic claims (`"fatal flaw"`, `"catastrophic failure"`, `"revolutionary breakthrough"`) and AI signatures (`"In simple words"`, repeated `"Imagine that"`, `"Let us understand"`, generic key-takeaway boxes) with calm textbook mechanisms without shortening proofs |
-| **Compressed research-paper language & later-section thinning** | Unpack multi-step sentences into one teaching move at a time; ensure late advanced sections retain full clarity and depth |
-| **Jargon-first opening / oversized pre-intuition navigation** | Open with plain-language intuition and a concrete scenario before dense definitions or large TOC blocks |
-| **Wide formula-stuffed tables** | Keep tables compact and explain multi-step arithmetic/derivations separately in prose and aligned displays |
-| **Overly dense compound headings** | Use clear, student-friendly headings tied directly to the question or mechanism |
+## 2. Editorial Heuristic Signals (`E01`–`E20`)
 
-**Paragraph Contribution Test:** Every substantive paragraph must perform at least one primary teaching function—**Motivation**, **Definition**, **Intuition**, **Mechanism**, **Justification**, **Example**, **Interpretation**, **Qualification**, **Transition**, or **Synthesis**. Any paragraph performing none of these functions (e.g., pure restatement, decorative throat-clearing, or empty recap) must be tightened, merged, or cut.
+Treat `E01`–`E20` as **configurable review triggers**, never unconditional auto-rejection rules (for example, a coherent complex explanation or genuinely wide matrix may be warranted):
 
-## 2. Reader Experience & Accessibility
+| ID | Review Trigger | Targeted Editorial Repair |
+|---|---|---|
+| `E01` | Excessively long paragraphs | Split at semantic task boundary (context, definition, intuition, math, interpretation) |
+| `E02` | Excessively long prose sentences | Split multi-claim chained sentences into clear cause-and-effect steps |
+| `E03` | Overloaded or compound headings | Split comma/conjunction topic lists into focused `H2`/`H3` subheadings |
+| `E04` | Dense mathematical expressions | Convert horizontal chains to `aligned` blocks; separate `\qquad`-joined formulas |
+| `E05` | Oversized callouts | Move multi-step worked examples or whole subsections out to ordinary `###` headings |
+| `E06` | Excessive callout nesting | Flatten 3-level nested callouts into `### Concept Checkpoint` + `> [!hint]-` + `> [!success]-` |
+| `E07` | Excessive callout density | Restore connected prose dominance; remove stacked decorative callouts |
+| `E08` | Overloaded tables | Condense cells, split wide tables, or move derivations out to display equations |
+| `E09` | Excessive bold formatting | Bold terms only on first definition or critical semantic labels |
+| `E10` | Unnecessary parentheses | Promote lengthy parenthetical qualifications into standalone sentences |
+| `E11` | Repetitive transitional language | Cut *"It is important to note that"*, *"Let us now understand"*, *"Imagine that"*, and dramatic clichés |
+| `E12` | Excessive section fragmentation | Merge consecutive 1-sentence micro-paragraphs and remove excessive `---` dividers |
+| `E13` | Redundant captions | Keep figure captions to 1 concise identifying sentence; move explanation to adjacent prose |
+| `E14` | Repeated explanations | Merge duplicated definitions/paragraphs into one canonical home while retaining helpful retrieval cues |
+| `E15` | Major concepts hidden inside lists | Promote multi-paragraph/equation list items into dedicated `H3` subsections |
+| `E16` | Undefined mathematical symbols | Define newly introduced symbols locally at first use or in a compact `Where:` block |
+| `E17` | Missing conceptual transitions | Introduce equations and visuals in prose before displaying them; connect adjacent chapters |
+| `E18` | Inconsistent terminology | Standardize official casing (`NumPy`, `PyTorch`, `scikit-learn`) and consistent notation |
+| `E19` | Poorly positioned visuals | Place visuals beside the matching explanation; eliminate trailing galleries |
+| `E20` | Missing educational interpretation | Follow worked calculations and figures with clear physical, geometric, or domain interpretation |
 
-- Read the mathematical prose with formula folds closed. Split dense inline algebra into displays and use prose to connect the operations. Merge adjacent folds when they serve the same result.
-- Split overly wide tables into focused single-question tables; keep code and displayed math lines readable without horizontal overflow.
-- Provide meaningful figure captions and textual equivalents; never rely solely on color to distinguish curves or states.
-- Ensure navigation (`[[#Heading]]` TOC, callouts, wikilinks) works in standard Obsidian without requiring third-party plugins.
+## 3. Productive Repetition, Continuity & Reader Diagnostics
 
-- **Chapter continuity check:** Review the note as one continuous educational narrative, verifying that major sections share meaningful conceptual relationships and explicitly explaining why a new concept is introduced whenever that link is not obvious—never accept a collection of independently correct but disconnected sections.
-- **Negative writing diagnostics:** Actively inspect for *formula dumping, definition dumping, premature abstraction, excessive compression, misleading simplification, decorative visuals, callout overload, internal-template leakage, unedited internal verification residue* (abandoned conflicting numbers left beside corrected values, inline self-correction monologues, or editorial self-notes, while **preserving** deliberate learner-facing verification steps such as checking integrals by differentiation or contrasting named common mistakes), *unnecessary repetition, unsupported conclusions, abrupt conceptual transitions,* and *unexplained notation changes*—repairing actual defects directly and propagating corrected numbers across all dependent equations, tables, and prose rather than mechanically padding content.
-- Read one whole learning unit as the intended learner. Separate crowded paragraphs at changes in intellectual task. Expand any heading that merely names a mechanism the reader must reconstruct. Check that each figure earns its space and each worked contrast changes the intended outcome or exposes an invariant. Repair supporting examples, captions, and formulas when the underlying explanation changes.
+- **Distinguish productive vs. redundant repetition:** Merge verbatim repeated definitions, duplicated caption/prose explanations, and empty template boilerplate; preserve deliberate brief retrieval cues and cross-context comparisons that reinforce memory.
+- **Paragraph Contribution Test:** Every substantive paragraph must serve a clear teaching move (**Context, Definition, Intuition, Mechanism, Justification, Example, Interpretation, Qualification, Transition, or Synthesis**). Tighten or cut decorative throat-clearing.
+- **Negative writing diagnostics & continuity check:** Read the note end-to-end with collapsed (`-`) folds closed first, then expanded. Verify conceptual continuity across sections, fix *formula/definition dumping, premature abstraction, internal-template leakage, unedited verification residue,* and propagate any repaired value across all dependent equations, tables, captions, and companions.

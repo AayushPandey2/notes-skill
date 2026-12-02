@@ -14,7 +14,7 @@ Built for curious minds. Designed for Obsidian.
 
 [![Obsidian](https://img.shields.io/badge/Obsidian-7C3AED?style=flat-square&logo=obsidian&logoColor=white)](https://obsidian.md/)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-18181B?style=flat-square&logo=github&logoColor=white)](SKILL.md)
-[![Python](https://img.shields.io/badge/Installer-Python-3776AB?style=flat-square&logo=python&logoColor=white)](tools/install.py)
+[![Node.js](https://img.shields.io/badge/Installer-npm_/_Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](scripts/cli.mjs)
 [![License](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
 [![Stars](https://img.shields.io/github/stars/AayushPandey2/notes-skill?style=flat-square&color=A78BFA)](https://github.com/AayushPandey2/notes-skill/stargazers)
@@ -148,37 +148,43 @@ Every stage is guided by educational policies, subject-specific blueprints and q
 
 Scriptorium is an instruction-based agent skill, not a standalone application.
 
-The installation utility requires Git and Python 3. No separate Python environment, Obsidian plugin or external Python package is required for the standard skill installation.
+The npm CLI requires Node.js 18+ (zero external npm dependencies). No Python environment, Obsidian plugin, or external package is required for standard skill installation.
 
-### Linux / macOS
+### One-command install (all detected agents)
 
-Clone the repository and run the installer.
+Run a single snippet on Linux, macOS, or Windows without manually cloning first:
+
+```bash
+npx --yes github:AayushPandey2/notes-skill install
+```
+
+To install into every standard core agent directory even if not yet created:
+
+```bash
+npx --yes github:AayushPandey2/notes-skill install --all
+```
+
+### Local repository checkout
+
+If you have cloned the repository locally, use the npm scripts directly:
 
 ```bash
 git clone https://github.com/AayushPandey2/notes-skill.git
 cd notes-skill
-python3 tools/install.py
+npm run skill:install
 ```
 
-### Windows / PowerShell
-
-```powershell
-git clone https://github.com/AayushPandey2/notes-skill.git
-Set-Location notes-skill
-py -3 tools/install.py
-```
-
-The installer automatically detects supported agent directories and installs Scriptorium together with all six `/scribe-*` commands.
+The installer automatically detects supported agent directories (`~/.agents`, `~/.codex`, `~/.claude`, `~/.gemini`, `~/.gemini/antigravity`, `~/.copilot`, `~/.cursor`, `~/.windsurf`, `~/.opencode`) and installs Scriptorium together with all six `/scribe-*` commands.
 
 ### Installation options
 
-| Operation | Linux / macOS | Windows |
+| Operation | One-snippet (`npx`) | Local checkout (`npm run`) |
 | :--- | :--- | :--- |
-| Auto-detect agents | `python3 tools/install.py` | `py -3 tools/install.py` |
-| Standard agent folders | `python3 tools/install.py --all` | `py -3 tools/install.py --all` |
-| Preview installation | `python3 tools/install.py --dry-run` | `py -3 tools/install.py --dry-run` |
-| Update | `python3 tools/install.py --update` | `py -3 tools/install.py --update` |
-| Uninstall | `python3 tools/install.py --uninstall` | `py -3 tools/install.py --uninstall` |
+| Auto-detect agents | `npx --yes github:AayushPandey2/notes-skill install` | `npm run skill:install` |
+| Standard agent folders | `npx --yes github:AayushPandey2/notes-skill install --all` | `npm run skill:install:all` |
+| Preview installation | `npx --yes github:AayushPandey2/notes-skill install --dry-run` | `npm run skill:dry-run` |
+| Update | `npx --yes github:AayushPandey2/notes-skill update` | `npm run skill:update` |
+| Uninstall | `npx --yes github:AayushPandey2/notes-skill uninstall` | `npm run skill:uninstall` |
 
 <details>
 <summary><b>Advanced installation</b></summary>
@@ -190,31 +196,25 @@ Install into a specific agent directory.
 **Linux / macOS**
 
 ```bash
-python3 tools/install.py --dest "$HOME/.agents/skills"
+npm run skill:install -- --dest "$HOME/.agents/skills"
 ```
 
 **Windows / PowerShell**
 
 ```powershell
-py -3 tools/install.py --dest "$HOME\.agents\skills"
+npm run skill:install -- --dest "$HOME\.agents\skills"
 ```
 
-Preview installations without modifying files.
+Preview installations across all standard agent folders without modifying files:
 
 ```bash
-python3 tools/install.py --all --dry-run
+npm run skill:install:all -- --dry-run
 ```
 
-Build standalone skill packages.
+Build and verify standalone skill distribution packages:
 
 ```bash
-python3 tools/package_skills.py --target all --check
-```
-
-Windows equivalent:
-
-```powershell
-py -3 tools/package_skills.py --target all --check
+npm run skill:package
 ```
 
 Generated packages are placed under `dist/`.
@@ -247,20 +247,19 @@ For workspace-based usage, open the entire repository in your preferred agent. D
 
 Keep your installed skills synchronized with the latest repository changes.
 
-### Linux / macOS
+### One-command update
 
-Run from your existing repository checkout:
+```bash
+npx --yes github:AayushPandey2/notes-skill update
+```
+
+### Local repository checkout
+
+Run from your existing repository checkout (Linux, macOS, or Windows):
 
 ```bash
 cd notes-skill
-python3 tools/install.py --update
-```
-
-### Windows / PowerShell
-
-```powershell
-Set-Location notes-skill
-py -3 tools/install.py --update
+npm run skill:update
 ```
 
 The updater:
@@ -269,24 +268,15 @@ The updater:
 - Attempts a fast-forward pull when the checkout is clean.
 - Detects existing agent installations.
 - Refreshes the installed skill and command files.
-- Uses the local checkout if pulling is unavailable.
+- Uses local checkout files if pulling is unavailable.
 
 ### Manual update
 
 If you prefer managing repository updates yourself:
 
-**Linux / macOS**
-
 ```bash
 git pull --ff-only
-python3 tools/install.py
-```
-
-**Windows / PowerShell**
-
-```powershell
-git pull --ff-only
-py -3 tools/install.py
+npm run skill:install
 ```
 
 <details>
@@ -294,16 +284,16 @@ py -3 tools/install.py
 
 <br>
 
-**Linux / macOS**
+**One-command uninstall**
 
 ```bash
-python3 tools/install.py --uninstall
+npx --yes github:AayushPandey2/notes-skill uninstall
 ```
 
-**Windows / PowerShell**
+**From a local checkout**
 
-```powershell
-py -3 tools/install.py --uninstall
+```bash
+npm run skill:uninstall
 ```
 
 This removes managed skill installations without deleting your generated Obsidian notes.
@@ -556,10 +546,9 @@ scriptorium/
 │   ├── design/
 │   └── specs/
 │
-├── tools/                    # Repository utilities
-│   ├── install.py
-│   ├── package_skills.py
-│   └── validate_repository.py
+├── package.json              # npm scripts and CLI entrypoint
+├── scripts/                  # Zero-dependency Node.js installer and packager
+│   └── cli.mjs
 │
 ├── host_infrastructure/      # Optional host capabilities
 │
@@ -603,12 +592,23 @@ The core authoring skill remains instruction-only. Optional host infrastructure,
 | [Skill instructions](SKILL.md) | Primary agent behavior and entry point |
 | [Documentation index](docs/README.md) | Complete documentation navigation |
 | [System overview](docs/design/system-overview.md) | Architecture and design decisions |
-| [Runtime pipeline](core/runtime_pipeline.md) | Educational authoring workflow |
+| [Runtime pipeline](core/runtime_pipeline.md) | Educational authoring workflow and bounded repair |
+| [Authoring & formatting contract](core/authoring_rules.md) | Canonical editorial, heading, spacing, callout, table, typography, and rendering-layer contract (`FMT-001`) |
+| [Mathematical presentation](core/math_gates.md) | Mathematical inclusion, vertical `aligned` derivations, and 8-part worked examples (`MATH-001`) |
+| [Visual guidance](docs/procedures/authoring/representations.md) | Web-sourced/supplied visual rules, sizing tiers, captions, and asset integrity (`VIS-001`) |
 | [Teaching core](core/teaching_core.md) | Fundamental teaching principles |
 | [Quality contract](core/theory_quality_contract.md) | Educational quality requirements |
+| [Editorial audit](docs/specs/theory-editorial-audit.md) | Root-cause issue registry and policy ownership map |
 | [Blueprints](docs/blueprints/) | Formats, subjects and specialized presets |
 | [Procedures](docs/procedures/) | Authoring, review and research policies |
 | [Changelog](CHANGELOG.md) | Project changes and evolution |
+
+### Editorial Standards & Customization Boundaries
+
+All generated theory notes follow the single canonical editorial contract in [`core/authoring_rules.md`](core/authoring_rules.md), paired with [`core/math_gates.md`](core/math_gates.md) for vertical equation alignment and [`docs/procedures/authoring/representations.md`](docs/procedures/authoring/representations.md) for web-sourced/supplied visuals:
+
+- **Zero mandatory CSS:** Notes remain fully readable across Obsidian's default light, dark, and high-contrast themes without custom CSS or third-party plugins. Any optional user-supplied CSS must stay scoped via `cssclasses` and never compensate for invalid Markdown.
+- **Honest rendering boundaries:** Authoring checks inspect Markdown source, syntax, math structure, and local asset embeds statically; live Obsidian desktop and mobile UI rendering depends on the user's Obsidian host and is never claimed from static inspection alone.
 
 ### Capability boundaries
 
@@ -630,18 +630,11 @@ Good knowledge systems are built collectively.
 
 Contributions involving educational quality, subject blueprints, documentation, agent compatibility and repository improvements are welcome.
 
-Before submitting changes, run the repository integrity checks:
-
-**Linux / macOS**
+Before submitting changes, verify adapter sync and distribution packaging:
 
 ```bash
-python3 tools/validate_repository.py
-```
-
-**Windows / PowerShell**
-
-```powershell
-py -3 tools/validate_repository.py
+npm run sync-adapters
+npm run skill:package
 ```
 
 [Report an issue](https://github.com/AayushPandey2/notes-skill/issues/new) ·
