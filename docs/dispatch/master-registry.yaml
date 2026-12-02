@@ -62,5 +62,12 @@ subtemplates:
   scientific: docs/blueprints/domains/scientific.md
   historical: docs/blueprints/domains/historical.md
   empirical: docs/blueprints/domains/empirical.md
+knowledge_type_aliases:
+  comparative: conceptual
+  programming: computational
+  algorithmic: computational
+  architectural: computational
+  procedural: computational
+  research: empirical
 public_commands: [scribe-notes, scribe-ytnotes, scribe-doubt, scribe-quiz, scribe-audit, scribe-setfolder]
 video_intent_aliases: [scribe-ytnotes]

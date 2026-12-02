@@ -25,7 +25,7 @@ The service does not assess image copyright, scientific accuracy, or educational
 
 ## Maintainer validation and CI boundaries
 
-Repository maintenance checks (`tools/validate_repository.py`, `tools/package_skills.py`, `tools/install_skills.py`, `tests/test_repository_integrity.py`, `tests/test_packaging_and_install.py`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-only deterministic tools wired into `.github/workflows/repository-integrity.yml`. They validate static Markdown links, heading anchors, JSON/YAML syntax, registry targets, platform adapter parity, reproducible self-contained skill packaging, and offline MCP safety invariants—never educational note quality, live network downloads, or LLM execution, and never invoked during ordinary authoring.
+Repository maintenance checks (`tools/validate_repository.py`, `tools/package_skills.py`, `tools/install_skills.py`, `tools/evaluate.py`, `tests/test_repository_integrity.py`, `tests/test_packaging_and_install.py`, `tests/test_evaluation_infra.py`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-only deterministic tools wired into `.github/workflows/repository-integrity.yml`. They validate static Markdown links, heading anchors, JSON/YAML syntax, registry targets, platform adapter parity, reproducible self-contained skill packaging, evaluation schemas/gates, and offline MCP safety invariants—never educational note quality, live network downloads, or LLM execution, and never invoked during ordinary authoring.
 
 ## Evaluation and compatibility limits
 

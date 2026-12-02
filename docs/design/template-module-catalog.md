@@ -8,4 +8,4 @@ Use [router.md](../../router.md) and [routing-policy.md](../dispatch/routing-pol
 
 The [module catalog](../blueprints/components/module-catalog.md) lists optional teaching moves and [subject theory profiles](../blueprints/components/subject-theory-profiles.md) provides topic-family checklists and verified misconceptions. Load only selected entries, never full directories.
 
-[master-registry.yaml](../dispatch/master-registry.yaml), [subject-registry.yaml](../dispatch/subject-registry.yaml), and [instructional-registry.json](../procedures/authoring/instructional-registry.json) are declarative routing aids. They do not execute, validate, install aliases, or establish that an output was checked. [Manual verification](../procedures/review/verification-checklist.md) applies to actual output.
+[master-registry.yaml](../dispatch/master-registry.yaml) and [subject-registry.yaml](../dispatch/subject-registry.yaml) are declarative routing aids. They do not execute, validate, install aliases, or establish that an output was checked. [Manual verification](../procedures/review/verification-checklist.md) applies to actual output.

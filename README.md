@@ -98,15 +98,15 @@ Open the entire checkout as a workspace in your preferred agent.
 
 | Platform | Installation mechanism | Evidence | Notes |
 | :--- | :--- | :--- | :--- |
-| Antigravity | Workspace [`.agents/skills/`](.agents/skills/) or `dist/portable/` | `L4` | Verified checkout discovery & retrieval |
-| OpenAI Codex CLI | `dist/codex/` (`.agents/skills/scriptorium/`) or workspace | `L2` | Static package verified (`SKILL.md` standard) |
-| Claude Code | `dist/claude-plugin/` or `.claude/skills/` | `L2` | Static plugin & skill package verified |
-| Gemini CLI | `dist/gemini/` (`.gemini/skills/scriptorium/`) or workspace | `L2` | Static package verified |
-| GitHub Copilot | `dist/copilot/` (`.github/skills/scriptorium/`) | `L2` | Static package verified |
-| Claude Desktop / Cowork | Upload `dist/claude-plugin/scriptorium-claude-plugin.zip` or `dist/portable/scriptorium-portable.zip` | `L1` | Documented upload; local vault requires host access |
-| ChatGPT (Web / Custom GPTs / Projects) | Manual import of `SKILL.md` / selected references | `L1` | No native `SKILL.md` directory discovery or local vault |
+| Antigravity | Workspace [`.agents/skills/`](.agents/skills/) or `dist/portable/` | `L4` | Verified checkout discovery, retrieval & isolated runtime |
+| OpenAI Codex CLI | `dist/codex/` (`.agents/skills/scriptorium/`) or workspace | `L2` | Static package & install verified (`SKILL.md`); live Codex CLI untested |
+| Claude Code | `dist/claude-plugin/` or `.claude/skills/` | `L2` | Static plugin & skill package verified; live Claude Code CLI untested |
+| Gemini CLI | `dist/gemini/` (`.gemini/skills/scriptorium/`) or workspace | `L2` | Static package verified; live Gemini CLI untested |
+| GitHub Copilot | `dist/copilot/` (`.github/skills/scriptorium/`) | `L2` | Static package verified; live Copilot execution untested |
+| Claude Desktop / Cowork | Upload `dist/claude-plugin/scriptorium-claude-plugin.zip` or `dist/portable/scriptorium-portable.zip` | `L1` | Documented upload only; no dedicated profile or local vault |
+| ChatGPT (Web / Custom GPTs / Projects) | Manual import of `SKILL.md` / selected references | `L1` | No native `SKILL.md` directory discovery, dedicated build, or local vault |
 
-Do **not** copy a lone `.agents/skills/scribe-notes/` subfolder out of the checkout—it links back to the repository root. For standalone installation, build self-contained packages and install/update/uninstall safely:
+Do **not** copy a lone `.agents/skills/scribe-notes/` subfolder out of the checkout—it links back to the repository root. For standalone installation, build self-contained packages and install/update/uninstall safely (`install_skills.py` installs the single `scriptorium/` bundle rather than separate top-level `/scribe-*` directories):
 
 ```bash
 python3 tools/package_skills.py --target all --check
@@ -115,7 +115,7 @@ python3 tools/install_skills.py --update --package dist/portable/scriptorium-por
 python3 tools/install_skills.py --uninstall --dest ~/.agents/skills
 ```
 
-If your agent does not expose `/scribe-*` slash commands directly, invoke the skill by name or request the task in natural language.
+Standalone `scriptorium/` bundles expose `/scribe-*` definitions inside `skills/`; if your host only discovers top-level skill directories or does not expose `/scribe-*` slash commands natively, invoke `scriptorium` by name or request the task in natural language.
 
 ### 02 — Choose your notes folder
 
@@ -278,9 +278,9 @@ Disclose any inaccessible transcript material or un-narrated visuals.
 Scriptorium emphasizes clear explanations, factual and mathematical correctness, source fidelity and manual review before publishing notes. It is designed to disclose missing evidence instead of inventing it, preserve user content, and respect source and vault permissions.
 
 > [!NOTE]
-> Scriptorium is an instruction-only skill, not a verified execution or testing engine. Output quality depends on the host model and available tools. It does not execute educational code, generate educational images, watch video frames, or guarantee perfect factual accuracy or live Obsidian rendering. Video notes rely on accessible transcripts; permitted visual material comes from existing sources.
+> Scriptorium is an instruction-only skill, not a verified execution or testing engine. Output quality depends on the host model and available tools. It does not execute educational code, generate educational images, watch video frames, or guarantee perfect factual accuracy or live Obsidian rendering. Video notes rely on accessible transcripts; permitted visual material comes from existing sources. To roll back or remove a standalone installation without touching your generated Obsidian notes, run `python3 tools/install_skills.py --uninstall --dest <skills-dir>` (or reinstall an earlier archive with `--update`).
 
-[Read the skill instructions](SKILL.md) · [Explore documentation](docs/README.md) · [Manual evaluation protocol](evaluations/benchmark-protocol.md)
+[Read the skill instructions](SKILL.md) · [Explore documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Manual evaluation protocol](evaluations/benchmark-protocol.md)
 
 ## ✦ Contributing
 

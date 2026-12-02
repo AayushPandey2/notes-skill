@@ -167,7 +167,8 @@ def check_duplicates(root: Path, files: list[str]) -> list[Finding]:
         expected_adapters = all(p.startswith(ADAPTER_PREFIXES) for p in paths) and len(
             {Path(p).parts[-2:] for p in paths}
         ) == 1
-        sev = "info" if expected_adapters else "warning"
+        in_skill_scope = any(p.startswith(("skills/", *ADAPTER_PREFIXES)) for p in paths)
+        sev = "info" if expected_adapters else ("error" if in_skill_scope else "warning")
         tag = "expected platform adapter group" if expected_adapters else "unexpected duplicate files"
         findings.append(
             Finding(
@@ -235,18 +236,23 @@ def check_blocks(root: Path, files: list[str], min_block_lines: int = 3) -> list
     return findings
 
 
+def _strip_inline_code(line: str) -> str:
+    return re.sub(r"(`+)(?:(?!\1).)+?\1", "", line)
+
+
 def _iter_markdown_links(text: str) -> list[tuple[int, str]]:
-    """Yield (1-based line, target) for inline and reference Markdown links outside fenced code."""
+    """Yield (1-based line, target) for inline and reference Markdown links outside fenced/inline code."""
     lines = _strip_fenced_code_preserving_lines(text)
     ref_defs: dict[str, tuple[int, str]] = {}
     results: list[tuple[int, str]] = []
     for idx, line in enumerate(lines, 1):
-        m_ref = re.match(r"^\s*\[([^\]]+)\]:\s*(\S+)", line)
+        clean_line = _strip_inline_code(line)
+        m_ref = re.match(r"^\s*(?<!\\)\[([^\]]+)\]:\s*(\S+)", clean_line)
         if m_ref:
             ref_defs[m_ref.group(1).lower()] = (idx, m_ref.group(2))
             results.append((idx, m_ref.group(2)))
             continue
-        for m in re.finditer(r"!?\[[^\]]*\]\(([^)\n]+?)(?:\s+\"[^\"]*\")?\)", line):
+        for m in re.finditer(r"(?<!\\)!?(?<!\\)\[[^\]]*\]\(([^)\n]+?)(?:\s+\"[^\"]*\")?\)", clean_line):
             results.append((idx, m.group(1)))
     return results
 
@@ -415,22 +421,44 @@ def check_yaml_integrity(root: Path, files: list[str]) -> list[Finding]:
             for req in ("masters", "artifact_policy", "variants", "subtemplates", "public_commands"):
                 if req not in data:
                     findings.append(Finding("yaml", "error", rel, None, f"missing required section: {req}"))
+            masters_map = data.get("masters") or {}
             for section in ("masters", "variants"):
                 for k, v in (data.get(section) or {}).items():
-                    if isinstance(v, dict) and isinstance(v.get("path"), str):
-                        if not (root / v["path"]).exists():
-                            findings.append(
-                                Finding("yaml", "error", rel, None, f"{section}.{k}.path missing: {v['path']}")
-                            )
+                    if isinstance(v, dict):
+                        if section == "variants" and isinstance(v.get("master"), str) and v["master"] not in masters_map:
+                            findings.append(Finding("yaml", "error", rel, None, f"variants.{k}.master unknown: {v['master']}"))
+                        for pkey in ("path", "format_blueprint"):
+                            if isinstance(v.get(pkey), str):
+                                tgt = (root / v[pkey]).resolve()
+                                try:
+                                    tgt.relative_to(root.resolve())
+                                except ValueError:
+                                    findings.append(Finding("yaml", "error", rel, None, f"{section}.{k}.{pkey} escapes repo: {v[pkey]}"))
+                                    continue
+                                if not tgt.exists():
+                                    findings.append(
+                                        Finding("yaml", "error", rel, None, f"{section}.{k}.{pkey} missing: {v[pkey]}")
+                                    )
             for k, p in (data.get("subtemplates") or {}).items():
                 if isinstance(p, str) and not (root / p).exists():
                     findings.append(Finding("yaml", "error", rel, None, f"subtemplates.{k} missing: {p}"))
-            cb = (data.get("artifact_policy") or {}).get("companion_blueprints") or {}
+            ap = data.get("artifact_policy") or {}
+            cb = ap.get("companion_blueprints") or {}
             for k, p in cb.items():
                 if isinstance(p, str) and not (root / p).exists():
                     findings.append(
                         Finding("yaml", "error", rel, None, f"artifact_policy.companion_blueprints.{k} missing: {p}")
                     )
+            valid_roles = {"theory", "experimental_lab", "mastery_pack", "assessment"}
+            for mkey, mval in ap.items():
+                if not isinstance(mval, dict) or mkey in ("companion_blueprints", "overrides"):
+                    continue
+                for rfield in ("bundle_members", "optional"):
+                    for role in mval.get(rfield) or []:
+                        if role not in valid_roles:
+                            findings.append(
+                                Finding("yaml", "error", rel, None, f"artifact_policy.{mkey}.{rfield} invalid role: {role!r}")
+                            )
 
         if rel == "docs/dispatch/subject-registry.yaml" and isinstance(data, dict):
             for subj, info in (data.get("subjects") or {}).items():
@@ -485,6 +513,19 @@ def check_yaml_integrity(root: Path, files: list[str]) -> list[Finding]:
                         findings.append(
                             Finding("yaml", "error", rel, None, f"policy {pname!r} references unknown prerequisite: {pr}")
                         )
+                # Verify any canonical policy IDs referenced in Markdown resolve in policy-registry.yaml
+                prefixes = {pid.split("-")[0] for pid in seen_ids if "-" in pid}
+                if prefixes:
+                    pid_pat = re.compile(r"\b(" + "|".join(sorted(prefixes)) + r")-\d{3}\b")
+                    for mrel in files:
+                        if not mrel.endswith(".md") or mrel.startswith(("evaluations/", "tests/")):
+                            continue
+                        mtext = (root / mrel).read_text(encoding="utf-8", errors="replace")
+                        for hit in sorted({m.group(0) for m in pid_pat.finditer(mtext)}):
+                            if hit not in seen_ids:
+                                findings.append(
+                                    Finding("yaml", "error", mrel, None, f"references unknown canonical policy ID: {hit}")
+                                )
     return findings
 
 
@@ -604,7 +645,7 @@ def run_validation(
     min_block_lines: int = 3,
 ) -> dict[str, Any]:
     files = _discover_files(root)
-    all_checks = ["duplicates", "blocks", "links", "anchors", "references", "json", "yaml", "adapters", "dependencies"]
+    all_checks = ["duplicates", "blocks", "links", "anchors", "references", "json", "yaml", "adapters", "dependencies", "evaluation"]
     checks = all_checks if not selected_checks or "all" in selected_checks else selected_checks
 
     findings: list[Finding] = []
@@ -628,6 +669,13 @@ def run_validation(
         findings.extend(check_adapters(root))
     if "dependencies" in checks:
         findings.extend(check_dependencies(root))
+    if "evaluation" in checks and (root / "evaluations/cases/cases.yaml").is_file():
+        tools_dir = str(Path(__file__).resolve().parent)
+        if tools_dir not in sys.path:
+            sys.path.insert(0, tools_dir)
+        import evaluate as ev  # local import avoids circular import at module load
+        for err in ev.validate_evaluation_definitions(root):
+            findings.append(Finding("evaluation", "error", "evaluations/cases/cases.yaml", None, err))
 
     errors = [f for f in findings if f.severity == "error"]
     warnings = [f for f in findings if f.severity == "warning"]
@@ -652,7 +700,7 @@ def main(argv: list[str] | None = None) -> int:
         "--check",
         nargs="+",
         default=["all"],
-        choices=["all", "duplicates", "blocks", "links", "anchors", "references", "json", "yaml", "adapters", "dependencies"],
+        choices=["all", "duplicates", "blocks", "links", "anchors", "references", "json", "yaml", "adapters", "dependencies", "evaluation"],
         help="Checks to run.",
     )
     parser.add_argument("--format", choices=["text", "json"], default="text", help="Output format.")

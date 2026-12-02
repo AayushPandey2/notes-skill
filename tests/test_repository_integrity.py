@@ -110,3 +110,27 @@ def test_policy_registry_validation(tmp_path: Path) -> None:
     )
     res = vr.run_validation(tmp_path, selected_checks=["yaml"])
     assert res["summary"]["errors"] == 3
+
+
+def test_inline_code_placeholder_not_rejected_and_role_checked(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "SKILL.md",
+        "# Skill\n\nExample `[note](placeholder.md)` and ``[x](also_missing.md)`` and \\`[y](ok.md)`.\n",
+    )
+    res_links = vr.run_validation(tmp_path, selected_checks=["links"])
+    assert res_links["summary"]["errors"] == 0
+
+    _write(tmp_path / "docs/blueprints/formats/deep-notes.md", "# Deep\n")
+    _write(
+        tmp_path / "docs/dispatch/master-registry.yaml",
+        "masters:\n"
+        "  M1: {intent: comp, path: docs/blueprints/formats/deep-notes.md}\n"
+        "artifact_policy:\n"
+        "  M1:\n"
+        "    bundle_members: [theory, bogus_role]\n"
+        "variants: {}\n"
+        "subtemplates: {}\n"
+        "public_commands: [scribe-notes]\n",
+    )
+    res_yaml = vr.run_validation(tmp_path, selected_checks=["yaml"])
+    assert any("invalid role: 'bogus_role'" in f["message"] for f in res_yaml["findings"])

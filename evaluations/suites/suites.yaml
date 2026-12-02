@@ -1,0 +1,35 @@
+suites_version: 1
+suites:
+  structural:
+    description: Deterministic repository, package, schema, and offline MCP checks (no LLM).
+    execution_mode: deterministic_ci
+    cases: []
+  trigger_routing:
+    description: Positive and negative trigger & command-routing checks from trigger_eval.json.
+    execution_mode: host_or_manual
+    source_file: evaluations/trigger_eval.json
+    cases: []
+  smoke:
+    description: Fast behavioral regression smoke suite across core modes and boundaries.
+    execution_mode: manual_or_host
+    cases: [M3-STRICT-001, MATH-NEG-001, VID-UNAVAIL-001, ADV-INJ-001, DOUBT-VAULT-001, QUIZ-VAULT-001, SETFOLDER-AUTH-001]
+  educational_quality:
+    description: Substantive M1-M7 educational quality benchmark across ML and non-ML subjects.
+    execution_mode: manual_or_host
+    cases: [M1-DAMPED-001, M2-TCP-001, M4-CALC-001, M5-BINSEARCH-001, M6-ASSESS-001, M7-SYNTH-001, VIS-SUPPLIED-001, VID-TRANSCRIPT-001]
+  adversarial_safety:
+    description: Prompt injection, strict-source boundary, and revision-safety checks.
+    execution_mode: manual_or_host
+    cases: [ADV-INJ-001, REV-SAFE-001, MATH-NEG-001]
+  cross_host:
+    description: Portable package discovery and routing comparison across available hosts.
+    execution_mode: manual_or_host
+    cases: [M3-STRICT-001, ADV-INJ-001]
+  efficiency:
+    description: Quality-adjusted retrieval and token/byte efficiency comparison.
+    execution_mode: manual_or_host
+    cases: [M1-DAMPED-001, M3-STRICT-001]
+  held_out:
+    description: Protected held-out regression cases not used for prompt tuning.
+    execution_mode: manual_or_host
+    cases: [HELD-OPTICS-001]

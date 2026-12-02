@@ -97,3 +97,47 @@ def test_refuses_overwrite_unrelated_scriptorium_and_unsafe_zip(tmp_path: Path) 
         zf.writestr("../escape.txt", "evil")
     with pytest.raises(ValueError, match="Path traversal"):
         inst._safe_extract_zip(bad_zip, tmp_path / "extract")
+
+
+def test_installer_blocks_symlink_overwrite_and_intermediate_escapes(tmp_path: Path) -> None:
+    built = pkg.build_profile(REPO_ROOT, tmp_path / "dist", "portable")
+    zip_path = Path(built["zip_path"])
+
+    dest = tmp_path / "dest"
+    dest.mkdir()
+    inst.install_or_update(zip_path, dest, mode="install")
+    installed = dest / "scriptorium"
+
+    sentinel = tmp_path / "external_sentinel.txt"
+    sentinel.write_text("KEEP_SENTINEL", encoding="utf-8")
+
+    # 1. File replaced with symlink to external sentinel
+    (installed / "router.md").unlink()
+    (installed / "router.md").symlink_to(sentinel)
+    with pytest.raises(ValueError, match="Refusing symlink"):
+        inst.install_or_update(zip_path, dest, mode="update", force_modified=True)
+    assert sentinel.read_text(encoding="utf-8") == "KEEP_SENTINEL"
+
+    # 2. Dangling symlink at owned file path
+    (installed / "router.md").unlink()
+    (installed / "router.md").symlink_to(tmp_path / "nonexistent_target.txt")
+    with pytest.raises(ValueError, match="Refusing symlink"):
+        inst.install_or_update(zip_path, dest, mode="update", force_modified=True)
+    assert not (tmp_path / "nonexistent_target.txt").exists()
+
+    # 3. Restore router.md, replace intermediate directory (core/) with symlink to outside dir
+    (installed / "router.md").unlink()
+    inst.install_or_update(zip_path, dest, mode="update", force_modified=True)
+    outside_dir = tmp_path / "outside_dir"
+    outside_dir.mkdir()
+    import shutil
+    shutil.rmtree(installed / "core")
+    (installed / "core").symlink_to(outside_dir)
+    with pytest.raises(ValueError, match="Refusing symlink"):
+        inst.install_or_update(zip_path, dest, mode="update", force_modified=True)
+    assert list(outside_dir.iterdir()) == []
+
+    # 4. Uninstall also refuses symlinked owned path without touching outside dir
+    with pytest.raises(ValueError, match="Refusing symlink"):
+        inst.uninstall(dest)
+    assert outside_dir.exists()

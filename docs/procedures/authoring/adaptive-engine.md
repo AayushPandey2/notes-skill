@@ -1,6 +1,6 @@
 # Instructional Planning, Scope Budgeting & Unified Depth Scale
 
-Load this for substantive theory planning. The [master registry](../../dispatch/master-registry.yaml) owns format, artifact selection and knowledge-type paths. The [subject registry](../../dispatch/subject-registry.yaml) maps subject profiles. Consult the [knowledge-type aliases](instructional-registry.json) only when normalizing older terminology.
+Load this for substantive theory planning. The [master registry](../../dispatch/master-registry.yaml) owns format, artifact selection, knowledge-type paths, and `knowledge_type_aliases` when normalizing older terminology. The [subject registry](../../dispatch/subject-registry.yaml) maps subject profiles.
 
 ## 1. Three-Level Internal Planning Hierarchy
 

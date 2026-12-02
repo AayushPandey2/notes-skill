@@ -8,7 +8,7 @@
 
 Open with concise separated metadata lines (not a crowded opening box):
 - **Primary Source(s):** <Title and verified page, section, timestamp, or link>
-- **Access & Scope:** <What was accessible, covered boundaries, and any material gaps>
+- **Access & Scope:** <What was accessible, covered boundaries, and any material gaps; for standalone single-note requests, do not announce unrequested companion labs or practice sets or expose internal planning rules—disclose omissions only when a requested artifact, required companion, or source capability could not be delivered>
 - **Learning Outcomes & Sequential Outline:** <Ordered sequence of ideas in verified source order>
 
 ## 2. Core Material in Source Order

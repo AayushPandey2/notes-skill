@@ -64,7 +64,7 @@ policies:
     classification: conditional
     activation:
       masters: [M1, M2, M5, M7, video_notes]
-    exclusions: [M3, M4, M6, read_only_commands]
+    exclusions: [M3, M4, M6, narrow_strict_excerpt, read_only_commands]
 
   curriculum_discovery:
     id: CURR-001
