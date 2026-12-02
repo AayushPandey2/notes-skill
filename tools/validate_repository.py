@@ -317,7 +317,7 @@ def check_links_and_anchors(root: Path, files: list[str], mode: str = "both") ->
 
 def check_bare_references(root: Path, files: list[str]) -> list[Finding]:
     findings: list[Finding] = []
-    tracked_prefixes = ("core/", "docs/", "skills/", "evaluations/", "host_infrastructure/", "tools/", "tests/")
+    tracked_prefixes = ("core/", "docs/", "skills/", "evaluations/", "host_infrastructure/", "tools/")
     for rel in files:
         if not rel.endswith(".md"):
             continue
@@ -518,7 +518,7 @@ def check_yaml_integrity(root: Path, files: list[str]) -> list[Finding]:
                 if prefixes:
                     pid_pat = re.compile(r"\b(" + "|".join(sorted(prefixes)) + r")-\d{3}\b")
                     for mrel in files:
-                        if not mrel.endswith(".md") or mrel.startswith(("evaluations/", "tests/")):
+                        if not mrel.endswith(".md") or mrel.startswith("evaluations/"):
                             continue
                         mtext = (root / mrel).read_text(encoding="utf-8", errors="replace")
                         for hit in sorted({m.group(0) for m in pid_pat.finditer(mtext)}):
