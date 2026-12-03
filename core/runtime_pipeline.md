@@ -78,7 +78,7 @@ Treat this matrix as the **default starting configuration**, then adjust proport
 
 ## 3. Capability Negotiation & Graceful Degradation
 
-Classify each host capability as `available`, `unavailable`, `permission_denied`, `not_required`, or `unknown` without inferring capability or authorization from platform name alone (capability availability never overrides `source_permissions` or destination authorization; script/plotting execution remains outside Scriptorium's zero-execution educational runtime). When a host environment lacks an optional capability, degrade transparently without fabricating success or abandoning supported work:
+Classify each host capability as `available`, `unavailable`, `permission_denied`, `not_required`, or `unknown` without inferring capability or authorization from platform name alone (capability availability never overrides `source_permissions` or destination authorization; plotting/visual-generation scripts and vault-mutating scripts remain strictly prohibited, whereas safe sandboxed compilation/execution of standalone educational code snippets in an external scratch directory is permitted when a host compiler/interpreter is `available` to verify exact outputs and diagnostics). When a host environment lacks an optional capability, degrade transparently without fabricating success or abandoning supported work:
 
 | Missing Capability | Required Fallback |
 |---|---|

@@ -69,3 +69,22 @@ A note **must not** receive unconditional acceptance—regardless of numerical s
 | `70–79` | Acceptable draft |
 | `60–69` | Significant revision required |
 | `< 60` | Poor presentation quality |
+
+## 5. Multi-Domain 12-Dimension Acceptance Rubric (Normalized to 100)
+
+When running holistic or cross-domain audits (mathematics, programming/CS, AI/ML, deep learning, physics, ECE, cybersecurity), score each applicable dimension `0–10` (all weighted equally, normalized cleanly to `/100 = (sum of applicable scores) / (10 * count) * 100`):
+
+1. **Visual quality** (spacing, typography, hierarchy, table compactness, callout restraint, responsive rendering)
+2. **Mathematical formatting** (clean LaTeX, aligned intermediate steps, `<= 55` char rows, consistent `\approx` rounding)
+3. **Image selection** (exclusively verified open-web `PNG`/`JPEG`/`WebP` + valid Mermaid; zero SVGs/local plots; clarity & level match)
+4. **Teaching around images** (pre-figure orientation, non-redundant caption, label-to-math/code walkthrough, observation prompt)
+5. **Teaching flow** (prerequisite order, concrete-first progression, zero forward references)
+6. **Beginner friendliness** (concept before jargon, unpacked notation, smooth difficulty ramp)
+7. **Tone** (calm human teacher voice, concise clarity, zero banned filler or robotic templates)
+8. **Domain adaptability** (practical vs. theoretical balance matches the topic's genuine learning demand)
+9. **Practical learning** (recognition cues, 3-tier worked problems / verified code + debugging, alternative methods, edge cases)
+10. **Technical accuracy** (zero math/code/scientific/factual errors; verified tool execution outputs when run) — **floor `>= 9.5/10`**
+11. **Retention and revision** (memory hooks, valid shortcuts + boundaries, active recall checks, scannable cheat-sheet summary)
+12. **Content efficiency** (high learning-per-minute density; prunes non-essential bloat without dropping prerequisites)
+
+**Strict Acceptance Floor:** Overall `>= 90/100`, every applicable dimension `>= 8.5/10`, `Technical accuracy >= 9.5/10`, `0` Critical or High defects, and `0` prohibited SVG/local-plot violations.
