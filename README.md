@@ -186,33 +186,65 @@ Uninstalling Scriptorium does not delete your generated learning notes.
 
 <table>
 <tr>
-<td align="center" width="20%">
-<img src="https://cdn.simpleicons.org/claude/D97757" width="42" height="42" alt="Claude"/>
+
+<td align="center" width="16.66%">
+<a href="https://claude.ai">
+<img src="https://play-lh.googleusercontent.com/YeFCFSW5LkBVdsEAL_fjzxDxTbhKz31j1uZUfDbSaCeM0t4Bi3SqyHTWzWsUsZnbwjofXhYajitG_gr2_B2xil8=w240-h480" width="56" height="56" alt="Claude"/>
+</a>
 <br><br>
-<b>Claude Code</b>
+<b>Claude</b>
 </td>
-<td align="center" width="20%">
-<img src="https://api.iconify.design/simple-icons/openai.svg?color=%238B5CF6" width="42" height="42" alt="OpenAI"/>
+
+<td align="center" width="16.66%">
+<a href="https://chatgpt.com">
+<img src="https://play-lh.googleusercontent.com/T9J8e9oxxPd600j_KPM4KK2GHfNpUpGBdTy8lHPXBXpOUfGusRuZXj0UMgFNrP8we6LVt9V-AibEgcLootE6VK4=w240-h480" width="56" height="56" alt="ChatGPT"/>
+</a>
 <br><br>
-<b>Codex</b>
+<b>ChatGPT</b>
 </td>
-<td align="center" width="20%">
-<img src="https://cdn.simpleicons.org/googlegemini/4285F4" width="42" height="42" alt="Gemini"/>
-<br><br>
-<b>Gemini CLI</b>
-</td>
-<td align="center" width="20%">
-<img src="https://api.iconify.design/simple-icons/githubcopilot.svg?color=%238B5CF6" width="42" height="42" alt="GitHub Copilot"/>
-<br><br>
-<b>Copilot</b>
-</td>
-<td align="center" width="20%">
-<img src="https://api.iconify.design/lucide/orbit.svg?color=%23A78BFA" width="42" height="42" alt="Antigravity"/>
+
+<td align="center" width="16.66%">
+<a href="https://antigravity.google">
+<img src="https://wsrv.nl/?url=antigravity.google/assets/image/brand/antigravity-icon__full-color.png&w=128&h=128&fit=contain&bg=FFFFFF&output=png" width="56" height="56" alt="Antigravity"/>
+</a>
 <br><br>
 <b>Antigravity</b>
 </td>
+
+<td align="center" width="16.66%">
+<a href="https://gemini.google.com">
+<img src="https://play-lh.googleusercontent.com/C64IqPWyFoCZzXVxXVl0Y6mliiNlG_sZJsqul-SBvk9ZL0wJHlU0Eho2wvsBHhho0FT5XQtH55RVGerIwXF_MA=w240-h480" width="56" height="56" alt="Gemini"/>
+</a>
+<br><br>
+<b>Gemini</b>
+</td>
+
+<td align="center" width="16.66%">
+<a href="https://opencode.ai">
+<img src="https://opencode.ai/brand/files/opencode-avatar-light-1024.png" width="56" height="56" alt="OpenCode"/>
+</a>
+<br><br>
+<b>OpenCode</b>
+</td>
+
+<td align="center" width="16.66%">
+<a href="https://cursor.com">
+<img src="https://raw.githubusercontent.com/smithcameronp-dot/cursor-brand-cdn/main/app-icon-25d-dark.png" width="56" height="56" alt="Cursor"/>
+</a>
+<br><br>
+<b>Cursor</b>
+</td>
+
 </tr>
 </table>
+
+<sub>Six agents. One unified learning experience.</sub>
+
+</div>
+
+<sub>Six agents. One unified learning experience.</sub>
+
+</div>
 
 <sub>One educational system. Multiple agent environments.</sub>
 
