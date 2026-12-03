@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="100%" src=".github/assets/banner.png" alt="Scriptorium — The Architecture of Understanding"/>
+<img width="100%" src="assets/banner.png" alt="Scriptorium — The Architecture of Understanding"/>
 
 <br>
 
