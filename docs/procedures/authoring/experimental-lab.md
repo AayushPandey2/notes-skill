@@ -11,7 +11,7 @@ Emit this sibling file (`<note stem> - Experimental Lab.md`) only when dictated 
 3. **Shared Problem & Reproducibility Contract:** State once proportionally to the discipline (never forcing wet-lab terminology onto code/humanities or programming rules onto humanities):
    - *Learning objective & theoretical link* (what the lab verifies and why it is run)
    - *Hypothesis / expected behavior* (what the model, circuit, reaction, or algorithm should produce)
-   - *Fixture / system, materials & inputs* (reusable miniature data, apparatus/circuit, schema, or primary evidence + initial conditions; retrieve web-sourced setup/schematic diagrams per [representations.md](representations.md) when helpful, never generating images)
+   - *Fixture / system, materials & inputs* (reusable miniature data, apparatus/circuit, schema, or primary evidence + initial conditions; include deterministic static `.svg`, native `mermaid`, or verified web-sourced setup/schematic diagrams per [representations.md](representations.md) when helpful, never executing plotting scripts or invoking AI image generators)
    - *Variables, controlled conditions & preconditions* (independent/dependent/controlled variables, assumptions, invariants, safety precautions)
    - *Procedure, observable outcome & verification method* (step-by-step operations, what stays fixed vs. changes, and how outcomes are verified)
    - *Compact reproducibility block (when code/simulation/config appears):* environment/version/dialect, dependencies, block placement, expected behavior, learner execution instructions, and unverified environment limitations.

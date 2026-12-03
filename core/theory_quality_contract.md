@@ -90,9 +90,21 @@ Match the reasoning structure to the heading's question so a *"why"* question is
 - **Conceptual transfer:** Where helpful, connect topics through shared underlying principles (*feedback, equilibrium, conservation, hierarchy, information, optimization, uncertainty, state transitions, generalization, stability*). Always state both the shared structure and **where the analogy breaks**.
 - **Concept-to-application mapping:** Never list bare industry names (`"used in navigation and social networks"`). For every substantive application, map the abstract construct onto concrete objects, relations/operations, and domain limitations (e.g., for graphs: what vertices represent, what edges represent, which query is solved, and what breaks the model).
 
-## 9. Rigorous Theory Note Closing
+## 9. Rigorous Theory Note Closing (Adaptive Mental Models & Revision)
 
-End substantive theory notes with a concise **Mental Model** (enabling the learner to reconstruct the central mechanism, not merely repeat headings) and trailing **Notation Reference** (when quantitative). Selectively add only the closing elements that add distinct value:
+End substantive theory notes with a concise, **topic-adaptive Mental Model** (enabling rapid revision and mechanism reconstruction rather than repeating headings or compressing an entire chapter into one dense summary paragraph) and a trailing **Notation Reference** (when quantitative, giving each independently meaningful symbol its own row). **Never introduce unfamiliar concepts for the first time in the closing summary.** Select the summary layout that best fits the topic—never force every summary into a flowchart:
+
+| Topic Type | Preferred Closing Summary Layout |
+|---|---|
+| **Algorithm** | Structured prediction/update stages (or process diagram), governing equations, and compact essential-properties table |
+| **Mathematical theorem** | Formal statement, core assumptions, and primary consequence |
+| **Mathematical technique** | Governing formula, applicability conditions, and failure boundary |
+| **Model architecture** | Component diagram paired with dataflow roles |
+| **Conceptual topic** | Concept relationship map or compact relational table |
+| **Comparison topic** | Compact comparison table with decision criteria |
+| **Physical process** | Labeled sequence or schematic with governing constraints |
+
+Selectively add only the closing elements that add distinct value:
 
 - *Concept relationships* (how major ideas interlock)
 - *Conditions of applicability* (where the theory holds vs. breaks)

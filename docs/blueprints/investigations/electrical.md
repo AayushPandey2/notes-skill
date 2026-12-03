@@ -8,7 +8,7 @@ Applies to circuits, analog/digital electronics, signals, control, embedded syst
 ## Practical Realizations
 1. **Analytical Calculation:** Apply governing laws (KCL, lumped-circuit KVL, nodal/mesh, phasors, Laplace, Boolean logic) under stated idealizations.
 2. **Circuit / Logic Simulation:** SPICE netlist, digital timing/logic simulator, or numerical response script.
-3. **Safe Physical Realization & Measurement Procedure:** Low-voltage/low-current educational build, power-rating check, verified web-sourced circuit/instrument setup figure per [representations.md](../../procedures/authoring/representations.md) (never generated), ammeter-in-series / voltmeter-in-parallel calibration & probing steps, structured observation table (SI units + significant figures), and viva checks (`> [!hint]-` / `> [!success]-`).
+3. **Safe Physical Realization & Measurement Procedure:** Low-voltage/low-current educational build, power-rating check, verified deterministic static `.svg` or web-sourced circuit/instrument setup figure per [representations.md](../../procedures/authoring/representations.md) (never executing scripts or AI image generators), ammeter-in-series / voltmeter-in-parallel calibration & probing steps, structured observation table (SI units + significant figures), and viva checks (`> [!hint]-` / `> [!success]-`).
 4. **Uncertainty, Tolerances & Fault Diagnosis:** Compare theoretical vs. tolerance-shifted predictions, distinguish systematic (e.g., meter loading) vs. random measurement errors with uncertainty propagation, and diagnose open/short/saturation faults.
 
 ## Specialized Walkthrough & Verification
