@@ -4,6 +4,12 @@
 
 Teach Physics through **physical systems, reference frames, conservation laws, ideal-to-real model progression, limiting-case checks, and measurement uncertainty** aligned with [physical-lab-safety.md](../../procedures/safety/physical-lab-safety.md).
 
+## Select the teaching mode
+
+- **Conceptual:** Begin with the phenomenon and a prediction. Use a visual or a carefully chosen contrast to connect observable behavior to the governing relationship and interpret its limits.
+- **Numerical:** Identify knowns, unknowns, system boundary and directions. Choose the law by its conditions, carry units and signs through the solution, and interpret direction and magnitude. Include a practice case that changes which law or setup the learner needs. When the objective includes setting up an integral or summing contributions, show how to express any changing geometry or cancelling components used in the calculation. A special case with all contributions identical cannot teach that setup by itself. For symmetry-based methods, identify which symmetry belongs to the source, which geometry is chosen for the calculation, and which components survive. Compare a changed source or orientation where the method still holds but the simplification fails.
+- **Experimental:** Organize around the aim, apparatus, measurement principle, justified procedure, observation record, calculation and uncertainty. Distinguish anticipated results from measured results. Include a check of a precaution or source of error when relevant.
+
 ## 1. Core Theory Obligations
 
 1. **System Boundary & Conventions:** Define the system of interest, surroundings, coordinate axes, reference frame (inertial vs. non-inertial), and sign conventions before writing equations.

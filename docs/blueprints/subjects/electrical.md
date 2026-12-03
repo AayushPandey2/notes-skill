@@ -22,5 +22,9 @@ Always establish **reference directions** and the **passive sign convention** be
 - **Embedded systems:** Memory-mapped registers, GPIO, timers/PWM, ADC/DAC, interrupts vs. polling, `volatile`/concurrency hazards, peripheral buses (SPI/I2C/UART).
 - **Electrical machines & Power systems:** Electromagnetic induction, Faraday/Lorentz laws, torque/speed curves, efficiency/losses, three-phase phasors, generation/transmission, protection & safety boundaries.
 
-## 3. Intuition, Web-Sourced Schematics & Worked Practice
+## 3. Representations and application
+
+For circuit analysis, use an accurate eligible circuit schematic when topology is part of the task. Identify terminals, current directions and reference polarities on the same representation used in the equations. Check the solution against the circuit laws or a second analysis. For digital logic, choose among expressions, truth tables, state graphs and timing diagrams, and verify agreement wherever two describe the same signal. For communications and signals, connect the waveform's time-domain features to the relevant frequency-domain features, with axis units and assumptions. Use Mermaid for signal flow or state relationships when suitable.
+
+## 4. Intuition, Web-Sourced Schematics & Worked Practice
 Ground each electrical model in physical/signal intuition and design trade-offs before equations (closing phasors, complex impedance, or ODE prerequisites inline). Pair circuit topologies, waveforms, $I$–$V$ characteristics, and frequency responses with verified web-sourced raster schematics/diagrams (`PNG`/`JPEG`/`WebP`), supplied raster figures, or concise `mermaid` signal-flow diagrams per [representations.md](../../procedures/authoring/representations.md) (never standalone `.svg`, locally generated plots/PNGs, AI image generators, or ASCII graphs), and follow one sign-checked worked calculation with an independent analysis or fault check.

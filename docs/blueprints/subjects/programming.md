@@ -14,6 +14,12 @@ Teach programming languages through **exact language semantics, memory/lifetime 
 | **Rust** | Ownership, moves vs. `Copy`, **reference validity, borrowing relationships, and lifetime annotations** (not merely "compile-time guarantees"), traits/generics, `Result`/`Option` error handling |
 | **JavaScript / TS** | **ECMAScript semantics** (lexical environments, closures, prototypes, promises/`async`) vs. **host event-loop** queues vs. **TypeScript's compile-time structural type system** |
 
+## Practical and conceptual modes
+
+For a programming objective, connect syntax to a small complete example, its expected output where defined, and a trace of the state that explains that output. When few values change per step, use a compact change-by-step trace suitable for narrow reading widths. Add a predict, modify or debug task. Distinguish deterministic outcomes, illustrative output and undefined behavior. For a conceptual systems objective, a scenario, state trace or architecture diagram may provide the necessary reasoning without a program.
+
+For a call trace, show how arguments and pending work belong to each invocation. When call entry and return are separate views, use shared frame names or inputs and identify the first state transferred back to the caller.
+
 ## Cross-Language & Mechanism Overlays
 
 - **Conditional execution overlays:** Function call mechanics, evaluation order (and unsequenced evaluation traps), error/exception propagation, deterministic vs. GC resource cleanup, concurrency models, and language-specific mutability.

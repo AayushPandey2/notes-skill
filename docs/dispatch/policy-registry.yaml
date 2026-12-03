@@ -60,11 +60,12 @@ policies:
   adaptive_planning:
     id: PLAN-001
     path: docs/procedures/authoring/adaptive-engine.md
-    stage: AUTHOR-1
-    classification: conditional
+    stage: AUTHOR-2
+    classification: required
     activation:
-      masters: [M1, M2, M5, M7, video_notes]
-    exclusions: [M3, M4, M6, narrow_strict_excerpt, read_only_commands]
+      commands: [scribe-notes, scribe-ytnotes]
+    scope: Apply §0 to every authoring route. Apply the remaining sections to substantive M1, M2, M5, M7 and video notes.
+    exclusions: [read_only_commands]
 
   curriculum_discovery:
     id: CURR-001

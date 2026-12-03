@@ -13,6 +13,8 @@ Guide Deep Learning theory notes from scalar operations to modern tensor archite
 5. **Generalization & Failure Modes:** Address capacity/regularization, dead ReLUs, vanishing/exploding gradients, and training-vs.-inference mode mismatches.
 6. **Beginner Progression, Visuals & Practice:** Close prerequisite calculus/linear-algebra tools (chain rule, matrix shapes) inline before backpropagation equations, trace one tiny hand-verifiable forward-and-backward numerical pass before scaling to layers (followed by an independent check), and pair architectures and curves with concise native Obsidian `mermaid` diagrams, supplied raster figures, or verified web-sourced raster diagrams (`PNG`/`JPEG`/`WebP`) per [representations.md](../../procedures/authoring/representations.md) (never standalone `.svg`, locally generated plots/PNGs, AI image generators, or ASCII graphs).
 
+For a layer transformation, label which axes describe samples, features, channels, or positions. Identify the contraction or reduction axis, then show a representative output entry and how the bias or normalization applies to it. Trace a shape change with an example where the pertinent axis sizes differ when feasible. Match matrix orientation and shape to any companion code, including whether a single-output batch is flattened. When the request is forward-only, keep training and gradients optional unless the learner needs them to interpret the result.
+
 ## 2. Framework Semantics Separation (PyTorch vs. JAX)
 
 Teach the universal principle first, then select **verified framework-specific semantics**—never force PyTorch stateful APIs onto JAX or vice versa:

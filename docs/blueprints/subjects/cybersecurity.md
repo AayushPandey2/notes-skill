@@ -8,6 +8,8 @@ Teach cybersecurity through **security-property and trust-boundary reasoning** p
 
 Develop major security topics through: **Asset $\to$ Trust boundary $\to$ Threat model $\to$ Vulnerability mechanism $\to$ Security impact $\to$ Defense (and its limits) $\to$ Authorized verification**.
 
+When a learner must reason from a data-flow diagram, make the relevant change of trust visible with a labeled crossing or distinct zones. Locate the component that enforces the control and distinguish a modeled requirement from an observed deployment. Verify defensive behavior with both a permitted case and a denied case when the policy makes that distinction. State the expected evidence and what it cannot establish.
+
 ## 2. Specialized Subdomain Reasoning Patterns
 
 - **Cryptography:** Security goal (IND-CPA, EUF-CMA, collision resistance) $\to$ hardness/key/nonce assumptions $\to$ primitive composition $\to$ misuse/side-channel failures (nonce reuse, timing, ECB).

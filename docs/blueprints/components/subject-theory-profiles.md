@@ -4,7 +4,29 @@
 
 Load **only** when the topic uses `general` / lacks a dedicated `docs/blueprints/subjects/*.md` blueprint, requires cross-disciplinary equivalence/secondary checklists absent from loaded `subjects/<p>.md`, or builds `M6` misconception distractors ([assessment.md](../formats/assessment.md)). **Skip** when active `subjects/*.md` already cover the discipline (e.g., ML, Biology, Chemistry) or on compact `M3` routes. Load only the matching discipline and topic family.
 
-## 1. Cross-Discipline Pedagogical Equivalence
+## 1. Teaching profiles for disciplines without a dedicated blueprint
+
+Select the applicable row and adjust it to the learner's objective. The last column can serve as a worked example, independent practice, or revision cue, depending on the artifact.
+
+| Topic family | Teach and represent | Ask the learner to do |
+|---|---|---|
+| History | Build a chronology and explain causal links through actors and institutions. Use sourced maps or documents where they establish evidence. | Support an explanation with a dated event and a source, then consider what that source leaves open. |
+| Geography, environmental science | Connect a spatial pattern to process, scale, and evidence. Teach map keys, units, boundaries and uncertainty with a mapped example or comparison. | Interpret a location or explain a changed pattern using two identifiable features. |
+| Astronomy | Connect observation to geometry, scale, and physical model. Use a verified view or orbit diagram when the geometry matters. | Infer a physical relationship from an observation and identify the assumptions. |
+| Mechanical, civil, aerospace and chemical engineering | Model the system or control volume using a faithful diagram. Specify load, flow, sign convention, units, boundary conditions and regime where applicable. | Select a model or equation, calculate or reason through a design trade-off and check physical plausibility. |
+| Materials science | Connect composition and processing to structure, properties and performance. Use a labeled micrograph, phase diagram or curve where needed. | Trace a property change through a structural change and identify a limit on that explanation. |
+| Medicine and health sciences | Connect normal structure and function to mechanism, evidence and clinical context. Verify consequential claims and keep cases educational. | Explain a hypothetical observation or interpret evidence at the learner's level. |
+| Economics | Explain the mechanism and assumptions through a scenario, curve or numerical case. Differentiate movements along a curve from changes to the curve. | Predict a change, identify the variables held fixed and explain the resulting outcome. |
+| Finance | Put dated cash flows on a timeline. Connect compounding and discounting to rate and period conventions and assumptions. | Choose a consistent rate and time basis, compare values at a common date, and explain what the result means. |
+| Accounting | Identify a transaction, classify accounts and model entries, ledger effects and statement effects as relevant. | Post a new transaction, justify the entries and check the resulting balances. |
+| Business and management | Present a bounded case, stakeholder constraints and evidence behind feasible choices. | Recommend and defend a decision using explicit criteria, then test a changed assumption. |
+| Political science and law | Establish institution or jurisdiction, rule, authority, scope and exceptions. Walk through a case and substantiate any current legal claims. | Apply a principle to changed facts. Separate the rule, fact-based application and defensible conclusion. |
+| Psychology and sociology | Link constructs and explanations to study design, evidence, alternatives, and population limits. | Interpret a finding and explain which conclusions the given design supports. |
+| Philosophy | Frame the question, reconstruct premises and conclusion, then test an objection and a possible reply. | Evaluate an inference or test an argument with a counterexample. |
+| Literature | Tie interpretation to a passage and to its language, form and context. Give plot context only as needed for the analysis. | Defend a reading of a new passage using details from the text. |
+| Languages and grammar | Model usage in natural contexts, show significant contrasts or errors, and explain how context changes the choice. | Correct or produce a sentence in context and explain the relevant usage choice. |
+
+### Cross-discipline examples
 
 Apply equivalent rigor to each discipline's central mechanisms (pedagogical counterparts, not claims of mathematical equivalence):
 

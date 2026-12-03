@@ -2,6 +2,17 @@
 
 All notable changes to Scriptorium are documented in this file.
 
+## Unreleased — Project Pinnacle II
+
+- Select a teaching approach from the learner's objective, subject, and expected application before drafting. Reuse disciplinary teaching moves inside the existing artifact routes.
+- Reconstruct the mathematics chapter around question recognition, method selection, worked families, checked transfer practice, and concise revision. Retain distinct proof, spatial, conceptual, and compact routes.
+- Verify learning against a fresh task and review the value and readability of each section. Require verified visual reuse permission for shared artifacts.
+
+## Unreleased — Project Pinnacle Refinement & Cross-Domain Verification
+
+- **Authoring Pipeline & Pre-Finalize Sweep (`core/runtime_pipeline.md`, `core/teaching_core.md`, `core/authoring_rules.md`, `core/math_gates.md`):** Added `AUTHOR-6` three-part Pre-Finalize Sweep (dependency/symbol, math/typography, and literal visual/Mermaid checks), hook-first opening progression, anti-checklist narrative rules, strict `<= 55`/`<= 45`-callout `aligned` & `<= 75` single-line `$$` & `<= 50`-char table-cell width budgets, bare-URL prevention, and anchor-safe TOC/heading rules.
+- **Visual Media, Mermaid Scoping & Domain Precision (`docs/procedures/authoring/representations.md`, `docs/blueprints/subjects/machine-learning.md`, `docs/blueprints/components/example-engineering.md`, `docs/blueprints/formats/deep-notes.md`, `docs/procedures/review/verification-checklist.md`):** Enforced literal `read_file` figure orientation/color/histogram verification, mandatory 2-sentence post-diagram walkthroughs on all images & Mermaids, strict `flowchart TD` for `>= 4`-node graphs, internal-node-ID `subgraph` pre-declaration & Training/Inference subgraph separation, Regularization-before-Softmax & Hessian-after-gradient ordering, exact IEEE-754 `float64` limits, and computed baseline counterexample verification. Validated across `iter-0`..`iter-5` Logistic Regression cycles (`64.4 -> 83.1` 4-specialist diagnostic; `97.05` & `98.0` blind Pass 1/2) and non-ML chapters (`C Pointers 98.5`, `Photosynthesis 97.5`, `Integration by Parts 95.2`).
+
 ## Unreleased — Phase IV: Pedagogical Image Intelligence, Intuition-First Visual Selection & Technical Regression Prevention
 
 - **Learning-Objective Visual Contracts & Abstraction Matching (`representations.md`, `adaptive-engine.md`, `runtime_pipeline.md`):** Replaced topic-level relevance with explicit `learning_objective`, `audience`, `required_elements`, `preferred_visual`, `avoid`, `candidates_compared`, and `image_inspection` records inside `visual_plan`. Added the 7-row abstraction-level matching table (preventing multiclass/multi-model clutter in binary explanations), parameter-change visual preference, introductory visual complexity budget, **3–5 candidate comparison with actual-image inspection**, **9-point Mandatory Image Eligibility Gate**, **8-criterion Pedagogical Image Quality Rubric (100%)**, **Explanatory-Burden Test**, and Mermaid structural-intuition checks (multi-input fan-in, separated train/validation/test paths).

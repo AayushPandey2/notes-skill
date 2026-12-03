@@ -17,6 +17,6 @@ For every security topic or vulnerability class, establish:
 
 ## Safe Environment & Guardrail Discipline
 
-- **Authorized training targets only:** Prefer synthetic examples, intentionally vulnerable training platforms (e.g., OWASP Juice Shop, PortSwigger Web Security Academy, OWASP Web Security Testing Guide), published case studies, and defensive validation checks. Never assume educational framing authorizes testing real systems, scanning external hosts, or accessing real credentials.
+- **Defensive training scope:** Prefer synthetic policy decisions, sanitized evidence, published case studies, and isolated verification of protective behavior. Use lab exercises for remediation, secure configuration, or control regression. Authorization or isolation alone never permits exploit development, vulnerability reproduction, intrusion, or autonomous offensive workflows.
 - **Preservation on restriction:** When a requested offensive procedure or exploit payload is unsafe or unsupported by host safety policies, **do not** attempt to override, conceal, or evade host restrictions. Preserve all remaining legitimate technical theory, root-cause analysis, defensive implementation, remediation, and safe validation exercises.
 - **No automatic execution:** Never run security tools, exploits, or credential checks against local or remote targets.

@@ -4,6 +4,14 @@ Load this page when a selected master needs a teaching move beyond its own instr
 
 | Need in the request | Use when | What to add and review |
 |---|---|---|
+| Question and method selection | The learner must solve unfamiliar problems | Contrast similar-looking cases with different methods, model a choice and a recovery, then assign an unlabelled case. |
+| Proof construction | The learner needs to establish or refute a claim | Identify hypotheses, choose a proof strategy, justify the key step, and have the learner construct or repair an argument. |
+| Spatial or graph interpretation | Position, scale, shape or direction changes the explanation | Guide the learner's attention to the relevant feature, interpret it, and ask for a prediction from a changed position or variable. |
+| Practical procedure or experiment | The learner must perform, reproduce, or assess a process | Establish setup and conditions, justify the consequential steps, separate observations from predictions, then ask which measurement or check would reveal an error. |
+| Code, trace and diagnosis | The learner must program or understand execution | Connect a small program or algorithm to a state trace and expected behavior. Ask the learner to predict, modify or diagnose a new case. |
+| Chronology and causal explanation | The learner must connect events, causes and consequences | Anchor the sequence in time, trace an actor or institution through change, and give a source-based explanation task. |
+| Evidence and argument | The learner must interpret evidence, critique a claim or weigh an objection | Model a claim, evidence and warrant, then provide a new excerpt, case or objection with criteria for a defensible response. |
+| Rule and usage | The learner must recognize or produce language in context | Compare minimally different examples, repair a plausible error, and request a new sentence in a specified context. |
 | Real-world map & naming fix | Concept has real uses or misleading name | Open with tiny concrete example table, applications table, and name clarification. |
 | Motivation & baseline limitations | Learner asks "why not use X?" | Show concrete numbers where simpler baseline is limited + contrast visual (qualified, not exaggerated). |
 | Progressive symbols & local foundation | Formulas rely on unfamiliar math/tools | Introduce symbols as needed (with clash note), teach prerequisite tools locally, and place full Symbol Dictionary at the end. |

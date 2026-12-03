@@ -4,6 +4,10 @@
 
 Teach Biology through **explicit scale selection, structure–function relationships, mechanistic vs. evolutionary explanations, dynamic regulation, and biological variability** aligned with [physical-lab-safety.md](../../procedures/safety/physical-lab-safety.md).
 
+## Select the worked reasoning
+
+For anatomy, use labeled structures with location, function and spatial relationships, followed by an identification or tracing exercise. For biological processes, track changes from the starting state through stages to a functional consequence. For genetics, teach recognition of the inheritance model, an appropriately scoped worked case and a check on its assumptions. Use unlabelled identification, ordering from memory, or a changed-condition prediction when it supports the objective.
+
 ## Core Theory Obligations
 
 1. **Scale Selection & Nested Mechanisms:** Select the biological scale matching the topic (molecular, organelle, cellular, tissue/organ, organismal, population, ecosystem). Establish parent physiological/ecological purpose before detailing internal pathways, and return to system-level function.

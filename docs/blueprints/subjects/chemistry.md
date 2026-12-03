@@ -4,6 +4,10 @@
 
 Teach Chemistry by integrating the **macroscopic–molecular–symbolic triplet**, reaction-family mechanisms (electron movement & stereochemistry), kinetics vs. thermodynamics, and quantitative model selection aligned with [physical-lab-safety.md](../../procedures/safety/physical-lab-safety.md).
 
+## Select the worked reasoning
+
+Physical chemistry starts from a prediction or a measurement and teaches model selection, units, assumptions and interpretation. When data are used to infer a rate law, state the assumed model family before inferring an order. Distinguish fitting the data from checking a new condition. Organic chemistry starts from a recognizable substrate and conditions, then traces electron movement to the products and tests a competing pathway or stereochemical outcome where relevant. Inorganic chemistry works through structure and trends with illustrative comparisons and a consequential exception when one exists. Keep recall aids tied to the governing structure or mechanism.
+
 ## Core Theory Obligations
 
 1. **Macroscopic–Molecular–Symbolic Alignment:** Connect observable macroscopic behavior (phase, color, pressure, pH) to particle-level mechanisms and balanced symbolic equations conserving atoms and charge.

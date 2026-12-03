@@ -1,11 +1,25 @@
 # Instructional Planning, Scope Budgeting & Unified Depth Scale
 
-Load this for substantive theory planning. The [master registry](../../dispatch/master-registry.yaml) owns format, artifact selection, knowledge-type paths, and `knowledge_type_aliases` when normalizing older terminology. The [subject registry](../../dispatch/subject-registry.yaml) maps subject profiles.
+Use §0 on every authoring route. Use later sections when substantive planning is active. The [master registry](../../dispatch/master-registry.yaml) owns format, artifact selection, knowledge-type paths, and `knowledge_type_aliases` when normalizing older terminology. The [subject registry](../../dispatch/subject-registry.yaml) maps subject profiles.
+
+## 0. Educational approach before drafting
+
+In the existing request plan, determine what the learner must be able to do. Infer a reasonable level, scope, and use case if the request leaves them open. When teaching a focused subset of a broad topic, align the title or an early scope statement with what the learner will actually be able to handle. Keep this brief for a lookup, a single given problem, or a strict excerpt. Complete it after format, source permissions, and the primary subject are resolved, and before ordering or drafting the lesson.
+
+Record these decisions internally in the existing plan:
+
+- **Context:** subject, topic, intended learner, prerequisite knowledge, and expected exam or use.
+- **Objective and demand:** observable learning objective and primary demand, with supporting demands where they change how the learner should be taught. Consider conceptual, problem-solving, mathematical, practical, visual, procedural, computational, memorization, analytical, historical, argumentative, experimental, and linguistic work. A subject can span several demands.
+- **Approach:** teaching mechanism(s), their order, and why that choice serves the objective. Set relative emphasis on theory, worked application, visuals, derivations or proofs, practice, and retention. Use the active subject blueprint and [conditional teaching moves](../../blueprints/components/module-catalog.md) when needed. These are choices about learning time, with no fixed allocation of words, sections, or visuals.
+- **Coverage:** essential theory, relevant worked examples and question families, representations, independent exercises, memory or reconstruction aids, and revision. Decide what to minimize and what must stay visible. Omit irrelevant elements, respect source boundaries, and record any essential gap that permitted materials cannot support.
+- **Success evidence:** a task appropriate to the objective and a way to tell whether it was done correctly. For a chapter, reserve a task that requires choosing, interpreting, applying, or reconstructing something without mirroring the worked passage. For an assessment-only artifact, use representative items and a defensible key. For a compact reference, use a quick retrieval or selection check; this can remain internal.
+
+Use these decisions to select examples, prioritize visuals, and budget detail. Keep the record out of student-facing notes unless requested. Standalone reference, revision, assessment and source-ordered formats keep their own scope. Revisit the plan if review finds that the note cannot support the intended task.
 
 ## 1. Three-Level Internal Planning Hierarchy
 
 Maintain **one compact internal plan** structured at three levels rather than repeating collection metadata inside every concept or creating JSON builders (never publish internal planning records):
-- **Request level:** `artifact_policy`, extensible list-based resolved `artifact_plan`, `learning_objectives`, `source_permissions`, `learner_profile` ([learner-model.md](learner-model.md)). Maintain `artifact_plan` directly inside the request plan as the single artifact manifest consumed by authoring, linking, destination, and verification rules—supporting single notes, multi-chapter collections, MOCs, playlist sets, standalone labs/sheets, create-vs.-update operations, and asset permissions without fixed 3-file assumptions:
+- **Request level:** educational approach (§0), `artifact_policy`, extensible list-based resolved `artifact_plan`, `learning_objectives`, `source_permissions`, `learner_profile` ([learner-model.md](learner-model.md)). Maintain `artifact_plan` directly inside the request plan as the single artifact manifest consumed by authoring, linking, destination, and verification rules—supporting single notes, multi-chapter collections, MOCs, playlist sets, standalone labs/sheets, create-vs.-update operations, and asset permissions without fixed 3-file assumptions:
 
 ```yaml
 artifact_plan:
@@ -36,6 +50,7 @@ visual_plan:
   audience: <beginner | intermediate | advanced>
   priority: <essential | high_value | optional | unnecessary>
   coverage_status: <web_image | mermaid | both_distinct | nearby_visual_sufficient | table_or_math_preferred | unnecessary | unavailable_with_fallback>
+  learner_inference: <decision or prediction the learner should make from visible evidence>
   required_elements: []
   preferred_visual: []
   avoid: []
