@@ -44,9 +44,9 @@ Treat `E01`–`E28` as **contextual review triggers**, never unconditional auto-
 | `E23` | Learning-objective proofs hidden in folds | Keep declared-objective proofs visible (`Theorem` $\to$ `Proof Strategy` $\to$ `Proof` / outline + detail) |
 | `E24` | Inconsistent semantic label punctuation | Standardize `**Label:**` inline and bare `**Standalone Label**` across the entire note |
 | `E25` | Mechanical repetitive template structure | Adapt layout to complexity & content rather than forcing identical labels/blocks everywhere |
-| `E26` | Missing final iteration summaries or unseen inference buried in prose | Add compact final iteration summary tables; move unseen inference to `#### Prediction on an Unseen Observation` |
+| `E26` | Missing final iteration summaries, final-iteration loss values, or unseen inference in prose | Add compact final iteration summary tables with complete final loss; move unseen inference to `#### Prediction on an Unseen Observation` |
 | `E27` | Text-heavy single-paragraph or bullet-wall mental model | Restructure closing algorithm/system summary with concise `mermaid` workflow(s) or structured table |
-| `E28` | Inadequate visual coverage, verbose Mermaid nodes (`>7` words) / wide LR layout, misleading custom-data claims, or unverified rendering claims | Evaluate all chapters for web raster / `mermaid` opportunities; shorten Mermaid nodes & use `TD`; label generic web plots honestly; report 8 rendering layers accurately |
+| `E28` | Visual abstraction-level mismatch, Explanatory-Burden failure, prestige-source bias, verbose Mermaid (`>7` word nodes) / wide LR layout, missing visual coverage, non-comparable change visuals, misleading data claims, or unverified rendering/inspection claims | Enforce Visual Learning Contracts & abstraction-level match (no multiclass/advanced clutter in beginner binary intros), compare 3–5 candidates & inspect actual images (`unavailable_unverified` if unsupported), shorten Mermaid nodes & add structural intuition, label generic plots honestly, and report 8 rendering layers accurately |
 
 ## 3. Productive Repetition, Continuity & Reader Diagnostics
 
@@ -69,5 +69,5 @@ Do **not** blindly trigger rewrites or reject drafts for legitimate structures a
 10. Compact mathematical definitions or valid consistent single-line display math where display promotion adds bloat.
 11. Valid nested lists whose items are genuinely brief parallel sub-points, and useful scannable tables with intentional horizontal scroll.
 12. Concise notes or definitions that genuinely require zero visuals.
-13. Optional advanced proofs collapsed inside `[!example]- Proof:` when outside the declared learning objectives, and documented heading-numbering exceptions.
+13. Legitimately complex figures when prerequisites are established and the target concept itself demands that complexity, plus optional advanced proofs collapsed inside `[!example]- Proof:` when outside declared objectives and documented heading-numbering exceptions.
 14. Intentional two-space (`  `) Markdown hard breaks, productive retrieval repetition, and long URLs or bibliographic citations.

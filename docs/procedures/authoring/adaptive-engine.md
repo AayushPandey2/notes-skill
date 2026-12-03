@@ -32,12 +32,18 @@ artifact_plan:
 visual_plan:
   visual_id: <id>
   concept: <concept-name>
+  learning_objective: <exact relationship or decision the learner must understand>
+  audience: <beginner | intermediate | advanced>
   priority: <essential | high_value | optional | unnecessary>
   coverage_status: <web_image | mermaid | both_distinct | nearby_visual_sufficient | table_or_math_preferred | unnecessary | unavailable_with_fallback>
-  purpose: <what the learner must observe>
+  required_elements: []
+  preferred_visual: []
+  avoid: []
   visual_type: <web-raster | mermaid-flowchart | mermaid-sequence | mermaid-state | mermaid-class | mermaid-er | mermaid-mindmap | mermaid-timeline | supplied-raster | none>
   provenance: <mathematical-plot | conceptual-illustration | verified-worked-example | simulation | experimental-result | external-reference | historical-photograph>
   placement: <exact anchor relative to prose>
+  candidates_compared: <count and why selected image beat alternatives>
+  image_inspection: <inspected | unavailable_unverified>
   asset_record: # required when visual_type is web-raster or supplied-raster
     media_type: web-raster
     format: <png | jpeg | jpg | webp>
