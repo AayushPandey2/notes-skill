@@ -1,141 +1,141 @@
-# Visual Intelligence, Zero-Execution Diagrams & Media (`VIS-001`)
+# Strict Visual Media Governance, Web Image Intelligence & Mermaid-First Diagrams (`VIS-001`)
 
-Before drafting—beginning during curriculum discovery and `AUTHOR-4` planning—inspect every substantive concept to determine whether a visual will materially improve understanding. Place diagrams and figures at exact teaching transitions alongside the explanation—never waited on until the end of drafting as a single token image, never clustered in the introduction, never dumped in a trailing gallery, and never forced as decorative stock imagery or a fixed image quota.
+Plan visuals proactively during `AUTHOR-4` concept planning rather than treating figures as late decorations. Every substantive concept that genuinely benefits from visual clarity must be paired beside its matching explanation with either a **verified web-sourced raster image** or a **concise native Obsidian `mermaid` diagram**—never clustered only in the introduction, dumped in a trailing gallery, or forced as decorative stock imagery.
 
-**Zero-Execution Visual Boundary (Non-Negotiable):**
-- **Permitted (Zero-Execution):** (1) Supplied source figures (`M2` / source-grounded notes), (2) **deterministic, mathematically verified static `.svg` diagrams** authored directly as clean vector files in `<Configured Target>/<Topic>/assets/`, (3) **native Obsidian `mermaid` code blocks** (when the target renderer supports Mermaid), and (4) **verified existing educational web images** retrieved within active `source_permissions` (especially historical photographs, real-world apparatus/microscopy, and authoritative published schematics).
-- **Prohibited:** Executing plotting or rendering scripts (Python, Matplotlib, Plotly, R, shell downloaders), invoking AI/native image-generation tools (`generate_image` or equivalent), ASCII-art diagrams, HTML/CSS/JS visual widgets, unverified/fabricated assets, and decorative stock imagery.
+## 1. Exclusive Visual Media Allowlist & Absolute Standalone SVG Ban (Non-Overrideable)
 
-## 1. Concept-Level Visual Opportunity Analysis
+**Permitted Visual Media Inside Generated Notes (Exclusive Allowlist):**
+1. **Verified web-sourced raster images (`PNG`, `JPEG`, `JPG`, `WebP`)** originating from legitimate web sources (plus supplied raster figures from user source material in `M2`/source-grounded notes). Other raster formats are allowed only if explicitly permitted by this policy and supported by the target renderer.
+2. **Native Obsidian `mermaid` diagrams** authored as ` ```mermaid ... ``` ` source blocks in Markdown.
 
-Perform visual planning at the **concept level**, not merely as a document-level image count. For each substantial concept, answer ten diagnostic questions:
-1. What exact concept is being taught?
-2. Is the concept spatial, mathematical, structural, procedural, comparative, or temporal?
-3. Would a visual materially improve understanding beyond prose and equations?
-4. What must the learner observe in the figure?
-5. What visual type communicates that relationship most clearly?
-6. Does the visual depend on exact mathematical formulas or worked-example data?
-7. Can the current host render or create it accurately within `source_permissions`?
-8. What technical and mathematical validation is required?
-9. Where should the visual appear relative to prose and equations?
-10. Is an existing visual or compact table already sufficient?
+**Absolute Prohibition on Standalone SVG & Locally Generated Graphics:**
+Generated notes and their delivered asset folders must **NEVER** produce, retrieve, convert, or embed:
+- Standalone `.svg` or `.svgz` files, remote SVG URLs, inline `<svg>` markup, `data:image/svg+xml` data URIs, Base64-encoded SVG images, or SVG embedded via HTML, Markdown, or Obsidian wikilinks.
+- **No circumvention:** Never rename `.svg` to `.png`, locally rasterize or convert a generated SVG into PNG, screenshot a prohibited local vector drawing, or retrieve a remote URL that serves SVG content despite a `.png`/`.jpg` filename. (Legitimate provider-served raster renditions of web graphics are allowed only when the downloaded response is genuinely raster, its license permits reuse, and original creator attribution is preserved.)
+- **No locally generated plots or illustrations:** Never generate Python, Matplotlib, Seaborn, Plotly, D3, HTML-canvas, or locally constructed PNG charts/diagrams, AI-generated educational illustrations (`generate_image` or equivalent), or ASCII-art graphs. Python and computational tools may verify numbers, math, data, or image signatures, **never** generate embedded visual media.
 
-**Semantic Judgment Rule (No Keyword-Only Detection):** Never trigger a diagram mechanically because a word such as *"graph"*, *"vector"*, *"matrix"*, or *"algorithm"* appears. Judge from teaching depth and context: mentioning a boundary once needs no diagram, whereas teaching boundary geometry does; referring back to an earlier architecture needs no duplicate diagram; simple arithmetic needs no flowchart, whereas a conditional multi-branch or iterative loop does.
+**Mermaid Internal-Rendering Exception & Content Exceptions:**
+- Mermaid diagrams remain explicitly permitted: Markdown note source contains `mermaid` code blocks, and internal SVG rendering by the Mermaid viewer is allowed. Exporting a Mermaid diagram as a standalone `.svg` attachment is **prohibited**.
+- Ordinary prose discussing SVG, inert non-executed code examples teaching SVG syntax, and repository branding icons outside generated note deliverables remain permitted.
 
-### Conceptual Structure to Visual Mapping
+**Strict Precedence:** This allowlist overrides host capabilities, presets, previous diagram instructions, and visual-scoring incentives. A generated note containing a prohibited SVG or locally generated visual asset **fails acceptance regardless of its editorial score**.
 
-| Detected Conceptual Structure | Preferred Visual Candidates |
-|---|---|
-| **Mathematical function** | Function plot with key points & asymptotic/domain markers |
-| **Activation / piecewise function** | Plot with labeled behavior, kinks, and open/closed discontinuity markers |
-| **Derivative** | Function and tangent visualization |
-| **Integral** | Shaded-area visualization |
-| **Optimization** | Loss curve, contour plot, or surface illustration |
-| **Classification boundary** | Equal-aspect geometric scatter plot with separating regions & normal vector |
-| **Vector operation** | Geometric vector diagram (components, sum, projection, orthogonality) |
-| **Matrix transformation** | Before-and-after geometric representation |
-| **Algorithm** | Complete flowchart (`mermaid` or static `.svg`), state trace, or step diagram |
-| **Iterative process** | Progress chart, sequential before/after panels, or compact state-summary table |
-| **Architecture** | Labeled component diagram (`mermaid` or static `.svg` or verified diagram) |
-| **Data flow** | Directed flow diagram |
-| **Hierarchical structure** | Tree diagram |
-| **Graph algorithm** | Labeled graph paired with traversal sequence |
-| **Statistical distribution** | Distribution plot with center, spread, or tail markers |
-| **Probability** | Probability tree or distribution |
-| **Physical mechanism** | Labeled scientific schematic |
-| **Circuit** | Circuit diagram with sign and component labels |
-| **Comparison** | Side-by-side illustration or compact overview table |
-| **Historical context** | Relevant verified historical photograph, when educationally useful |
-| **Temporal process** | Timeline or sequence diagram |
-| **Mathematical proof** | Conceptual or geometric diagram when geometry supports the proof |
+## 2. Visual-First Concept Planning, Ambition Heuristics & Media Routing
 
-### Four-Tier Visual Priority Classification
+### 15-Question Concept-Level Visual Opportunity Analysis
+Analyze every substantial concept during `AUTHOR-4` planning (and record the plan in [adaptive-engine.md](adaptive-engine.md)):
+1. What is being taught?
+2. Does the concept involve geometry?
+3. Does it involve a mathematical function?
+4. Does it describe an algorithm?
+5. Does it describe a transformation?
+6. Does it compare competing techniques?
+7. Does it describe a sequence or hierarchy?
+8. Does it involve an architecture?
+9. Does it require understanding spatial relationships?
+10. Would a visual materially improve understanding?
+11. Can Mermaid accurately represent the relationship?
+12. Is a suitable web raster image required?
+13. Would a table or equation be sufficient?
+14. Where should the visual appear?
+15. Does the visual duplicate another visual?
 
-Assign every candidate a priority inside the internal `visual_plan` ([adaptive-engine.md](adaptive-engine.md)):
-- **`essential`:** Absence significantly weakens understanding of a central concept (e.g., linear decision boundary geometry, XOR non-separability, attention dataflow, electric field lines, tree traversal). Must be fulfilled or explicitly disclosed if blocked.
-- **`high_value`:** Substantially improves comprehension (e.g., convergence curves, algorithm flowcharts, regularization geometry, function comparisons).
-- **`optional`:** Provides supplementary context (e.g., historical photographs, secondary analogies).
-- **`unnecessary`:** Adds decoration, redundancy, or distraction without improving learning — **do not create or embed**.
+**Semantic Judgment Rule:** Never trigger diagrams mechanically from bare keywords (*"graph"*, *"vector"*, *"matrix"*, *"algorithm"*). Teaching boundary geometry or a multi-step loop warrants a visual; mentioning a term once or referring back to an earlier diagram does not.
 
-## 2. Intelligent Source Selection, Notation Alignment & Provenance
+### Visual Ambition Heuristics & Per-Section Coverage Review
+Plan visual coverage proportionally to concept richness (these are planning heuristics, not mandatory quotas—proof-heavy math needs fewer images while architecture/ML chapters need more, and decorative filler is prohibited):
 
-Select the visual source contextually (not blindly forcing external web images over topic-specific diagrams, nor forcing drawings when a real photograph is needed):
+| Note Complexity | Candidate Visual Opportunities |
+|---|---:|
+| Short conceptual note | 1–3 |
+| Medium theory note | 4–8 |
+| Long technical note | 8–15 |
+| Comprehensive visual-heavy chapter | 12–20+ |
 
-1. **Supplied source figure:** Preserve clear diagrams/plots from the user's supplied material (`M2` / source-grounded notes) when permitted.
-2. **Deterministic, mathematically verified static `.svg`:** Preferred for geometric boundaries, function/activation/loss plots, vector/matrix geometry, and exact worked-example state panels because it uses the note's exact symbols, dataset points, and color semantics.
-3. **Native Obsidian `mermaid`:** Preferred for complete conditional algorithms/flowcharts, architectures, data flows, trees, sequences, and timelines when the target renderer supports Mermaid (fall back to deterministic `.svg` or a structured trace/table when unsupported).
-4. **Verified existing educational web image:** Preferred for historical photographs, real-world scientific imagery/microscopy/apparatus, or authoritative published schematics across reputable sources (Wikimedia Commons, OpenStax, university resources, official docs) within `source_permissions`.
-5. **Clear prose, mathematics, Markdown tables, or numerical/state traces:** Used when a table communicates a scaling law more cleanly than a redundant figure, or as an honest fallback when visual creation/retrieval is unavailable or prohibited under `strict` mode.
+Assign each candidate priority (`essential`, `high_value`, `optional`, `unnecessary`—never emit unnecessary visuals). **Before finalizing, inspect every major section** and record its coverage status (`web_image`, `mermaid`, `both_distinct`, `nearby_visual_sufficient`, `table_or_math_preferred`, `unnecessary`, or `unavailable_with_fallback`) so inherently visual chapters are never silently skipped.
 
-### Notation-Matching & Provenance Rules
-- **Canonical notation alignment:** Topic-specific `.svg` and `mermaid` visuals must use the note's exact variable names, class labels, dataset coordinates, sign conventions, and color semantics (reducing cognitive friction). If an authoritative external image uses different labels (e.g., $i, W, o$ vs. $x, w, \hat{y}$) and remains preferable, retain a concise explicit notation mapping rather than forcing unnecessary replacement.
-- **Seven-Category Visual Provenance Taxonomy:** Explicitly distinguish in caption or adjacent text whether a visual is a **(1) `mathematical plot`**, **(2) `conceptual illustration`**, **(3) `verified worked-example visualization`**, **(4) `simulation`**, **(5) `experimental result`**, **(6) `external reference figure`**, or **(7) `historical photograph`**. Never present a conceptual illustration or synthetic example plot as an empirically measured experimental result.
-- **Host Capability Awareness:** Before committing to a format in `AUTHOR-4`, verify host support for local `.svg` asset writing, Mermaid rendering, web retrieval, file packaging, and math rendering; pick the best supported path and record any missing capability honestly.
+### Mermaid-First vs. Web-Raster Media Routing
 
-## 3. Technical & Mathematical Accuracy Standards for Diagrams
-
-- **Geometric diagrams (static `.svg`):** Compute exact coordinates from an explicit concrete equation (e.g., boundary intercepts, orthogonal normal vector direction, half-space shading). Whenever perpendicularity, angles, or norms are taught, enforce **equal axis scaling** (`viewBox` unit-to-pixel parity across $x$ and $y$) so perpendicular vectors are visibly perpendicular — never draw a distorted angle and excuse it in prose.
-- **Function & loss plots (static `.svg`):** Compute points directly from the exact expression. For discontinuous or piecewise functions (such as step/sign functions), plot disconnected horizontal/curve branches with **explicit open (`○`) and closed (`●`) endpoint markers** at discontinuities — never smooth-connect disconnected branches. Mark corners/kinks (e.g., hinge corners at zero) and preserve tie-breaking or boundary-update distinctions in adjacent prose. Validate formula, axes, ranges, key points, discontinuities, asymptotes, domain restrictions, units, and scaling.
-- **Iterative algorithms & flowcharts (`mermaid` / `.svg`):** Represent the **complete** control loop: initialization, epoch/iteration start, sample/item read, prediction/computation, condition check, update vs. keep branch, remaining-items check, **explicit stopping/convergence condition**, and final return. Never emit a flowchart that terminates after one sample or omits its stopping condition. Pair with before/after state diagrams grounded in worked-example numbers where state transitions matter.
-- **Theorems & higher-dimensional/augmented concepts:** Never present a simplified 2D geometric diagram as an exact proof or exact representation of higher-dimensional or augmented-vector quantities unless mathematical equivalence is established; label simplified geometry explicitly as *conceptual* or *2D projection*. When a compact numerical table communicates a theorem's scaling relationship (e.g., margin vs. mistake bound) more clearly than an extra figure, prefer the table instead of generating redundant visuals.
-
-## 4. Coherent Visual Design Language, Accessibility & Sizing
-
-Maintain a consistent visual system within each note while respecting discipline conventions:
-- **Design consistency:** Harmonize font sizes, label hierarchy, axis styling, line widths, marker sizes, padding, legends/direct labels, and caption formatting across figures in the same note.
-- **Semantic color + non-color redundancy:** Keep semantic class/element colors consistent across figures in a note (e.g., consistent positive vs. negative class colors, high-contrast boundary line, directional normal arrow, highlighted mistake marker). **Never rely on color alone:** pair colors with distinct marker shapes (e.g., filled circle vs. hollow square/triangle), line styles (solid vs. dashed), arrows, and direct text labels so figures remain accessible in grayscale and color-vision-deficiency views.
-- **Zero decorative clutter:** Prohibit unnecessary gradients, drop shadows, decorative icons, artificial 3D effects, overly thick borders, unrelated background art, and excessive colors.
-- **Light & dark theme compatibility:** Ensure all SVG labels, axes, gridlines, and strokes maintain strong contrast in both light and dark Obsidian themes (e.g., a clean high-contrast light figure surface with crisp border and dark text, or verified theme-safe strokes — never assume transparent backgrounds automatically remain readable in dark mode without checking label and line contrast).
-- **Responsive complexity-based sizing:** Choose dimensions from diagram complexity, aspect ratio, label density, target reading width, and minimum readable text size — never shrinking a diagram until labels become illegible:
-
-| Complexity Tier | Typical Use | Preferred Obsidian Width |
+| Concept Type | Primary Permitted Media | Why |
 |---|---|---|
-| **Compact** | Simple conceptual illustrations or small single-curve plots | `350`–`450` |
-| **Medium** | Ordinary function plots, flowcharts, and 2D geometric diagrams | `550`–`650` |
-| **Large** | Multi-branch architectures, detailed schematics, or multi-panel state traces | `700`–`800` |
-| **Full readable width** | Wide comparative panels or complex timelines | `850`+ (constrained to pane width) |
+| Algorithms, conditional loops, branching logic (e.g., stable numerical branches) | **Mermaid** (`flowchart TD`) | Clear process flow & stopping conditions |
+| Model/system architectures, multiclass pipelines, leak-free preprocessing | **Mermaid** (`flowchart TD`/`LR`) | Clean component dataflow without pixel clutter |
+| Derivation strategies, probability/score transforms, state transitions | **Mermaid** (`flowchart`/`stateDiagram-v2`) | Highlights structural sequence & dependency |
+| Sequences, hierarchies, timelines, entity relationships | **Mermaid** (`sequenceDiagram`/`mindmap`/`timeline`/`erDiagram`) | Broadly supported structural views |
+| Mathematical functions, sigmoid/activation/loss curves, Taylor approximations | **Verified Web Raster** (`PNG`/`JPEG`/`WebP`) | Requires accurate continuous/asymptotic geometry |
+| Geometric constructions, 2D decision boundaries, $L_1$/$L_2$ constraint regions | **Verified Web Raster** (`PNG`/`JPEG`/`WebP`) | Mermaid cannot plot accurate coordinate geometry |
+| Probability distributions, confusion matrices, ROC/PR curves, calibration plots | **Verified Web Raster** (`PNG`/`JPEG`/`WebP`) | Requires accurate graphical curves or grids |
+| Physical schematics, circuits, scientific imagery, historical photographs | **Verified Web Raster** or supplied figure | Authentic domain/archival visual detail |
+| Exact numeric progress or worked-example data when web image mismatches | **Markdown table / math** (or supported Mermaid chart if verified) | Preserves exact worked numbers honestly |
 
-*(Note: Setting `![[assets/<name>.png|600]]` or `|600` controls display width in Obsidian without CSS; avoid raw HTML centering hacks unless scoped CSS is explicitly configured.)*
+## 3. Intelligent Web Raster Retrieval, Content Verification & Provenance
 
-## 5. Figure Placement, Captions, Alt Text & 9-Point Asset Integrity Gate
+### Concept-Specific Search & 14-Criterion Candidate Selection
+Never search using only the overall note title (e.g., `"Logistic regression images"`). Formulate targeted queries naming the **mathematical relationship, diagram type, required labels, visual comparison, and variable conventions** (e.g., *"Logistic sigmoid function graph labeled probability and logit"*, *"Binary cross entropy loss graph for actual labels zero and one"*, *"L1 L2 regularization diamond circle constraint geometry"*).
 
-Follow this 7-step integration sequence separated by single blank lines:
-1. Introduce the concept and establish minimum context.
-2. State what the learner should observe.
-3. Present the visual (`![Descriptive alt text](assets/<name>.svg)` or `![[assets/<name>.png|600]]` or `mermaid` block).
-4. Provide a **concise 1-sentence identifying caption** (`*Figure 1. Geometric interpretation of a linear decision boundary.*`) — never a miniature essay duplicated in the next paragraph.
-5. Follow immediately with prose interpretation decoding axes, vectors, nodes, or curves into the note's variables and equations, stating provenance and what the figure does not prove.
-6. Continue with mathematical or technical detail.
-7. Provide ordinary-Markdown attribution and license (`Source: Exact Source Page Title — [Title](<verified-url>). License/attribution: <verified info>.`) for external or adapted figures.
+Inspect multiple candidates when practical—never auto-selecting the first search hit—and evaluate all **14 criteria**: (1) conceptual relevance, (2) mathematical correctness, (3) visual clarity, (4) readable labels, (5) resolution, (6) notation compatibility, (7) source credibility, (8) license/redistribution permission, (9) absence of watermarks, (10) light/dark theme compatibility, (11) aspect ratio, (12) actual raster format, (13) availability, and (14) integration suitability.
 
-**Accessible Alternative Text:** Every image embed supporting alt text must include an informative description of the visible relationships (`![Linear decision boundary separating positive and negative samples, with perpendicular weight vector](assets/boundary.svg)` — never bare `![Diagram](...)`). When using Obsidian `![[...]]` syntax, provide an adjacent descriptive sentence.
+### Source Credibility, License Verification & Actual Raster Signature Checks
+Prefer university lecture materials with reuse permission, OpenStax/OER, official documentation, public-domain collections, Wikimedia Commons, government/scientific agencies, and openly licensed technical tutorials. **Source credibility and redistribution licensing are independent requirements:**
+- Verify license/permission before downloading and packaging locally; preserve creator, source page, license name, license URL, required attribution, and modification status. Never strip watermarks or package unpermitted copyrighted images (use a permitted external reference link if redistribution is disallowed).
+- **Verify actual binary raster content:** Check non-empty download, MIME type, actual file signature (`PNG`/`JPEG`/`JPG`/`WebP`), pixel dimensions, readable labels, and source match. Reject SVG payloads disguised as `.png`/`.jpg`.
+- **Avoid misleading custom-data claims:** Never claim a generic web image depicts the note's exact worked-example dataset unless verified. Label generic web plots accurately as conceptual/reference illustrations and keep exact worked-example numbers in math or tables.
+- **Asset Provenance Record (stored in internal manifest, zero placeholders):**
 
-### Nine-Point Asset Integrity & Completeness Checklist
+```yaml
+asset_id: <id>
+media_type: web-raster
+format: <png | jpeg | jpg | webp>
+educational_purpose: <what learner observes>
+source_page: <verified-source-page-url>
+image_url: <verified-direct-image-url>
+creator: <verified-creator>
+license: <verified-license-name-and-url>
+local_path: assets/<filename>.<ext>
+verification:
+  actual_raster_content: passed
+  mathematical_relevance: passed
+  asset_exists: passed
+  attribution: passed
+```
 
-Verify every referenced local `.svg` or raster asset before final delivery (and preserve all preexisting user files):
-1. File exists on disk at the target location.
-2. Relative path from the note resolves cleanly (`assets/<filename>`).
-3. Exact case-sensitive filename matches the Markdown embed.
-4. File is readable.
-5. Extension and format are supported (`.svg`, `.png`, `.jpg`, `.jpeg`, `.webp`).
-6. File is non-empty and uncorrupted (valid `<svg ... viewBox="...">` XML root for `.svg`).
-7. Intrinsic dimensions and aspect ratio are appropriate and labels are legible.
-8. Inspected content matches the intended visual and surrounding prose notation.
-9. Attribution and reuse rights are documented where required.
+### Five-Step Visual Fallback Order (When Web Image Fails or Web Access Is Unavailable)
+1. Search for an alternative legitimate web raster image (`PNG`/`JPEG`/`JPG`/`WebP`).
+2. Use a concise `mermaid` diagram if it can accurately explain the concept.
+3. Use mathematical equations or a structured Markdown table.
+4. Provide clear textual explanation.
+5. Record the unmet visual opportunity honestly in `unresolved_gaps`.
+**Never** fall back to SVG, locally generated plots/PNGs, AI image generation, or fabricated URLs.
 
-**No broken embeds:** If a planned asset cannot be generated or retrieved, **never emit a broken image embed or placeholder path** — fall back honestly to prose, tables, or an alternative supported representation and record the gap.
+## 4. Mermaid-First Visual Quality & Compatibility Standards
 
-## 6. Fifteen Visual Validation Checks (`V01`–`V15`)
+- **Separate process structure from math:** Keep node labels concise, descriptive, and action-oriented (**2–7 words heuristic**)—never embed full paragraphs, multi-equation assignments, or heavy formulas inside Mermaid nodes. Place equations and mathematical explanation immediately below the diagram.
+- **Orientation:** Default to **`flowchart TD`** (top-down) for sequential workflows, mobile readability, long algorithms, training loops, and derivation overviews. Reserve **`flowchart LR`** (left-to-right) strictly for short 3–5 node pipelines or compact architectures that will not overflow narrow panes.
+- **Complexity & semantic shapes:** Divide oversized all-in-one diagrams into coherent subdiagrams without fragmenting one clear workflow across needless mini-diagrams. Use semantic shapes: `([Start / End])` rounded pills, `[Process]` rectangles, `{Decision?}` diamonds, and `subgraph` grouping where helpful.
+- **Theme-safe styling:** Keep styling minimal and readable in both light and dark Obsidian themes—avoid bright hardcoded fills, decorative gradients, excessive custom color classes, heavy borders, or excessive icons.
+- **Broadly supported diagram types:** Choose from `flowchart`, `sequenceDiagram`, `stateDiagram-v2`, `classDiagram`, `erDiagram`, `mindmap`, `timeline`, or supported chart types—preferring broadly supported Obsidian Mermaid syntax when renderer version is uncertain.
+- **11-Point Mermaid Verification:** Verify (1) balanced ` ```mermaid ` fence, (2) supported diagram type, (3) valid Mermaid syntax, (4) accurate nodes/edges, (5) accurate algorithm logic & stopping conditions, (6) appropriate `TD`/`LR` orientation, (7) concise readable node labels, (8) no unsupported styling assumptions, (9) adjacent placement, (10) notation match with prose, and (11) zero redundant duplication.
 
-Verify all applicable checks in `AUTHOR-7` (`VERIFY-5`) — never declare mathematical plot correctness solely from file existence:
+## 5. Figure Placement, 3-Way Non-Redundant Captions, Attribution & Responsive Sizing
 
-| ID | Visual Validation Requirement | ID | Visual Validation Requirement |
+Follow this adjacent teaching flow separated by single blank lines:
+1. **Pre-figure context:** Establish what concept is taught and why the visual helps—without reciting the caption verbatim.
+2. **Visual & concise identifying caption:** Embed the locally saved verified web raster (`![Descriptive alt text](assets/<name>.png)` or `![[assets/<name>.png|600]]` with adjacent description) or `mermaid` block, followed by a concise **1-sentence identifying caption** (`*Figure 1. Logistic sigmoid function.*`).
+3. **Post-figure interpretation:** Explain the key insight (slopes, asymptotes, decision boundaries, branches), state provenance (**conceptual illustration, mathematical plot, simulated result, empirical experiment, or externally sourced**), and clarify what the visual does not prove—without repeating the caption.
+4. **Compact attribution (for web/adapted figures):** `*Source: [Original figure](<verified-source-url>), Creator Name, License Name.*` (preserving any license-required credit without cluttering prose with long raw URLs).
+
+**Responsive Sizing:** Size images cleanly from resolution and complexity (`Compact` `350`–`450`, `Medium` `550`–`650`, `Large` `700`–`800`, `Full` `850`+ constrained to pane width) without distorted aspect ratios, unreadable tiny labels, or claiming centering/responsiveness without live inspection.
+
+## 6. Fourteen Mandatory Visual Media Checks (`V01`–`V14`)
+
+Verify every note in `AUTHOR-7` (`VERIFY-5`)—hard rejection on any SVG or locally generated visual asset:
+
+| ID | Requirement | ID | Requirement |
 |---|---|---|---|
-| `V01` | Essential visual opportunities evaluated | `V09` | Visual labels & text remain readable at display size |
-| `V02` | Each selected visual serves a clear educational purpose | `V10` | All referenced local assets exist & pass 9-point integrity |
-| `V03` | Diagram symbols/labels match surrounding prose notation | `V11` | Image dimensions & aspect ratios match complexity/geometry |
-| `V04` | Mathematical plots match formulas, discontinuities & domains | `V12` | Attribution & licensing are valid where required |
-| `V05` | Worked-example plots match exact example data | `V13` | Redundant decorative visuals are avoided |
-| `V06` | Conceptual illustrations are distinguished from empirical data | `V14` | Renderer support (`mermaid`/`svg`) verified or fallback logged |
-| `V07` | Figures appear immediately beside relevant explanations | `V15` | Responsive & light/dark readability checked or marked unverified |
-| `V08` | Captions are concise, distinct from interpretation prose | | |
+| `V01` | No standalone `.svg`/`.svgz` assets in note or package | `V08` | All referenced local image paths resolve cleanly |
+| `V02` | No raw inline `<svg>` markup (inert lesson code exempted) | `V09` | Required source, creator & license attribution present |
+| `V03` | No `data:image/svg+xml` or Base64 SVG data URIs | `V10` | Balanced ` ```mermaid ` fences |
+| `V04` | No remote SVG image embeds | `V11` | Supported, valid Mermaid syntax & semantic accuracy |
+| `V05` | Actual binary raster signature matches `PNG`/`JPEG`/`JPG`/`WebP` | `V12` | No prohibited diagram formats (AI art, ASCII, HTML canvas) |
+| `V06` | Images originate from verified legitimate web/supplied sources | `V13` | No unresolved image placeholders or misleading data claims |
+| `V07` | No locally generated plots/PNGs or SVG-to-PNG conversions | `V14` | Visual media allowlist enforced over host capabilities/presets |

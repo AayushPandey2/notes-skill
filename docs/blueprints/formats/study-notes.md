@@ -13,7 +13,7 @@ Open with concise separated metadata lines (not a crowded opening box):
 
 Reconstruct every significant accessible source section in verified source order (`### 2.<k> <Subtopic Title>`) adapted to the actual discipline:
 - Use the [source policy](../../procedures/sourcing/source-fidelity.md) to distinguish attributed paraphrase, reasoning supported by the source, and permitted additions.
-- **Examples, figures & equations:** Keep important source examples beside the concepts they support; decode source figures (or permitted zero-execution diagrams/visuals matching source permissions) via [representations.md](../../procedures/authoring/representations.md); organize substantive equations into reasoning units with promoted definitions, dedicated `$$` lines, vertical `aligned` derivations, and visible objective-required proofs ([math_gates.md](../../../core/math_gates.md)).
+- **Examples, figures & equations:** Keep important source examples beside the concepts they support; decode source raster figures (or permitted verified web raster images `PNG`/`JPEG`/`WebP` and concise `mermaid` workflows matching source permissions—zero standalone SVG) via [representations.md](../../procedures/authoring/representations.md); organize substantive equations into reasoning units with promoted definitions, dedicated `$$` lines, per-row `aligned` derivations, full-precision numerical consistency, and visible objective-required proofs ([math_gates.md](../../../core/math_gates.md)).
 - **Separate source claims from corrections & local misconceptions:** Preserve original claims with locators (`page`/`section`/`timestamp`) and present permitted evidence-based corrections separately alongside inline misconception notes.
 
 ## 3. Integrated Procedures & Worked Examples

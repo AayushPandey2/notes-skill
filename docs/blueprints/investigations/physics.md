@@ -3,7 +3,7 @@
 Inherits shared structure, YAML, navigation, shared-foundation A–G deduplication, and 3-attribute integrity rules from [experimental-lab.md](../../procedures/authoring/experimental-lab.md), and enforces [physical-lab-safety.md](../../procedures/safety/physical-lab-safety.md).
 
 ## Applicability & Shared Physical Model
-Applies to mechanics, thermodynamics, electromagnetism, waves/optics, and quantum mechanics. Define the system boundary, reference frame, coordinate axes, sign conventions, idealizations, apparatus descriptions (with verified deterministic static `.svg` or web-sourced setup diagrams per [representations.md](../../procedures/authoring/representations.md) when helpful, never executing scripts or AI image generators), and SI units **once** in the shared contract—subsequent tracks reference this model rather than repeating identical derivations. Never invent wet-lab/apparatus readings or force ML/programming tracks.
+Applies to mechanics, thermodynamics, electromagnetism, waves/optics, and quantum mechanics. Define the system boundary, reference frame, coordinate axes, sign conventions, idealizations, apparatus descriptions (with verified web-sourced raster setup diagrams `PNG`/`JPEG`/`WebP` or supplied raster figures per [representations.md](../../procedures/authoring/representations.md) when helpful—never standalone `.svg`, locally generated plots/PNGs, or AI image generators), and SI units **once** in the shared contract—subsequent tracks reference this model rather than repeating identical derivations. Never invent wet-lab/apparatus readings or force ML/programming tracks.
 
 ## Practical Realizations
 1. **Analytical Model:** Derive governing physical relationships and predicted behavior under stated idealizations.

@@ -21,7 +21,7 @@ Before drafting a comprehensive independent note on a subject, consult authorita
 6. Established student difficulties and common misconceptions.
 7. Foundational experiments, empirical evidence, canonical benchmarks, or primary references.
 8. Comparisons with nearest alternatives and advanced extensions inside vs. outside scope.
-9. Section-level visual opportunities across foundational intuition, mathematics/geometry, structures, mechanisms, algorithmic steps, parameter behavior, comparisons, worked examples, failure regimes, and advanced extensions—evaluating priority (`essential`, `high_value`, `optional`, `unnecessary`) and selecting deterministic static `.svg`, native Obsidian `mermaid`, supplied figures, or verified web images per [representations.md](../authoring/representations.md) (never executing plotting scripts or invoking AI image generators).
+9. Section-level visual opportunities across foundational intuition, mathematics/geometry, structures, mechanisms, algorithmic steps, parameter behavior, comparisons, worked examples, failure regimes, and advanced extensions—evaluating priority (`essential`, `high_value`, `optional`, `unnecessary`) and routing each opportunity to **native Obsidian `mermaid`** (algorithms, workflows, architectures, transforms) or **verified web raster images (`PNG`/`JPEG`/`JPG`/`WebP`)** / supplied raster figures per [representations.md](../authoring/representations.md) (never standalone SVG, locally generated plots/PNGs, AI image generators, or ASCII graphs).
 
 ### Preferred Reference Categories by Discipline
 

@@ -8,7 +8,7 @@
 ## 1. Executive Synthesis, Five Operations & Conflict Reconciliation
 
 - Integrate target concepts using applicable analytical lenses in natural prose (never as pasted summaries or literal visible checklist headings/labels like `"Five-Way Synthesis"`): *unification* (shared governing principle), *contrast* (structurally meaningful differences), *dependency* (prerequisite structure), *generalization* (how a broader concept contains a narrower one), and *transfer* (cross-topic principle with analogy limits).
-- Relationship map (relevant deterministic static `.svg`, native Obsidian `mermaid`, or verified visual per [representations.md](../../procedures/authoring/representations.md) + semantic table: `Concept | Role | Builds Upon | Contrasts With | Canonical Note`; never execute scripts, invoke AI image generators, or draw ASCII graphs).
+- Relationship map (concise native Obsidian `mermaid` diagram or verified web raster visual per [representations.md](../../procedures/authoring/representations.md) + semantic table: `Concept | Role | Builds Upon | Contrasts With | Canonical Note`; never standalone `.svg`, locally generated plots/PNGs, AI image generators, or ASCII graphs).
 - **Conflict Reconciliation:** Classify disagreements across notes/sources explicitly—*different notation, different assumptions, different algorithm variant, different software version, genuine factual contradiction, or unresolved research question*—never silently blend contradictory claims.
 
 ## 2. Core Comparisons, Distinctions & Key Relations

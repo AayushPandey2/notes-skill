@@ -23,7 +23,7 @@ Select the applicable audit profile(s) so an imported lecture note, compact refe
 |---|---|
 | **Factual** | Technical, mathematical, derivation, and evidence accuracy; causal mechanisms; parameter bounds, equality/tie-policy conditions, cost-component separation (reference vs. read/copy vs. index vs. query), empirical tendency vs. monotonic guarantee distinction, and claim validity |
 | **Pedagogical** | Prerequisite closure, beginner accessibility throughout (detecting analogy-to-formalism cliffs), concrete-to-abstract progression (detecting generalized-first math inversion and operator dumping), concept-before-terminology, collapsed-state coherence, independent-application readiness, non-compressed later sections, and discriminating examples |
-| **Presentation** | Canonical formatting contract (`FMT-001` in [authoring_rules.md](../../core/authoring_rules.md)), `F01`–`F23` structural checks, `V01`–`V15` visual checks ([representations.md](../../docs/procedures/authoring/representations.md)), `E01`–`E28` editorial heuristics with false-positive guardrails ([educational-editor.md](../../docs/procedures/review/educational-editor.md)), 12-Category Editorial & Visual Rubric with explicit `scoring_coverage` ([theory-rubric.md](../../docs/procedures/review/theory-rubric.md)), 8-layer rendering honesty, zero-execution visual compliance (authorizing deterministic verified `.svg` and native `mermaid` alongside supplied/web visuals while flagging prohibited plotting scripts, AI-generated images, ASCII graphs, broken/missing local assets, and inaccurate diagrams), missing licensing/attribution, and Before/Image/Concise Caption/Attribution/After context |
+| **Presentation** | Canonical formatting contract (`FMT-001` in [authoring_rules.md](../../core/authoring_rules.md)), `F01`–`F23` structural checks, `V01`–`V14` strict visual media checks ([representations.md](../../docs/procedures/authoring/representations.md)—rejecting all standalone `.svg`/`.svgz`, inline/URI/remote SVG, SVG-to-PNG conversions, locally generated plots/PNGs, AI art, and ASCII graphs; permitting verified web raster `PNG`/`JPEG`/`JPG`/`WebP` and concise `mermaid` diagrams only), `E01`–`E28` editorial heuristics with false-positive guardrails ([educational-editor.md](../../docs/procedures/review/educational-editor.md)), Phase III 12-Category Quality Rubric with mandatory rejection conditions & `scoring_coverage` ([theory-rubric.md](../../docs/procedures/review/theory-rubric.md)), 8-layer rendering honesty, missing licensing/attribution, and 3-way non-redundant caption/interpretation context |
 | **Scriptorium conformance** | Compliance with Scriptorium YAML, clickable TOC, formula folds, and `artifact_plan` rules *(apply only when auditing native Scriptorium notes or explicitly requested)* |
 | **Bundle** | Cross-artifact consistency in notation, objective scaling, claims, and learning objectives |
 | **Currency** | Version-sensitive library, API, framework, or standard claims flagged for verification |
@@ -37,7 +37,7 @@ For substantive mathematics, use [math_gates.md](../../core/math_gates.md) and [
 
 ```yaml
 finding:
-  rule_id: "<F01..F23 | V01..V15 | E01..E28 | theory-rule>"
+  rule_id: "<F01..F23 | V01..V14 | E01..E28 | theory-rule>"
   location: "<Note Title#Heading (line N)>"
   severity: "<critical | major | moderate | minor>"
   confidence: "<confirmed | suspected | unverifiable>"

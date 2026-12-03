@@ -26,20 +26,27 @@ artifact_plan:
 
 - **Collection level** *(only when bundled or multi-chapter)*: `notation`, `canonical_definitions`, `shared_examples`, `concept_ownership` ([knowledge-consistency.md](knowledge-consistency.md)).
 - **Concept level:** `concept_id`, **`learning_objective`** (required anchor for reasoning, examples, coverage, mastery, and verification), `role` (`prerequisite`, `core`, `extension`, `advanced`), `dependencies`, `knowledge_type`, `primary_subject` (+ selective secondary support), `concept_reasoning` ([concept-reasoning.md](concept-reasoning.md)), `depth` (unified `0–5` + separate `math_profile`), `presentation_structure` (adaptive block choice from [authoring_rules.md](../../../core/authoring_rules.md): `prose`, `list`, `table`, `subsection`, `aligned_derivation`, `adaptive_worked_example`, or `diagram`), `example_roles` ([example-engineering.md](../../blueprints/components/example-engineering.md)), `evidence_locators`, `visual_plan` (below, when a visual is evaluated or planned per [representations.md](representations.md)), and `completion_condition` (what the learner can trace, explain, predict or apply, with evidence in the finished passage).
-- **Internal visual planning record *(reused inside the concept plan; never emitted as vault clutter)*:**
+- **Internal visual planning & provenance record *(reused inside the concept plan; never emitted as vault clutter)*:**
 
 ```yaml
 visual_plan:
   visual_id: <id>
   concept: <concept-name>
   priority: <essential | high_value | optional | unnecessary>
+  coverage_status: <web_image | mermaid | both_distinct | nearby_visual_sufficient | table_or_math_preferred | unnecessary | unavailable_with_fallback>
   purpose: <what the learner must observe>
-  visual_type: <svg-geometric-diagram | svg-function-plot | svg-state-diagram | mermaid-flowchart | mermaid-architecture | external-figure | historical-photo | supplied-figure | none>
+  visual_type: <web-raster | mermaid-flowchart | mermaid-sequence | mermaid-state | mermaid-class | mermaid-er | mermaid-mindmap | mermaid-timeline | supplied-raster | none>
   provenance: <mathematical-plot | conceptual-illustration | verified-worked-example | simulation | experimental-result | external-reference | historical-photograph>
-  data_source: <formula | worked-example | supplied-source | external-source>
-  required_elements: []
   placement: <exact anchor relative to prose>
-  validation: []
+  asset_record: # required when visual_type is web-raster or supplied-raster
+    media_type: web-raster
+    format: <png | jpeg | jpg | webp>
+    source_page: <verified-source-page-url>
+    image_url: <verified-direct-image-url>
+    creator: <verified-creator>
+    license: <verified-license>
+    local_path: assets/<filename>.<ext>
+    verification: [actual_raster_content, mathematical_relevance, asset_exists, attribution]
 ```
 - **Internal mathematical dependency record *(for consequential formal relationships, kept out of vault YAML)*:**
 
@@ -78,7 +85,7 @@ Before drafting broad curricula, estimate total intellectual burden from: **core
 - **Advanced:** Higher causal/formal depth, boundary conditions, and technical qualifications without skipping necessary definitions.
 - **Comprehensive:** Full mechanism depth, worked examples, evidence, and transfer, emitting companions per `artifact_policy` and `source_permissions`.
 - **Compact (`M3`, `quick-summary`, `atomic-card`):** Narrow scope and high retrieval density while preserving governing conditions.
-- **Lightweight presentation defaults (adapt without exposing bloated configuration):** Honor user or host preferences only where they affect output structure—heading numbering (`numbered` vs. `unnumbered` consistently per note), visual density (`essential_only` vs. `standard`), preferred diagram format (`svg` vs. `mermaid` by host renderer support), optional proof collapse behavior (keeping declared learning-objective proofs visible), reading-width profile (`narrow_mobile` / `desktop`), and mathematical grouping preference—defaulting to adaptive judgment from content complexity.
+- **Lightweight presentation defaults (adapt without exposing bloated configuration):** Honor user or host preferences only where they affect output structure—heading numbering (`numbered` vs. `unnumbered` consistently per note), visual density (`essential_only` vs. `standard`), preferred diagram format (`mermaid` vs. verified web raster under `VIS-001` allowlist—never standalone SVG), optional proof collapse behavior (keeping declared learning-objective proofs visible), reading-width profile (`narrow_mobile` / `desktop`), and mathematical grouping preference—defaulting to adaptive judgment from content complexity.
 
 ## 2. Unified Theory Depth Scale (0–5) & Mathematical Profile
 

@@ -8,7 +8,7 @@ Applies to general, organic, physical, analytical, and kinetics/equilibrium chem
 ## Practical Realizations
 1. **Symbolic & Molecular Mechanism:** Balance equations and connect particle/electron flow to macroscopic behavior.
 2. **Quantitative Modeling & Procedure** *(when quantitative)*: Step-by-step preparation/measurement procedure (calibration, observation-table schema, stoichiometry, equilibrium/pH, rates, or $\Delta G/\Delta H$) and comparison with theoretical predictions under stated approximations.
-3. **Published / Supplied Data & Setup Analysis:** Pair apparatus/reaction setups with verified web-sourced figures, supplied figures, or deterministic static `.svg` diagrams per [representations.md](../../procedures/authoring/representations.md) (never executing scripts or AI image generators) and interpret published titration, spectroscopy, or calorimetry data without fabricating observations.
+3. **Published / Supplied Data & Setup Analysis:** Pair apparatus/reaction setups with verified web-sourced raster figures (`PNG`/`JPEG`/`WebP`), supplied raster figures, or concise `mermaid` reaction workflows per [representations.md](../../procedures/authoring/representations.md) (never standalone `.svg`, locally generated plots/PNGs, or AI image generators) and interpret published titration, spectroscopy, or calorimetry data without fabricating observations.
 4. **Error Sources, Uncertainty & Validity Analysis:** Separate systematic vs. random errors, propagate experimental uncertainty, examine $T, P$, concentration, buffering, or ionic-strength limits, and include brief viva questions (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification

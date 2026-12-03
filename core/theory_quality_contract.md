@@ -96,7 +96,7 @@ End substantive theory notes with a concise, **topic-adaptive Mental Model** (en
 
 | Topic Type | Preferred Closing Summary Layout |
 |---|---|
-| **Algorithm** | Structured prediction/update stages (or process diagram), governing equations, and compact essential-properties table |
+| **Algorithm** | Concise `mermaid` revision workflow(s) (or reference to earlier diagrams when identical), essential governing equations, and compact properties table |
 | **Mathematical theorem** | Formal statement, core assumptions, and primary consequence |
 | **Mathematical technique** | Governing formula, applicability conditions, and failure boundary |
 | **Model architecture** | Component diagram paired with dataflow roles |
