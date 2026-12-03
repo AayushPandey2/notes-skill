@@ -70,14 +70,18 @@ Assign each candidate priority (`essential`, `high_value`, `optional`, `unnecess
 
 ## 3. Intelligent Web Raster Retrieval, Content Verification & Provenance
 
-### Concept-Specific Search & 14-Criterion Candidate Selection
+### Open-Web Discovery Rule (Never Restrict to Wikipedia / Wikimedia Commons)
+Search across the **entire open web** for the **clearest, best-labeled, easiest-to-understand, and most mathematically accurate** educational raster image (`PNG`, `JPEG`, `JPG`, `WebP`)—including official technical documentation (`scikit-learn`, `PyTorch`, `TensorFlow`, `NumPy`, `MDN`), university course notes and slides, open/online textbooks (*Dive into Deep Learning*, *OpenStax*, *Stanford CS229/CS231n*), high-clarity engineering tutorials and guides (*Google ML Crash Course*, *Distill*, *Machine Learning Mastery*, *GeeksforGeeks*, *StatQuest*), research paper figures (*arXiv*, *NeurIPS*, *ACL*), educational GitHub repositories, scientific agencies, and Wikimedia Commons as just **one option among many**.
+- **Explicit ban on Wikimedia-only bias:** Never restrict queries to `site:wikipedia.org` or `site:wikimedia.org`, and **never** settle for a sparse, poorly labeled, or harder-to-read Wikipedia diagram merely because it carries a Creative Commons badge when a noticeably clearer, better-labeled educational figure exists elsewhere on the open web.
+
+### Concept-Specific Search & Educational-Quality Candidate Selection
 Never search using only the overall note title (e.g., `"Logistic regression images"`). Formulate targeted queries naming the **mathematical relationship, diagram type, required labels, visual comparison, and variable conventions** (e.g., *"Logistic sigmoid function graph labeled probability and logit"*, *"Binary cross entropy loss graph for actual labels zero and one"*, *"L1 L2 regularization diamond circle constraint geometry"*).
 
-Inspect multiple candidates when practical—never auto-selecting the first search hit—and evaluate all **14 criteria**: (1) conceptual relevance, (2) mathematical correctness, (3) visual clarity, (4) readable labels, (5) resolution, (6) notation compatibility, (7) source credibility, (8) license/redistribution permission, (9) absence of watermarks, (10) light/dark theme compatibility, (11) aspect ratio, (12) actual raster format, (13) availability, and (14) integration suitability.
+Inspect multiple candidates across different educational domains when practical—never auto-selecting the first search hit—and rank candidates by **educational quality first**: (1) clear, readable axis, component, and concept labels, (2) beginner-to-advanced visual clarity and ease of understanding, (3) conceptual & mathematical accuracy, (4) clean high resolution & light/dark legibility, (5) notation compatibility, and (6) absence of stock watermarks (`Shutterstock`, `Getty`, `AdobeStock`, etc.) or paywalls, alongside (7) source credibility, (8) actual raster format (`PNG`/`JPEG`/`JPG`/`WebP`), (9) aspect ratio, (10) availability, and (11) integration suitability.
 
-### Source Credibility, License Verification & Actual Raster Signature Checks
-Prefer university lecture materials with reuse permission, OpenStax/OER, official documentation, public-domain collections, Wikimedia Commons, government/scientific agencies, and openly licensed technical tutorials. **Source credibility and redistribution licensing are independent requirements:**
-- Verify license/permission before downloading and packaging locally; preserve creator, source page, license name, license URL, required attribution, and modification status. Never strip watermarks or package unpermitted copyrighted images (use a permitted external reference link if redistribution is disallowed).
+### Source Attribution, Pragmatic Personal-Study Referencing & Actual Raster Signature Checks
+- **Pragmatic attribution for personal Obsidian study notes:** Always verify the real source page URL and include clean source attribution (`*Source: [Source Page Title](<verified-source-url>)*`, adding creator/author and license **when stated on the source page**). Do **not** reject a superior, well-labeled open-web educational diagram for personal study notes merely because its webpage omits an explicit Creative Commons license tag—record `license: <stated license | not stated on source (personal study reference)>` transparently in the internal `asset_record` so the learner knows which figures carry explicit open licenses if ever published publicly.
+- **Uncompromised ethics & verification:** Never strip watermarks or copyright notices, never bypass paywalls, never embed watermarked stock previews, never fabricate URLs or provenance, and never bypass the strict `PNG`/`JPEG`/`JPG`/`WebP` + `mermaid` allowlist.
 - **Verify actual binary raster content:** Check non-empty download, MIME type, actual file signature (`PNG`/`JPEG`/`JPG`/`WebP`), pixel dimensions, readable labels, and source match. Reject SVG payloads disguised as `.png`/`.jpg`.
 - **Avoid misleading custom-data claims:** Never claim a generic web image depicts the note's exact worked-example dataset unless verified. Label generic web plots accurately as conceptual/reference illustrations and keep exact worked-example numbers in math or tables.
 - **Asset Provenance Record (stored in internal manifest, zero placeholders):**
@@ -89,8 +93,8 @@ format: <png | jpeg | jpg | webp>
 educational_purpose: <what learner observes>
 source_page: <verified-source-page-url>
 image_url: <verified-direct-image-url>
-creator: <verified-creator>
-license: <verified-license-name-and-url>
+creator: <stated creator/organization | site name>
+license: <stated license | not stated on source (personal study reference)>
 local_path: assets/<filename>.<ext>
 verification:
   actual_raster_content: passed
@@ -122,7 +126,7 @@ Follow this adjacent teaching flow separated by single blank lines:
 1. **Pre-figure context:** Establish what concept is taught and why the visual helps—without reciting the caption verbatim.
 2. **Visual & concise identifying caption:** Embed the locally saved verified web raster (`![Descriptive alt text](assets/<name>.png)` or `![[assets/<name>.png|600]]` with adjacent description) or `mermaid` block, followed by a concise **1-sentence identifying caption** (`*Figure 1. Logistic sigmoid function.*`).
 3. **Post-figure interpretation:** Explain the key insight (slopes, asymptotes, decision boundaries, branches), state provenance (**conceptual illustration, mathematical plot, simulated result, empirical experiment, or externally sourced**), and clarify what the visual does not prove—without repeating the caption.
-4. **Compact attribution (for web/adapted figures):** `*Source: [Original figure](<verified-source-url>), Creator Name, License Name.*` (preserving any license-required credit without cluttering prose with long raw URLs).
+4. **Compact attribution (for web/adapted figures):** `*Source: [Source Page Title](<verified-source-url>)*` (appending `, Creator Name` and `, License Name` whenever stated on the source page, without cluttering prose with long raw URLs).
 
 **Responsive Sizing:** Size images cleanly from resolution and complexity (`Compact` `350`–`450`, `Medium` `550`–`650`, `Large` `700`–`800`, `Full` `850`+ constrained to pane width) without distorted aspect ratios, unreadable tiny labels, or claiming centering/responsiveness without live inspection.
 
@@ -133,9 +137,9 @@ Verify every note in `AUTHOR-7` (`VERIFY-5`)—hard rejection on any SVG or loca
 | ID | Requirement | ID | Requirement |
 |---|---|---|---|
 | `V01` | No standalone `.svg`/`.svgz` assets in note or package | `V08` | All referenced local image paths resolve cleanly |
-| `V02` | No raw inline `<svg>` markup (inert lesson code exempted) | `V09` | Required source, creator & license attribution present |
+| `V02` | No raw inline `<svg>` markup (inert lesson code exempted) | `V09` | Verified source page attribution present (plus creator & license when stated on source; zero stripped watermarks) |
 | `V03` | No `data:image/svg+xml` or Base64 SVG data URIs | `V10` | Balanced ` ```mermaid ` fences |
 | `V04` | No remote SVG image embeds | `V11` | Supported, valid Mermaid syntax & semantic accuracy |
 | `V05` | Actual binary raster signature matches `PNG`/`JPEG`/`JPG`/`WebP` | `V12` | No prohibited diagram formats (AI art, ASCII, HTML canvas) |
-| `V06` | Images originate from verified legitimate web/supplied sources | `V13` | No unresolved image placeholders or misleading data claims |
+| `V06` | Images come from verified open-web educational sources or supplied raster material (selected for clarity & labeling across the full web, never restricted to Wikipedia/Wikimedia) | `V13` | No unresolved image placeholders or misleading data claims |
 | `V07` | No locally generated plots/PNGs or SVG-to-PNG conversions | `V14` | Visual media allowlist enforced over host capabilities/presets |

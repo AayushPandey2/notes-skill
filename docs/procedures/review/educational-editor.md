@@ -57,7 +57,7 @@ Treat `E01`–`E28` as **contextual review triggers**, never unconditional auto-
 ## 4. False-Positive Protection Guardrails
 
 Do **not** blindly trigger rewrites or reject drafts for legitimate structures and permitted content:
-1. Verified web-sourced `PNG`, `JPEG`, `JPG`, or `WebP` raster images (including legitimate provider-served raster renditions with verified attribution and license).
+1. Verified open-web `PNG`, `JPEG`, `JPG`, or `WebP` raster images from any educational site across the full web (official docs, courses, textbooks, tutorials, papers, GitHub repos, or Wikimedia—including legitimate provider-served raster renditions) with verified source attribution (recording creator/license when stated on the source page).
 2. Valid native Obsidian `mermaid` diagrams (including Mermaid's internal SVG rendering in the viewer—provided no standalone `.svg` file is exported).
 3. Ordinary prose mentioning SVG or explaining the SVG prohibition.
 4. Programming or web-development lessons containing inert, non-rendered SVG code examples when SVG syntax is the actual lesson subject.

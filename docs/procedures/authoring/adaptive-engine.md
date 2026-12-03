@@ -43,8 +43,8 @@ visual_plan:
     format: <png | jpeg | jpg | webp>
     source_page: <verified-source-page-url>
     image_url: <verified-direct-image-url>
-    creator: <verified-creator>
-    license: <verified-license>
+    creator: <stated creator/organization | site name>
+    license: <stated license | not stated on source (personal study reference)>
     local_path: assets/<filename>.<ext>
     verification: [actual_raster_content, mathematical_relevance, asset_exists, attribution]
 ```
