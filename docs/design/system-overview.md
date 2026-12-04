@@ -25,7 +25,7 @@ The service does not assess image copyright, scientific accuracy, or educational
 
 ## Maintainer packaging and CI boundaries
 
-Repository maintenance scripts (`package.json`, `scripts/cli.mjs`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-side tools wired into `.github/workflows/repository-integrity.yml`. They handle reproducible self-contained skill packaging, cross-agent installation/updating/uninstallation, wrapper synchronization, and offline MCP safety tests—never invoked during ordinary educational runtime authoring (`core/authoring_rules.md` `FMT-001` governs authoring instructions). Live Obsidian desktop/mobile UI rendering remains distinct from static syntax inspection and is reported honestly as `unverified` unless explicitly rendered in Obsidian.
+Repository maintenance scripts (`package.json`, `scripts/cli.mjs`, `evaluations/`, and offline `host_infrastructure/image_acquisition_mcp/tests/test_server.py`) are maintainer-side tools wired into `.github/workflows/repository-integrity.yml`. They handle reproducible self-contained skill packaging, cross-agent installation/updating/uninstallation, wrapper synchronization, architectural/behavioral regression validation (`evaluations/` — excluded from packaged distributions), and offline MCP safety tests—never invoked during ordinary educational runtime authoring (`core/authoring_rules.md` `FMT-001` governs authoring instructions). Live Obsidian desktop/mobile UI rendering remains distinct from static syntax inspection and is reported honestly as `unverified` unless explicitly rendered in Obsidian.
 
 ## Compatibility limits
 

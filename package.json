@@ -17,6 +17,7 @@
     "skill:uninstall": "node scripts/cli.mjs uninstall",
     "skill:dry-run": "node scripts/cli.mjs install --dry-run",
     "skill:package": "node scripts/cli.mjs package --target all --check",
-    "sync-adapters": "node scripts/cli.mjs sync-adapters"
+    "sync-adapters": "node scripts/cli.mjs sync-adapters",
+    "test:regression": "node evaluations/run_regression.mjs --arch"
   }
 }

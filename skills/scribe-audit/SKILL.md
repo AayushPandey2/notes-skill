@@ -13,7 +13,7 @@ Run a **read-only quality audit** over existing Obsidian vault learning notes an
 
 - **Inputs:** An explicitly supplied draft, or a target note, bundle, folder path, or topic scope within the configured vault from [pre-gen-gate.md](../../docs/procedures/authoring/pre-gen-gate.md).
 - **Source-research mode:** Inspect the vault or supplied draft and any supplied references. Browse outside this material only when the user explicitly requests or authorizes an external check.
-- **Content & visual inspection:** Read matching vault notes, linked bundle companions, and referenced local image assets via visual inspection before judging diagram correspondence or readability; never create scripts, edit vault files by default, or execute note code on the host.
+- **Content & visual inspection:** Read matching vault notes, linked bundle companions, and referenced local image assets via visual inspection before judging diagram correspondence or readability; never create scripts, edit vault files by default, or execute untrusted vault note code on the host.
 
 ## Six Audit Profiles (Respect Original Note Purpose)
 
@@ -23,7 +23,7 @@ Select the applicable audit profile(s) so an imported lecture note, compact refe
 |---|---|
 | **Factual** | Technical, mathematical, derivation, and evidence accuracy; causal mechanisms; parameter bounds, equality/tie-policy conditions, cost-component separation (reference vs. read/copy vs. index vs. query), empirical tendency vs. monotonic guarantee distinction, and claim validity |
 | **Pedagogical** | Prerequisite closure, beginner accessibility throughout (detecting analogy-to-formalism cliffs), concrete-to-abstract progression (detecting generalized-first math inversion and operator dumping), concept-before-terminology, collapsed-state coherence, independent-application readiness, non-compressed later sections, and discriminating examples |
-| **Presentation** | Canonical formatting contract (`FMT-001` in [authoring_rules.md](../../core/authoring_rules.md)), `F01`–`F23` structural checks, `V01`–`V14` strict visual media checks ([representations.md](../../docs/procedures/authoring/representations.md)—rejecting all standalone `.svg`/`.svgz`, inline/URI/remote SVG, SVG-to-PNG conversions, locally generated plots/PNGs, AI art, ASCII graphs, watermarked stock previews, and Wikimedia-only bias; enforcing learning-objective visual alignment, abstraction-level matching, Explanatory-Burden checks, and actual-image inspection honesty for open-web raster `PNG`/`JPEG`/`JPG`/`WebP` and concise `mermaid` diagrams), `E01`–`E28` editorial heuristics with false-positive guardrails ([educational-editor.md](../../docs/procedures/review/educational-editor.md)), Phase III/IV 12-Category Quality Rubric with mandatory rejection conditions & `scoring_coverage` ([theory-rubric.md](../../docs/procedures/review/theory-rubric.md)), 8-layer rendering honesty, missing source attribution (plus creator/license when stated), and 3-way non-redundant caption/interpretation context |
+| **Presentation** | Canonical formatting contract (`FMT-001` in [authoring_rules.md](../../core/authoring_rules.md)), `F01`–`F23` structural checks, `V01`–`V14` strict visual media checks ([representations.md](../../docs/procedures/authoring/representations.md)—rejecting all standalone `.svg`/`.svgz`, inline/URI/remote SVG, SVG-to-PNG conversions, locally generated plots/PNGs, AI art, ASCII graphs, watermarked stock previews, and Wikimedia-only bias; enforcing learning-objective visual alignment, abstraction-level matching, Explanatory-Burden checks, and actual-image inspection honesty for open-web raster `PNG`/`JPEG`/`JPG`/`WebP` and concise `mermaid` diagrams), `E01`–`E28` editorial heuristics with false-positive guardrails ([educational-editor.md](../../docs/procedures/review/educational-editor.md)), unified 100-point rubric (`>= 90/100` floor, `>= 95/100` excellence target) + Conditional Domain Capability Gates (including Non-STEM Isolation and 14 CS Capability Gates) with non-overrideable Critical Failure triggers & `scoring_coverage` ([theory-rubric.md](../../docs/procedures/review/theory-rubric.md)), 8-layer rendering honesty, missing source attribution (plus creator/license when stated), and 3-way non-redundant caption/interpretation context |
 | **Scriptorium conformance** | Compliance with Scriptorium YAML, clickable TOC, formula folds, and `artifact_plan` rules *(apply only when auditing native Scriptorium notes or explicitly requested)* |
 | **Bundle** | Cross-artifact consistency in notation, objective scaling, claims, and learning objectives |
 | **Currency** | Version-sensitive library, API, framework, or standard claims flagged for verification |
@@ -37,14 +37,15 @@ For substantive mathematics, use [math_gates.md](../../core/math_gates.md) and [
 
 ```yaml
 finding:
-  rule_id: "<F01..F23 | V01..V14 | E01..E28 | theory-rule>"
+  rule_id: "<F01..F23 | V01..V14 | E01..E28 | RUB-001 | theory-rule>"
   location: "<Note Title#Heading (line N)>"
   severity: "<critical | major | moderate | minor>"
   confidence: "<confirmed | suspected | unverifiable>"
   defect: "<exact technical, pedagogical, formatting, or consistency issue>"
+  educational_consequence: "<how this harms comprehension, accuracy, or transfer>"
   evidence: "<exact passage or structural observation>"
   correction: "<specific targeted fix>"
-  verification: "<how to verify the fix holds>"
+  acceptance_evidence: "<how to verify the fix holds>"
   affected_artifacts: ["<theory | experimental_lab | mastery_pack>"]
 ```
 

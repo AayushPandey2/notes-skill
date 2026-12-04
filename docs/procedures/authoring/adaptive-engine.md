@@ -9,13 +9,26 @@ In the existing request plan, determine what the learner must be able to do. Inf
 Record these decisions internally in the existing plan:
 
 - **Context:** subject, topic, intended learner, prerequisite knowledge, and expected exam or use.
-- **Objective and demand:** observable learning objective and primary demand, with supporting demands where they change how the learner should be taught. Consider conceptual, problem-solving, mathematical, practical, visual, procedural, computational, memorization, analytical, historical, argumentative, experimental, and linguistic work. A subject can span several demands.
-- **Approach & Practical-to-Theoretical Balance:** Set teaching mechanism(s), order, and an explicit **Practical-to-Theoretical Balance** independently for each topic rather than forcing one uniform theory-heavy layout across disciplines:
-  - *Procedural / Computational Mathematics* (calculus, linear algebra computation, ODEs, transforms, probability computation): target **~70–80% practical problem-solving / 20–30% supporting theory**—lead with recognition cues, essential formulas, 3-tier worked examples, alternative methods, valid shortcuts with failure boundaries, mistakes, and graded practice.
-  - *Practical Programming & Software Construction* (language features, pointers/memory, data structures in code, concurrency, APIs): target **~70–80% practical code, verified outputs, execution traces & debugging / 20–30% supporting theory**—lead with a minimal runnable program, exact output, state trace, progressive programs, compiler/runtime debugging, and common bugs.
-  - *Applied / Hybrid Quantitative & Systems* (machine learning, deep learning, ECE circuits, numerical physics, applied cybersecurity): target **~50–70% worked calculations, traces, circuits/code & attack-defense scenarios / 30–50% underlying physical/mathematical/security theory**.
-  - *Conceptual / Proof-Based / Systems Theory* (proof math, OS/networking/computer architecture theory, conceptual sciences): target **~30–50% concrete examples, proofs-as-practice, and state/packet traces / 50–70% conceptual mechanisms and formal reasoning**.
-- **Coverage & Content Efficiency Rule:** Essential theory, relevant worked examples and question families, representations, independent exercises, memory or reconstruction aids, and revision. Maximize learning efficiency per reading minute: **prune non-essential theory**, decorative background, and repetitive recaps that do not directly improve conceptual understanding, problem solving, or code correctness—while **never** omitting essential prerequisites, derivations needed for understanding, or intermediate reasoning steps. Respect source boundaries, and record any essential gap that permitted materials cannot support.
+- **3-Axis Granular Topic Classification & Mixed Subtopic Support:** Classify every substantive topic independently across three axes rather than relying on a single broad subject label:
+  1. **`domain`:** Primary subject from [subject-registry.yaml](../../dispatch/subject-registry.yaml) (plus selective secondary support only where genuinely needed).
+  2. **`subdomain`:** Specific sub-discipline or focus (e.g., *C pointers & manual memory*, *integration techniques*, *abstract group theory*, *op-amp circuits*, *historiographical causation*).
+  3. **`knowledge_types` (10 Granular Types):** Classify both the chapter and individual subtopics across **`conceptual`**, **`syntax_based`**, **`computational`**, **`procedural`**, **`proof_based`**, **`algorithmic`**, **`experimental`**, **`architectural`**, **`diagnostic`**, and **`analytical`** (supporting **mixed classifications within a single chapter** so individual subtopics select distinct teaching micro-skeletons). Select the dominant teaching strategy from the **actual skills the learner must perform**, never from the subject's broad reputation:
+
+  | Contrasting Verification Case | Granular Classification (`Domain / Subdomain / Knowledge Types`) | Dominant Skill-Driven Teaching Strategy |
+  |---|---|---|
+  | **C Pointers** vs. **Operating Systems** | C Pointers: `programming` / pointers & memory / `syntax_based`, `computational`, `diagnostic`, `architectural` · OS: `operating_systems` / scheduling & VM / `conceptual`, `architectural`, `algorithmic`, `analytical` | C Pointers prioritizes syntax templates, token rules, pointer-address traces, UB/compiler diagnostics, and coding; OS prioritizes system models, invariants, scheduling/translation traces, and trade-offs. |
+  | **Calculus Integration** vs. **Abstract Algebra** | Calculus: `mathematics` / integration / `procedural`, `computational`, `diagnostic` (method selection) · Abstract Algebra: `mathematics` / groups & homomorphisms / `proof_based`, `conceptual`, `analytical` | Calculus prioritizes question-family recognition matrices, worked tiers, shortcuts/checks, and mixed drills; Abstract Algebra prioritizes definitions, quantifiers, axioms, hypothesis-tracked proofs, and counterexamples. |
+  | **Physics Lab Experiments** vs. **Theoretical Derivations** | Physics Exp: `physics` / experimental measurement / `experimental`, `procedural`, `analytical` · Physics Theory: `physics` / EM or mechanics derivation / `conceptual`, `proof_based`, `computational` | Experimental physics prioritizes aim, apparatus, controlled variables, uncertainty propagation, and error diagnosis; theoretical physics prioritizes physical laws, system boundaries, derivations, and limiting cases. |
+
+- **Objective, Demand & Practical Theory Distinction:** Record observable learning objectives and primary/supporting demands. Explicitly distinguish **practical theory** (syntax rules, operational semantics, method selection, formula validity conditions, debugging reasoning) from **abstract conceptual elaboration**—prune unnecessary abstract elaboration without removing essential prerequisites, technical precision, causal reasoning, or worked steps.
+- **Approach & Flexible Starting Balance Heuristics (Never Rigid Word-Count Quotas):** Treat the domain balances below strictly as **flexible starting preferences** rather than fixed word-count quotas that override learning effectiveness, adapting per section to the topic's granular classification:
+  - *Procedural / Computational Mathematics* (calculus, linear algebra computation, ODEs, transforms, probability computation): starting heuristic **~70–80% practical problem-solving / 20–30% supporting theory**—lead with question-family recognition cues, essential formulas, multi-tier worked examples, alternative methods, valid shortcuts with failure boundaries, mistakes, and graded practice.
+  - *Programming & Computer Science* (language constructs, data structures, algorithms, DBMS/SQL, OS, networking, computer architecture, web dev, software engineering, cybersecurity, compilers, theory of computation, DevOps): **never** enforce a fixed code-to-theory percentage across CS domains. Define practical education as **syntax mastery + operational understanding + problem recognition + implementation + execution tracing + experimentation + debugging + independent application**, evaluated by independent learner capability rather than code block count or length. Always teach **generic syntax and individual operations before complete programs** ([programming.md](../../blueprints/subjects/programming.md)) and build a topic-specific teaching plan matching the domain's real tasks.
+  - *Applied / Hybrid Quantitative & Systems* (machine learning, deep learning, ECE circuits, numerical physics): starting heuristic **~50–70% worked calculations, traces, circuits/code & scenarios / 30–50% underlying physical/mathematical theory**.
+  - *Conceptual / Proof-Based Mathematics & Natural Sciences* (proof math, conceptual physics/chemistry/biology): starting heuristic **~30–50% concrete examples and proofs-as-practice / 50–70% conceptual mechanisms and formal reasoning**.
+  - *Non-STEM, Humanities, Social Sciences & Law* (history, economics, philosophy, law, literature, psychology, business, geography, languages): organize around domain-authentic evidence, chronology, argumentation, close reading, case analysis, or spatial reasoning without forcing mathematical derivations, programming exercises, or ML templates.
+- **Mandatory Pre-Generation Coverage Plan (Internal — Never Emit as Learner Boilerplate):** Before drafting any substantive topic (especially CS topics), plan internally across all 12 dimensions: **(1) Learning objectives**, **(2) Prerequisites** (assumed vs. local unfamiliar syntax), **(3) Core concepts**, **(4) Syntax** (templates, required vs. optional tokens), **(5) Operations** (declaration, definition, initialization, assignment, access, modification, invocation, iteration, cleanup), **(6) Variations**, **(7) Worked examples**, **(8) Errors** (compile, runtime, logic, memory, boundary, UB), **(9) Misconceptions**, **(10) Visuals**, **(11) Practice**, and **(12) Advanced content** separated from the beginner core path.
+- **Coverage & Content Efficiency Rule:** Essential theory (including operational syntax/behavior explanations required for independent coding), relevant worked examples and question families, representations, independent exercises, memory or reconstruction aids, and revision. Maximize learning efficiency per reading minute: **prune non-essential trivia**, decorative background, and repetitive recaps that do not directly improve conceptual understanding, problem solving, or code correctness—while **never** omitting essential prerequisites, syntax foundations, derivations needed for understanding, or intermediate reasoning steps. Respect source boundaries, and record any essential gap that permitted materials cannot support.
 - **Success evidence:** a task appropriate to the objective and a way to tell whether it was done correctly. For a chapter, reserve a task that requires choosing, interpreting, applying, or reconstructing something without mirroring the worked passage. For an assessment-only artifact, use representative items and a defensible key. For a compact reference, use a quick retrieval or selection check; this can remain internal.
 
 Use these decisions to select examples, prioritize visuals, and budget detail. Keep the record out of student-facing notes unless requested. Standalone reference, revision, assessment and source-ordered formats keep their own scope. Revisit the plan if review finds that the note cannot support the intended task.
@@ -87,7 +100,53 @@ mathematical_relationship:
   canonical_section: <Heading Anchor>
 ```
 
-Populate independent notes via [curriculum-discovery.md](curriculum-discovery.md) (within `source_permissions`), active `docs/blueprints/subjects/<p>.md` blueprint(s), and [subject-theory-profiles.md](../../blueprints/components/subject-theory-profiles.md) (only if activated for `general`/unregistered topics). Apply the three-tier prerequisite policy in [teaching_core.md](../../../core/teaching_core.md).
+Populate independent notes via [curriculum-discovery.md](curriculum-discovery.md) (within `source_permissions`), active `docs/blueprints/subjects/<p>.md` blueprint(s), and [subject-theory-profiles.md](../../blueprints/components/subject-theory-profiles.md) (only if activated for `general`/unregistered topics or non-STEM domains). Apply the three-tier prerequisite policy in [teaching_core.md](../../../core/teaching_core.md).
+
+## 1A. Dynamic Educational Skeleton Builder & Pre-Drafting Validation Gate
+
+Before generating any substantive prose (`AUTHOR-5`), construct an **internal topic-specific `educational_skeleton`** inside the request plan rather than forcing every topic through identical headings, fixed theory sequences, or boilerplate template sections:
+
+```yaml
+educational_skeleton:
+  topic_classification:
+    domain: <primary-subject>
+    secondary_domains: []
+    subdomain: <specific-subdomain>
+    knowledge_types: [<10 granular types>]
+    dominant_strategy: <skill-derived-teaching-strategy>
+  sections:
+    - section_id: <id>
+      educational_purpose: <what learner capability this section builds>
+      prerequisites: [<assumed-or-local-prerequisite-ids>]
+      knowledge_types: [<section-level granular types>]
+      teaching_strategy: <primary section strategy>
+      micro_skeleton: <syntax | formula | procedure | algorithm | mechanism | experiment | proof | architecture | diagnostic | mixed>
+      depth_profile:
+        conceptual: <0-5>
+        technical: <0-5>
+        mathematical: <0-5>
+        implementation: <0-5>
+        visual: <0-5>
+        example: <0-5>
+        diagnostic: <0-5>
+        practice: <0-5>
+      required_examples: [<demonstration | discrimination | variation | diagnosis | transfer>]
+      planned_misconceptions: [<concept-level error IDs from pedagogical-intelligence.md>]
+      visual_needs: [<visual_id | none>]
+      completion_condition: <observable learner capability + visible evidence in finished passage>
+```
+
+**Dynamic Module Assembly Operations:**
+- **Select** only teaching modules, micro-skeletons ([concept-reasoning.md](concept-reasoning.md)), and visual/example types required by the topic's domain, subdomain, granular knowledge types, learner background, and objectives.
+- **Remove** template modules or theoretical detours that do not unlock understanding, problem solving, or bug/mistake prevention.
+- **Combine** adjacent modules when splitting them would create mechanical repetition or artificial subheadings.
+- **Reorder** sections strictly by learner dependency order (`AUTHOR-3`) and skill progression (preserving source order under `M2`/source-anchored mode with inline prerequisite bridges).
+
+**Pre-Drafting Skeleton Validation Gate (Must Pass Before `AUTHOR-5`):**
+1. **Prerequisite topological order:** Zero forward references to untaught concepts, symbols, syntax tokens, operators, formulas, or APIs across sections and diagrams.
+2. **Curriculum & objective completeness:** Every major learning objective, essential operation (programming), or question family (computational math) maps to an explicit section, visible teaching evidence, and meaningful learner demonstration (`mastery-design.md`).
+3. **Educational relevance & domain fidelity:** Zero forced boilerplate headings, zero unrelated STEM/ML/coding machinery in non-STEM topics, and zero unrequested language overlays.
+4. **Zero unnecessary content:** Tangential history, decorative theory sprawl, and redundant recaps are pruned before drafting begins.
 
 ### Scope & Resource-Budget Planning
 Scale internal planning ceremony proportionally to request complexity rather than applying full chapter machinery to a 10-minute topic:
@@ -112,11 +171,24 @@ Before drafting broad curricula, estimate total intellectual burden from: **core
 - **Compact (`M3`, `quick-summary`, `atomic-card`):** Narrow scope and high retrieval density while preserving governing conditions.
 - **Lightweight presentation defaults (adapt without exposing bloated configuration):** Honor user or host preferences only where they affect output structure—heading numbering (`numbered` vs. `unnumbered` consistently per note), visual density (`essential_only` vs. `standard`), preferred diagram format (`mermaid` vs. verified web raster under `VIS-001` allowlist—never standalone SVG), optional proof collapse behavior (keeping declared learning-objective proofs visible), reading-width profile (`narrow_mobile` / `desktop`), and mathematical grouping preference—defaulting to adaptive judgment from content complexity.
 
-## 2. Unified Theory Depth Scale (0–5) & Mathematical Profile
+## 2. Multidimensional Explanation Depth (0–5) & Mathematical Profile
 
-Keep the **5 mathematical profiles** in [math_gates.md](../../../core/math_gates.md) separate (`Conceptual`, `Quantitative intuition`, `Working formulation`, `Derivation and mechanism`, `Formal reasoning`). Use **one unified 0–5 theory depth scale** across planning, curriculum coverage, and adversarial review:
+Keep the **5 mathematical profiles** in [math_gates.md](../../../core/math_gates.md) separate (`Conceptual`, `Quantitative intuition`, `Working formulation`, `Derivation and mechanism`, `Formal reasoning`). Pair the **unified 0–5 mastery anchor** ([theory_quality_contract.md](../../../core/theory_quality_contract.md)) with an **8-Dimensional Concept Depth Vector (`0–5` per axis)** allocated individually to every major concept according to its educational importance and required learner capability:
 
-| Level | Observable Content Requirement |
+| Depth Dimension | What `0–5` Controls (Allocated Per Concept, Not Globally Uniform) |
+|---|---|
+| **`conceptual`** | Plain-language intuition, mental models, causal mechanisms, and conceptual discrimination |
+| **`technical`** | Exact syntax rules, language/system semantics, standards, units, and formal specifications |
+| **`mathematical`** | Equations, derivations, proofs, bounds, validity hypotheses, and quantitative reasoning |
+| **`implementation`** | Runnable code/circuits/procedures, API contracts, edge-case guards, and step execution |
+| **`visual`** | Memory/circuit/geometric/timeline diagrams, curves, and visual observation walkthroughs |
+| **`example`** | Progressive worked examples across demonstration, discrimination, variation, and transfer |
+| **`diagnostic`** | Misconceptions, inline error blocks, failure-mode isolation, debugging, and sanity checks |
+| **`practice`** | Guidance-faded exercises, prediction/tracing/construction drills, and independent transfer |
+
+*Allocation rule:* High practical capability does not require uniform `5/5` abstract conceptual prose—e.g., *C Pointers* allocates `5` to `technical`, `implementation`, `visual` (memory layouts), `example`, `diagnostic`, and `practice`, `3` to `conceptual`, and `1` to `mathematical`, whereas *Abstract Algebra* allocates `5` to `conceptual`, `mathematical`, and `example` (proofs/counterexamples), `4` to `diagnostic`/`practice`, and `0` to `implementation`.
+
+| Unified Depth | Observable Content Requirement |
 |---|---|
 | **0** | Outside scope (explicitly excluded) |
 | **1** | Recognition (named and situated only) |
@@ -131,7 +203,7 @@ Keep the **5 mathematical profiles** in [math_gates.md](../../../core/math_gates
 
 Use [module-catalog.md](../../blueprints/components/module-catalog.md) only for teaching moves serving the objective. Adapt each selected module proportionally (**Awareness 1–2 / Mechanism 3 / Analytical & Transfer 4–5**):
 - **Proof & Formal Justification:** Activated by topic and objective across any appropriate master—**including `M4` worked proof construction and `M5` algorithm correctness proofs**.
-- **Computational explanations:** Include non-executed educational snippets only when they serve the objective. Honor the requested stack and use the applicable static checks in [the lab contract](experimental-lab.md).
+- **Computational explanations:** Include educational code snippets only when they serve the objective. Honor the requested stack and verify standalone snippets in an external scratch directory when safe compilers/interpreters exist (otherwise label `Source and static review only; not compiled or executed here.`) per [the lab contract](experimental-lab.md).
 
 ## 4. Coherent Composition & Targeted Repair
 

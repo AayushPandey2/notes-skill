@@ -12,4 +12,4 @@ Applies to security engineering, defensive controls, cryptography usage, and AI 
 4. **Detection, Remediation & Independent Practice:** Log/telemetry debugging signals detecting misuse or misconfiguration, safe remediation steps, and 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
-Honor requested stacks without unsolicited languages, distinguish **intended security properties, static review evidence, and actual runtime test criteria**—never claim static Markdown review proved runtime security, and apply **`Source and static review only; not compiled or executed here.`** from `experimental-lab.md`.
+Honor requested stacks without unsolicited languages, distinguish **intended security properties, static review evidence, and actual runtime test criteria**—never claim static Markdown review proved runtime security. When safe offline code verification runs in an isolated temporary scratch directory (never attacking real hosts/networks), record `code_execution: verified_scratch`; otherwise apply **`Source and static review only; not compiled or executed here.`** from `experimental-lab.md`.

@@ -77,6 +77,22 @@ policies:
       masters: [M1, M2, M5, M7]
     exclusions: [M3, strict_source_only]
 
+  pedagogical_intelligence:
+    id: PED-001
+    path: docs/procedures/authoring/pedagogical-intelligence.md
+    stage: AUTHOR-3
+    classification: conditional
+    activation:
+      masters: [M1, M2, M5, M7]
+
+  concept_reasoning:
+    id: CONCEPT-001
+    path: docs/procedures/authoring/concept-reasoning.md
+    stage: AUTHOR-3
+    classification: conditional
+    activation:
+      masters: [M1, M2, M4, M5, M7, video_notes]
+
   teaching_core:
     id: TEACH-001
     path: core/teaching_core.md
@@ -84,6 +100,24 @@ policies:
     classification: conditional
     activation:
       masters: [M1, M2, M4, M5, M7, video_notes]
+    exclusions: [M3, M6]
+
+  concept_reasoning:
+    id: CONCEPT-001
+    path: docs/procedures/authoring/concept-reasoning.md
+    stage: AUTHOR-2
+    classification: conditional
+    activation:
+      masters: [M1, M2, M4, M5, M7, video_notes]
+    exclusions: [M3]
+
+  pedagogical_intelligence:
+    id: PED-001
+    path: docs/procedures/authoring/pedagogical-intelligence.md
+    stage: AUTHOR-3
+    classification: conditional
+    activation:
+      masters: [M1, M2, M5, M7, video_notes]
     exclusions: [M3, M6]
 
   theory_quality:
@@ -176,3 +210,37 @@ policies:
     classification: conditional
     activation:
       any: [comprehensive_M1_review, independent_M1_grading, command_scribe_audit]
+
+canonical_authorities:
+  governance_precedence_and_code_verification: SKILL.md (GOV-001)
+  lifecycle_orchestration: core/runtime_pipeline.md (LIFE-001)
+  routing_and_artifact_policy: docs/dispatch/master-registry.yaml + docs/dispatch/routing-policy.md
+  domain_classification_depth_and_skeleton: docs/procedures/authoring/adaptive-engine.md (PLAN-001)
+  teaching_flow_and_prerequisites: core/teaching_core.md (TEACH-001)
+  theory_depth_and_epistemics: core/theory_quality_contract.md (QUAL-001)
+  micro_skeletons_and_method_selection: docs/procedures/authoring/concept-reasoning.md (CONCEPT-001)
+  dependency_and_misconception_placement: docs/procedures/authoring/pedagogical-intelligence.md (PED-001)
+  mathematical_rigor_and_latex: core/math_gates.md (MATH-001)
+  visual_design_and_formatting: core/authoring_rules.md (FMT-001)
+  visual_media_allowlist_and_selection: docs/procedures/authoring/representations.md (VIS-001)
+  programming_syntax_first_pedagogy: docs/blueprints/subjects/programming.md
+  mathematics_procedural_and_proof_pedagogy: docs/blueprints/subjects/mathematics.md
+  quality_rubric_and_thresholds: docs/procedures/review/theory-rubric.md (RUB-001)
+  verification_and_acceptance_gates: docs/procedures/review/verification-checklist.md (PUB-001)
+  adversarial_and_beginner_audit: docs/procedures/review/adversarial-theory-review.md (REV-001)
+  editorial_heuristics: docs/procedures/review/educational-editor.md (EDIT-001)
+
+canonical_authorities:
+  governance_and_visual_allowlist: SKILL.md
+  authoring_lifecycle_and_repair_loop: core/runtime_pipeline.md
+  routing_and_artifact_cardinality: docs/dispatch/master-registry.yaml
+  topic_classification_depth_and_skeleton: docs/procedures/authoring/adaptive-engine.md
+  micro_skeletons_and_method_selection: docs/procedures/authoring/concept-reasoning.md
+  dependency_order_and_misconceptions: docs/procedures/authoring/pedagogical-intelligence.md
+  example_progression_and_fading: docs/blueprints/components/example-engineering.md
+  objective_to_evidence_mastery: docs/procedures/authoring/mastery-design.md
+  visual_contracts_and_media_selection: docs/procedures/authoring/representations.md
+  non_stem_and_unregistered_profiles: docs/blueprints/components/subject-theory-profiles.md
+  quality_rubrics_and_90_threshold: docs/procedures/review/theory-rubric.md
+  independent_auditor_and_defect_contract: docs/procedures/review/adversarial-theory-review.md
+  publication_gates_and_manifest: docs/procedures/review/verification-checklist.md

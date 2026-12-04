@@ -27,3 +27,8 @@ Teach the universal principle first, then select **verified framework-specific s
 | **Gradient Clearing** | Explicit `zero_grad()` (accumulates by default) | Fresh gradients returned per `grad` call |
 | **Updates** | Mutating `optimizer.step()` | Pure functional parameter/state update |
 | **Train vs. Eval Mode** | Module mode toggle (`.train()` / `.eval()`) | Explicit stateless/carried state arguments (`training=True/False`) |
+
+## 3. Transformers, Practical Skills, Misconceptions & Quality Bar
+- **Attention & Transformer specifics:** When teaching self-attention or Transformers, build query–key–value intuition from dictionary lookup $\to$ scaled dot-product $\frac{QK^\top}{\sqrt{d_k}}$ (justifying variance-scaling $\sqrt{d_k}$ explicitly before softmax) $\to$ exact `(batch, heads, seq_len, d_head)` tensor shapes $\to$ causal/padding mask placement *before* softmax ($-\infty$) $\to$ multi-head concatenation/projection, residual + LayerNorm ordering, positional encodings, and $O(n^2 d)$ scaling + KV-cache inference mechanics.
+- **Preferred progression & representations:** Scalar/vector intuition $\to$ tensor-shape & computational graph flow (Mermaid + verified diagrams) $\to$ small hand-verifiable forward/backward trace $\to$ verified framework code $\to$ initialization, precision, and failure diagnosis (dead ReLUs, gradient explosion/vanishing, `.eval()` mode bugs, shape broadcasting mismatches).
+- **Subject quality criteria:** Every tensor contraction and reduction axis labeled explicitly, framework semantics strictly isolated, and forward/backward arithmetic verified.

@@ -26,6 +26,31 @@ Assign one primary reasoning type (or sequence across sub-concepts) inside the i
 
 For a multistage process, trace inputs, operations, retained or changing state, and outputs before describing variants. Explain the governing choice between stages and where the process can fail. For a trade-off, hold the example data constant when practical so the changed choice is visible. For a statistical tendency, use a counterexample or boundary case to show what the explanation can predict.
 
+## Nine Domain-Specific Teaching Micro-Skeletons & Conditional Completion Criteria
+
+Select the matching **micro-skeleton** per concept inside `educational_skeleton` ([adaptive-engine.md](adaptive-engine.md) §1A) so different sections within one document follow fundamentally different instructional progressions. **Natural-prose anti-boilerplate rule:** micro-skeletons guide explanatory flow internally—**never** expose stage labels (*"Element Explanation"*, *"Valid Usage"*, *"Micro-Skeleton"*) as repetitive headings or mechanical templates to the learner:
+
+| Micro-Skeleton | Ordered Instructional Sequence | Conditional Completion Criterion |
+|---|---|---|
+| **Syntax** | Purpose $\to$ general syntax (required vs. optional placeholders) $\to$ element-by-element explanation $\to$ valid usage & variations $\to$ runtime/semantic behavior $\to$ common mistakes & diagnostics $\to$ targeted practice | Learner can read, write, modify, and debug valid vs. invalid syntax without untaught tokens |
+| **Formula** | Problem/quantity need $\to$ variable/unit meaning & validity conditions $\to$ structural motivation/derivation $\to$ behavior & limiting cases $\to$ worked application $\to$ misapplication traps & independent check | Learner knows when the formula applies, how terms behave, and how to verify results independently |
+| **Procedure** | Trigger & preconditions $\to$ ordered steps with reasons $\to$ decision branches $\to$ worked walkthrough $\to$ error recovery $\to$ verification check | Learner executes steps accurately, handles branches, and verifies completion |
+| **Algorithm** | Problem contract & representation $\to$ intuition & baseline limit $\to$ mechanism & multi-step state trace $\to$ correctness principle (invariant/induction/exchange/recurrence) $\to$ complexity & trade-offs $\to$ boundary/failure cases $\to$ independent trace/variant | Learner traces states, justifies correctness under preconditions, and analyzes complexity/limits |
+| **Mechanism** | Initial state & context $\to$ causal trigger $\to$ ordered intermediate state transitions (*how* & *why*) $\to$ observable outcome $\to$ parameter sensitivity & breakdown regime | Learner explains causal transitions and predicts outcomes under changed conditions |
+| **Experiment** | Aim & hypothesis $\to$ apparatus/setup & measurement principle $\to$ variables & controlled conditions $\to$ justified procedure $\to$ observation vs. prediction & uncertainty $\to$ sources of error & safety/validity limits | Learner separates observed data from theory and diagnoses experimental error |
+| **Proof** | Claim, quantifiers & exact hypotheses $\to$ proof strategy & intuition $\to$ justified logical steps (marking where each hypothesis is used) $\to$ conclusion & corollaries $\to$ hypothesis-drop counterexample & invalid-proof diagnosis | Learner verifies validity and constructs or repairs analogous arguments |
+| **Architecture** | System purpose & requirements $\to$ components, interfaces & contracts $\to$ end-to-end data/control flow $\to$ isolation, trust & failure boundaries $\to$ design trade-offs & failure diagnosis | Learner traces cross-boundary interactions and evaluates architectural trade-offs |
+| **Diagnostic Task** | Observable symptom & context $\to$ competing candidate causes $\to$ discriminating checks/evidence $\to$ root-cause isolation $\to$ targeted fix & verification $\to$ prevention guard | Learner discriminates competing causes from evidence rather than guessing |
+
+## Cross-Domain Method-Selection Intelligence
+
+Whenever two or more plausible techniques, formulas, algorithms, language constructs, circuit methods, or analytical frameworks exist for a problem class, teach **how to choose the right method BEFORE demonstrating how to execute it**:
+
+1. **Recognition Matrices & Decision Trees:** Open multi-method sections with a scannable **Recognition & Decision Table** (or concise `mermaid` decision tree when branching logic clarifies) mapping visible problem cues and constraints $\to$ selected method $\to$ required precondition check.
+2. **Conditional Selection Rules:** State explicitly **(a)** why the selected method fits the problem structure, **(b)** why competing methods fail, diverge, or become unnecessarily costly here, and **(c)** the exact changed condition that flips the decision to another method.
+3. **Deceptive Look-Alike Contrasts:** Pair superficially similar problems that demand fundamentally different approaches right beside each other (e.g., $\int \frac{1}{x^2+1}\,dx$ vs. $\int \frac{x}{x^2+1}\,dx$ vs. $\int \frac{1}{x^2-1}\,dx$; `int *p[3]` vs. `int (*p)[3]`; greedy vs. dynamic programming; nodal vs. mesh circuit analysis; Biot–Savart vs. Ampère symmetry). Highlight the single structural clue that separates them.
+4. **Ambiguous & Unlabeled Transfer Prompts:** Include at least one unfamiliar, **unlabeled** practice problem (never revealing the method name in the problem title or prompt) so the learner must diagnose cues and justify method choice independently before solving.
+
 ## Concept & Equation Transitions
 
 Connect concepts and equations through the question, operation or dependency that motivates the next step. Use those questions to plan, then write natural transitions in the note.

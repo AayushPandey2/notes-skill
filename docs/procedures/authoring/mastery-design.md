@@ -21,7 +21,8 @@ Sample across distinct forms of understanding (never publish these dimension lab
 | **Critique** | Spots hidden assumptions, invalid generalizations, or broken boundaries |
 | **Transfer** | Applies the governing principle in an unfamiliar context |
 
-## 2. Internal Question Provenance & Guidance Fading
+## 2. Internal Objective-to-Evidence & Mastery Map, Question Provenance & Guidance Fading
 
+- **Objective-to-Evidence & Mastery Map (required in `M1`/`M2`/`M5` internal plans):** Map every major `learning_objective` in `educational_skeleton` to **(1) visible teaching evidence** inside the main note (where the mechanism/syntax/method is taught) and **(2) at least one meaningful demonstration of learner capability** (prediction, tracing, method selection, debugging, proof repair, or independent construction—never relying solely on companion labs/cheatsheets for core application).
 - **Internal question provenance (do not publish as YAML clutter):** Map every significant assessment item internally to `concept_id`, `learning_objective`, `expected_reasoning`, `likely_misconception`, and `supporting_section` (`[[Note#Heading]]`). In interactive `/scribe-quiz` sessions, this lets the tutor diagnose *which* misconception caused a wrong answer and follow up directly on that weak spot.
-- **Guidance fading:** Apply the progressive guidance-fading sequence in [example-engineering.md](../../blueprints/components/example-engineering.md) across multi-problem practice sets so learners transition from worked examples to independent problem solving.
+- **Guidance fading:** Apply the 4-stage progressive guidance-fading sequence in [example-engineering.md](../../blueprints/components/example-engineering.md) across multi-problem practice sets inside the main note so learners transition from worked examples to unlabeled independent problems.

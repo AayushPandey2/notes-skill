@@ -97,4 +97,6 @@ subjects:
     required_policy: docs/procedures/safety/physical-lab-safety.md
   general:
     theory: docs/blueprints/domains/conceptual.md
+    profiles: docs/blueprints/components/subject-theory-profiles.md
     investigation: docs/blueprints/investigations/general.md
+    notes: Covers non-STEM disciplines (history, economics, geography, philosophy, political science, law, literature, psychology, sociology, business, finance, accounting, languages) and any unregistered subject via 3-axis granular classification and Dynamic Educational Skeleton assembly, enforcing the Strict Non-STEM Isolation Guard.

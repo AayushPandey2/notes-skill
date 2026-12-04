@@ -4,8 +4,8 @@ Use when selecting an artifact. The [master registry](master-registry.yaml) maps
 
 Route across **four independent dimensions** without forcing unrelated domain assumptions:
 - **Master format:** Artifact intent (`M1`–`M7` or `video_notes`).
-- **Knowledge type:** Broad pedagogical style (`docs/blueprints/domains/`).
-- **Subject specialization:** Domain obligations (`docs/blueprints/subjects/`).
+- **3-Axis Granular Classification & Knowledge Type:** Primary `domain`, specific `subdomain`, and one or more of the **10 granular knowledge types** (`conceptual`, `syntax_based`, `computational`, `procedural`, `proof_based`, `algorithmic`, `experimental`, `architectural`, `diagnostic`, `analytical`) owned canonically by [adaptive-engine.md §0](../procedures/authoring/adaptive-engine.md#0-educational-approach-before-drafting) (allowing mixed subtopics within one chapter, mapped to `docs/blueprints/domains/` via [master-registry.yaml](master-registry.yaml)).
+- **Subject specialization:** Domain obligations (`docs/blueprints/subjects/` or `subject-theory-profiles.md` for non-STEM/unregistered subjects).
 - **Lab profile:** Domain-appropriate practical tracks (`docs/blueprints/investigations/`) and safety policy (`docs/procedures/safety/`) when applicable.
 
 1. Respect the user's explicit command and source limits, and **never** ask *"which type of notes do you want?"* or pause for reverification after a note-making command. Infer everything directly from the prompt after the command. A source-only request uses `R-S0` and never browses outside supplied material. `R-S1` permits targeted external verification only when the user permits source-first verification. An output choice never loosens a source restriction.

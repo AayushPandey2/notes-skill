@@ -62,6 +62,18 @@ subtemplates:
   scientific: docs/blueprints/domains/scientific.md
   historical: docs/blueprints/domains/historical.md
   empirical: docs/blueprints/domains/empirical.md
+granular_knowledge_types:
+  # Canonical 10-type classification owned by adaptive-engine.md §0, mapped to domain subtemplates:
+  conceptual: conceptual
+  syntax_based: computational
+  computational: computational
+  procedural: computational # or mathematical when math-procedure dominant
+  proof_based: mathematical
+  algorithmic: computational
+  experimental: empirical # paired with scientific/subject blueprint
+  architectural: computational
+  diagnostic: computational # or subject-native diagnostic pattern
+  analytical: conceptual # paired with mathematical/empirical/historical as warranted
 knowledge_type_aliases:
   comparative: conceptual
   programming: computational

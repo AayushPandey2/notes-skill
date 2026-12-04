@@ -4,19 +4,19 @@
 
 Select example values and progression **deliberately** so examples expose the governing mechanism instead of accidentally hiding it.
 
-## 1. Seven Deliberate Example Purposes, Completeness & Validity Gate
+## 1. Seven Deliberate Example Types Mapped to Five Educational Purposes
 
-Select examples by educational function—introducing an **early representative concrete example near the beginning** of abstract topics before heavy theory or formal mathematics (never starting with an example requiring untaught concepts or repeating identical numeric substitutions without new insight):
+Select every important worked example by **educational function**—progressing deliberately from **isolated concepts $\to$ realistic combinations $\to$ independent applications** (introducing an early concrete example before dense theory, never relying on untaught concepts, and never repeating identical numeric substitutions without new insight):
 
-| Example Purpose | Required Pedagogical Effect |
-|---|---|
-| **Initial intuitive** | Establish the basic idea early through an accessible real-world situation |
-| **Simple mathematical** | Introduce relevant quantities and calculations without cognitive clutter |
-| **Complete representative** | Demonstrate the full central mechanism under standard conditions |
-| **Contrasting (parameter behavior)** | Hold data fixed and change one condition (parameter magnitude, scaling, uniform vs. weighted rule, assumption, input encoding, or operating validity) to expose *why* behavior or decisions flip |
-| **Boundary** | Test limiting, degenerate, empty, tie, or threshold-edge behavior |
-| **Failure** | Demonstrate an incorrect method, violated assumption, numerical instability, or unsuitable regime |
-| **Transfer** | Require applying the governing principle to a different problem or context |
+| Example Type | Core Educational Purpose | Required Pedagogical Effect |
+|---|---|---|
+| **Initial intuitive** | `demonstration` | Establish the core idea early through an accessible concrete situation |
+| **Simple mathematical / single-operation** | `demonstration` | Isolate one construct, formula, or operation without cognitive clutter |
+| **Complete representative** | `demonstration` | Show the full central mechanism or realistic combination under standard conditions |
+| **Contrasting (parameter / method behavior)** | `discrimination` | Hold data fixed and flip one condition, cue, or rule to expose *why* outcomes or method choices diverge |
+| **Boundary / structural variation** | `variation` | Test limiting, degenerate, disguised, empty, tie, or parameter-sign variations |
+| **Failure / error case** | `diagnosis` | Expose an incorrect method, syntax/runtime/UB bug, violated assumption, or numerical instability |
+| **Transfer** | `transfer` | Require selecting and applying the governing principle to an unfamiliar, unlabeled context |
 
 **Adaptive worked-example architecture & structured data:** Present substantial worked examples under descriptive ordinary headings (`### Worked Example — <Concise Focus>`) per [authoring_rules.md](../../../core/authoring_rules.md) and [math_gates.md](../../../core/math_gates.md) rather than trapping long calculations inside oversized callout boxes (reserve `[!example]` callouts for short focused demonstrations). Select the example layout from the **Adaptive Worked-Example Structure Matrix** in [math_gates.md](../../../core/math_gates.md) (e.g., *context/calculation/result* for simple substitutions, *data/formula/steps* for multistep problems, *initialization/state trace/termination* for iterative algorithms) rather than forcing identical labels onto every example, and state each parameter or dataset **once** without duplicating inputs across title, problem statement, `Given`, and calculation setup. Present multi-observation datasets sharing the same schema as compact right-aligned Markdown tables for fast lookup (using matrix notation when matrix operations are the focus). Place misconception counterexamples contextually right where confusion arises rather than postponing all warnings to a final section.
 
@@ -31,7 +31,10 @@ Select examples by educational function—introducing an **early representative 
 
 A worked trace, a controlled contrast and a transfer check often answer different questions. Reuse the same dataset when this isolates a changed condition. Add a second example when it teaches a new consequence, tests a failure boundary or gives the learner independent practice. Specify scoring, preprocessing and relevant tie handling. Compute and inspect both outcomes before choosing a contrast. If the result does not distinguish the mechanisms, revise the values or state what stayed the same and why.
 
-## 2. Progressive Example Support (Guidance Fading)
+## 2. Progressive Example Support (Guidance Fading) & Main-Note Practice Integration
 
-For substantial problem-solving topics (without forcing this progression onto every minor concept), fade scaffolding gradually using collapsible `[!hint]-` and `[!success]-` blocks appropriately:
-**(1) Fully worked example $\to$ (2) Guided example $\to$ (3) Partially solved problem $\to$ (4) Independent application** (without false numeric percentages).
+For substantial problem-solving, programming, and analytical topics, integrate graded practice **directly inside the main notes** rather than postponing essential application to companion labs or cheatsheets (companion artifacts extend depth and retrieval—they never compensate for missing main-note practice). Fade scaffolding systematically across four stages using visible prompts and collapsed `> [!hint]-` / `> [!success]-` blocks (strictly omitting method-name spoilers in Stage 4):
+1. **Fully worked example:** Complete reasoning, setup, trace, and verification check.
+2. **Guided problem:** Problem setup and targeted structural prompts provided; learner completes key transitions with collapsed hint and solution.
+3. **Partially solved exercise:** Initial setup or boundary condition given (or intentionally buggy/incomplete artifact to repair); learner completes and verifies the solution.
+4. **Genuinely independent challenge:** Unlabeled unfamiliar problem requiring independent method recognition, execution, and self-verification.

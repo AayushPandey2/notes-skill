@@ -19,7 +19,11 @@ Open with line-1 YAML frontmatter matching the active profile, a discipline-appr
 | **Biology** | Structures, pathways, regulation & experimental models | Mechanism tracing, data interpretation & disruption analysis |
 | **History / Humanities** | Chronology, key actors/concepts, arguments & interpretations | Primary-source evaluation, argument critique & comparison |
 
-- Present table-friendly rules in two-column `Concept | Formula / Rule` tables (using `$...$` inline math, escaping literal text pipes as `\|` while using `\lvert`/`\lVert`/`\mid` for table math per [math_gates.md](../../../core/math_gates.md), and stating units/conditions).
+- **Task-Oriented CS & Programming Reference Rules:** Organize programming cheat sheets by **tasks the learner wants to perform** (creating types, initializing, accessing, modifying, passing to functions, managing memory, debugging) rather than abstract terminology alone. Include:
+  - Compact reference tables (split wide tables for narrow-screen readability, e.g., `Construct | Syntax | Purpose` paired with `Task | Minimal Example | Common Mistake`, or up to 5 compact columns `Construct | Syntax | Purpose | Example | Common Mistake` where lines stay short).
+  - Concise **question-recognition cues** ("If the problem asks X -> use Y") and **high-value debugging reminders** (compiler flags, common runtime symptoms, UB traps).
+  - **Cross-Document Consistency & Anti-Compensation Rule:** Never introduce essential beginner syntax or concepts for the first time in the cheat sheet, never test constructs/APIs in Q&A or Applied Problems (`memcpy`, `const` pointer placement, linked-list traversal) that were not taught visibly in the Main Theory Note, never contradict the main note's language standard, defensive checks, conventions, examples, or outputs, and never duplicate long prose explanations from the main note.
+- Present table-friendly quantitative/formal rules in two-column `Concept | Formula / Rule` tables (using `$...$` inline math, escaping literal text pipes as `\|` while using `\lvert`/`\lVert`/`\mid` for table math per [math_gates.md](../../../core/math_gates.md), and stating units/conditions).
 - Display multi-line reasoning in separate-line `$$...$$` blocks. Link to canonical derivations in compact references and show needed transformations directly inside worked answers ([math_gates.md](../../../core/math_gates.md)).
 
 ### Section 2 — Tiered Interview / Viva Questions & Answers (Tap-to-Reveal)
@@ -39,7 +43,7 @@ Default to **30 high-yield questions** for comprehensive topics (scaling count n
 
 ### Section 3 — Applied Practice Problems with Worked Solutions (Tap-to-Reveal)
 Provide **4–6 domain-appropriate applied problems** when source permissions permit (under `strict` source mode, include only problems supported by the supplied material rather than inventing outside exercises—matching the Applied Problems Focus table above; never force ML loss/threshold templates onto unrelated disciplines):
-- State **Given / Context** and exact task visibly under `### Problem <k>: <Title>`.
+- **Applied Practice Problems:** State **Given / Context** (including any custom struct/class/schema definition referenced by the problem so the prompt is independently compilable and self-contained) and exact task visibly under `### Problem <k>: <Title>`.
 - Place the complete step-by-step reasoning, final result (boxed when numeric), and independent verification check inside `> [!success]- Solution`.
 
 *Review against [verification-checklist.md](../review/verification-checklist.md) for collapsed `> [!success]-` prefixes, quoted interior lines, compatible delimiters, and notation alignment.*

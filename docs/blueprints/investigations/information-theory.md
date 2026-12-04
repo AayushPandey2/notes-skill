@@ -21,4 +21,4 @@ Applies to entropy, cross-entropy, KL divergence, mutual information, source cod
 4. **Bounds, Limiting Cases, Assumptions & Independent Practice:** Verify $0 \le H(X) \le \log_2 |\mathcal{X}|$, non-negativity of $D_{\mathrm{KL}}$ and $I(X;Y)$, deterministic/independent extremes, where prefix/memoryless assumptions fail, and 1–2 **Independent Experimentation Prompts** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
-Check probability normalization ($\sum p_i = 1$) and entropy/KL support rules explicitly, closing with **`Analytical and manual probability review only (no code executed).`** (or **`Source and static review only; not compiled or executed here.`** if code appears).
+Check probability normalization ($\sum p_i = 1$) and entropy/KL support rules explicitly; when safe Python verification runs in an external scratch directory, record `code_execution: verified_scratch` with exact output, and otherwise close with **`Analytical and manual probability review only (no code executed).`** (or **`Source and static review only; not compiled or executed here.`** if code appears without execution).

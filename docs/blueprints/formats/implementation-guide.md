@@ -2,7 +2,7 @@
 
 *Master ID: `M5` (`implementation_guide`, compatibility route: `dsa`). Artifact policy: `implementation_guide` per [master-registry.yaml](../../dispatch/master-registry.yaml)—do **not** duplicate an `M5` guide into an identical companion Experimental Lab.*
 
-- **Header Block:** Line-1 Standard Obsidian Properties (`note_type: implementation-guide`) + `# Implementation: <Title>` (or `# DSA: <Title>`). Lock code to the user-specified stack (defaulting to Python for Machine Learning when unspecified; **never include Rust by default**, in collapsed blocks, or for performance/production/advanced wording unless explicitly requested); never create project files on disk or execute code; label unexecuted code `Source and static review only; not compiled or executed here.`
+- **Header Block:** Line-1 Standard Obsidian Properties (`note_type: implementation-guide`) + `# Implementation: <Title>` (or `# DSA: <Title>`). Lock code to the user-specified stack (defaulting to Python for Machine Learning when unspecified; **never include Rust by default**, in collapsed blocks, or for performance/production/advanced wording unless explicitly requested); never write permanent project files or plotting scripts into the vault/repo. When teaching unfamiliar language constructs or APIs, apply the syntax-first rules in [programming.md](../subjects/programming.md) before full implementations. When host compilers/interpreters are safely available, verify standalone educational programs verbatim inside an isolated temporary scratch directory outside the vault/repo and record exact toolchain and observed `stdout`/`stderr`; otherwise mark unexecuted code `Source and static review only; not compiled or executed here.`
 
 ## 1. Select the Matching Implementation Progression
 
@@ -21,7 +21,7 @@ Use the progression matching the request instead of forcing DSA complexity/basel
 
 1. **Specification & Constraints:** Define inputs/outputs, contracts, verified versions (`[ASSUMED / UNVERIFIED]` if unstated), and one discriminating scenario/input.
 2. **Mechanism & Implementation:** Explain *why* the design works before code; include complete self-contained code blocks with equation/contract alignment and collapsed step-by-step walkthroughs where non-trivial.
-3. **Discriminating Trace & Edge/Failure Matrix:** Trace a non-trivial scenario or input through key branches/error paths, verify boundary cases, and state `Source and static review only; not compiled or executed here.`
+3. **Discriminating Trace & Edge/Failure Matrix:** Trace a non-trivial scenario or input through key branches/error paths, verify boundary cases, and report exact scratch-verification toolchain and observed `stdout`/`stderr` if verified in an external scratch directory—otherwise state `Source and static review only; not compiled or executed here.`
 4. **Transfer Variations (when useful and permitted):** Give the learner a changed input, constraint or requirement. Keep the prompt visible and place the solution in a collapsed `> [!success]-` answer callout.
 
 *Contract: [authoring_rules.md](../../../core/authoring_rules.md), [math_gates.md](../../../core/math_gates.md), [footer_widgets.md](../../../core/footer_widgets.md), [verification-checklist.md](../../procedures/review/verification-checklist.md).*

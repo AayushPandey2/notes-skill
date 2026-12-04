@@ -12,4 +12,4 @@ Applies to neural networks, computational graphs, autograd, and deep architectur
 4. **Testing, Training Diagnostics & Independent Exercises:** Gradient checks, debugging steps for initialization/normalization/clipping/`NaN`/overflow or shape/mode bugs, and 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
-Trace tensor shapes, intermediate forward/backprop states, edge cases, and failure modes, closing code labs with **`Source and static review only; not compiled or executed here.`** (never claiming execution/benchmarking without external evidence).
+Trace tensor shapes, intermediate forward/backprop states, edge cases, and failure modes. When a safe host runtime (`python3`, etc.) verifies standalone code in an isolated scratch directory, record `code_execution: verified_scratch` with exact output and toolchain; otherwise close code labs with **`Source and static review only; not compiled or executed here.`** (never claiming execution/benchmarking without observed or supplied evidence).

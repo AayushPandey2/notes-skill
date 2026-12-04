@@ -7,5 +7,5 @@
 1. **Rust from Scratch:** Teach explicit types, ownership/borrowing, `&[f64]` slices, numeric casts, tie/error handling (`Result`/`Option`), and sequential vs. simultaneous updates.
 2. **Ecosystem (`linfa` / `smartcore`):** Verify crate versions, feature flags, matrix types, fit/predict APIs, and error handling against `docs.rs` when permitted; otherwise mark unverified APIs `[UNVERIFIED]` without inventing signatures.
 3. **Equivalence Table (Multi-Language):** When paired with Python (or another requested language), compare parameters, objective/scaling conventions, tie handling, and numerical tolerances—adding zero unrequested languages.
-4. **Non-Execution:** Keep all Rust code in Markdown fences only (`Source and static review only; not compiled or executed here.`).
+4. **Code Verification:** Keep all Rust code inside Markdown fences; when `rustc` / `cargo` safely compiles and runs standalone educational examples in an external scratch directory, report `code_execution: verified_scratch` with exact output and toolchain, otherwise label **`Source and static review only; not compiled or executed here.`**
 

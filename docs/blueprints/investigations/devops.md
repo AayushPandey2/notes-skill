@@ -12,4 +12,4 @@ Applies to build systems, containers, CI/CD, IaC, cloud networking, and SRE reli
 4. **Inspection, Testing, Compatibility, Recovery & Independent Practice:** Document read-only inspection checks, misconfiguration debugging (cache busting, root privileges, runtime mismatch, ephemeral volume loss), rollback steps, and 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
-Honor requested tooling/languages without unsolicited extras, describe illustrative infrastructure behavior as a prediction (attributing live evidence only to supplied/published logs), and close with **`Source and static review only; not compiled or executed here.`**
+Honor requested tooling/languages without unsolicited extras, describe illustrative infrastructure behavior as a prediction (attributing live evidence only to supplied/published logs), verify any standalone local script/config syntax in external scratch only when safe and appropriate, and otherwise close with **`Source and static review only; not compiled or executed here.`**

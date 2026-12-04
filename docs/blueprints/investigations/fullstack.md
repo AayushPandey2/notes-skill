@@ -12,4 +12,4 @@ Applies to Frontend, Backend, Web APIs, and Full-Stack applications. **Scope gua
 4. **Contract Testing, Failure Diagnosis & Independent Practice:** Verify validation, authz checks, 4xx/5xx propagation, stale UI state, debugging/test strategies, network/DB error handling, and 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
-Honor requested frontend/backend languages cleanly without unsolicited stacks, trace one complete user action across all boundaries in scope (intermediate states and error paths), and end code-containing labs with **`Source and static review only; not compiled or executed here.`**
+Honor requested frontend/backend languages cleanly without unsolicited stacks, trace one complete user action across all boundaries in scope (intermediate states and error paths); when a host runtime (`node`, `python3`, etc.) safely executes standalone code in an isolated scratch directory, record `code_execution: verified_scratch` with exact outputs, and otherwise end code-containing labs with **`Source and static review only; not compiled or executed here.`**
