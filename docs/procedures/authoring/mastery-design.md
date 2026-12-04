@@ -6,7 +6,7 @@ Design questions and practice problems around the **specific concepts and reason
 
 ## 1. Ten Mastery Dimensions
 
-Sample across distinct forms of understanding (never publish these dimension labels as rigid boilerplate):
+Select objective-relevant forms of understanding using the companion assessment plan; these are candidates, never equal quotas or compulsory categories (never publish these dimension labels as rigid boilerplate):
 
 | Dimension | What the Learner Demonstrates |
 |---|---|

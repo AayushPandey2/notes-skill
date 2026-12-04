@@ -28,6 +28,8 @@ Select the applicable audit profile(s) so an imported lecture note, compact refe
 | **Bundle** | Cross-artifact consistency in notation, objective scaling, claims, and learning objectives |
 | **Currency** | Version-sensitive library, API, framework, or standard claims flagged for verification |
 
+For Experimental Labs and mastery/assessment companions, select the separate [companion rubrics](../../docs/procedures/review/companion-rubrics.md) (COMP-001) and verify objective/family coverage, complete professional solutions and topic eligibility; never reuse a theory score. Keep this command read-only and report omissions separately from failed artifacts.
+
 For substantive mathematics, use [math_gates.md](../../core/math_gates.md) and [adversarial-theory-review.md](../../docs/procedures/review/adversarial-theory-review.md). Inspect the argument with folds closed, then check the actual derivation steps and conditions. When a strict source omits needed reasoning, identify the gap and distinguish repairs supported by the supplied text from additions that need permission.
 
 ## Output Structure & Actionable Findings
@@ -37,7 +39,7 @@ For substantive mathematics, use [math_gates.md](../../core/math_gates.md) and [
 
 ```yaml
 finding:
-  rule_id: "<F01..F23 | V01..V14 | E01..E28 | RUB-001 | theory-rule>"
+  rule_id: "<F01..F23 | V01..V14 | E01..E28 | RUB-001 | COMP-001 | theory-rule>"
   location: "<Note Title#Heading (line N)>"
   severity: "<critical | major | moderate | minor>"
   confidence: "<confirmed | suspected | unverifiable>"

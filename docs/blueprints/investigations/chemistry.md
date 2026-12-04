@@ -13,3 +13,6 @@ Applies to general, organic, physical, analytical, and kinetics/equilibrium chem
 
 ## Specialized Walkthrough & Verification
 Verify atom/charge balance, SI units, significant figures, and clear separation between illustrative sample calculations and supplied experimental readings. If simulation code appears end with **`Source and static review only; not compiled or executed here.`** otherwise **`Stoichiometric, balance, and manual review only (no wet lab or code executed).`**
+
+## Topic-Native Family Coverage
+Select reaction/stoichiometric, equilibrium, kinetic, thermodynamic or analytical question families and evidence interpretation matching the objectives. Teach recognition, reaction balancing/model choice, conditions, substitutions, units, limiting-reagent or conservation checks and characteristic mistakes. Compare meaningful alternatives. Apparatus, datasets, coding and simulation are optional only when they add capability; procedures retain physical safety and distinguish theoretical values from measured observations.

@@ -9,7 +9,7 @@ Applies to algorithmic mechanisms, data structures, correctness, complexity, and
 1. **Baseline** *(only when educationally distinct and exposing a bottleneck)*.
 2. **Core / Improved Algorithm or Data Structure:** Efficient implementation maintaining the governing invariant, explaining intermediate states and data transformations.
 3. **Alternative Representation:** Recursive vs. iterative, or standard-library comparison showing API/complexity trade-offs.
-4. **Verification, Testing & Independent Practice:** Discriminating edge cases derived from the **actual invariant and problem contract** (empty, single element, duplicates, missing target, cycles/negative weights, overflow), debugging & testing strategy, plus 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
+4. **Verification, Testing & Independent Practice:** Discriminating edge cases derived from the **actual invariant and problem contract** (empty, single element, duplicates, missing target, cycles/negative weights, overflow), debugging & testing strategy, plus coverage-driven **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
 Establish the problem-family correctness argument, derive time/space complexity under stated assumptions, trace intermediate states. When a host compiler/interpreter is safely available, compile and execute standalone programs verbatim in an isolated temporary scratch directory (`code_execution: verified_scratch`) and record observed outputs and toolchain; use **`Source and static review only; not compiled or executed here.`** (`code_execution: not_performed`) only when no safe runtime verification occurred.

@@ -471,7 +471,7 @@ flowchart TD
 | <img src="https://api.iconify.design/lucide/flask-conical.svg?color=%2334D399" width="16" alt=""/> `Logistic Regression - Experimental Lab.md` | Practical and analytical investigation |
 | <img src="https://api.iconify.design/lucide/notebook-pen.svg?color=%2360A5FA" width="16" alt=""/> `Logistic Regression - Cheatsheet & Interview Q&A.md` | Revision, assessment and active recall |
 
-Comprehensive learning requests can produce all three artifacts.
+Comprehensive learning requests can produce all three artifacts. Experimental Labs are included only for meaningful practical objectives; conceptual-only humanities topics keep analytical exercises in the assessment companion. Question counts and solution depth adapt to topic coverage and examination demand.
 Single-file output and explicitly selected artifacts are also supported.
 
 ---

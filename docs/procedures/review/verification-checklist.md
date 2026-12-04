@@ -18,6 +18,7 @@ Distinguish these six distinct activities cleanly:
 
 ### `VERIFY-2` — Artifact Selection & Source Compliance (Before Saving)
 - Verify emitted files against the **resolved `artifact_plan`** ([adaptive-engine.md](../authoring/adaptive-engine.md), `artifact_policy` in [master-registry.yaml](../../dispatch/master-registry.yaml)), active `docs/blueprints/formats/` + presets, and explicit user overrides—confirming no unsupported companion labs/cheatsheets were emitted under `M3`, `M4`, `M6`, `M7`, `/scribe-ytnotes`, standalone `M5`, single-file requests, or restrictive `strict` sources.
+- Check topic-level `lab_eligibility`, justified omissions, validated lab/assessment family maps and source overrides; no lab for purely conceptual humanities. Check parent, sibling and MOC navigation against actually deliverable members, including partial writes.
 - Confirm active [source-fidelity.md](../sourcing/source-fidelity.md) permissions (`strict`, etc.) and video transcript-only limits ([video-notes.md](../../blueprints/formats/video-notes.md)) were respected, unconfirmed claims carry `[UNVERIFIED]`, and unverified gaps are disclosed honestly.
 
 ### `VERIFY-3` — Disciplinary Completeness & Misconception Boundaries (Before Saving)
@@ -26,6 +27,7 @@ Distinguish these six distinct activities cleanly:
 - Review teaching efficiency by asking what each major section enables. Classify the material internally as essential, useful, optional, redundant or irrelevant. Keep essential bridges and useful depth, place optional material where it does not delay the objective, and remove redundancy or irrelevant detail. Replace a prose inventory with a representative example, figure or reference table when it makes the learning task easier.
 
 ### `VERIFY-4` — Lab Correctness, Experiment Integrity & Safety Compliance (Before Saving)
+- Score labs and mastery/assessment companions separately using [companion-rubrics.md](companion-rubrics.md) (COMP-001). Verify family coverage, approach explanation, complete professional solutions, relevant alternatives and domain gates; run the bounded Generate → Audit → Repair → Re-audit loop. A theory score cannot accept a companion.
 - Confirm [SKILL.md](../../../SKILL.md#scriptorium) (absolute zero-SVG/local-plot ban alongside permitted safe sandboxed educational code verification outside the vault/repo) and any active [security](../safety/security-education.md) or [physical-lab](../safety/physical-lab-safety.md) boundaries. For programming examples, labs, or implementations, verify actual compiled/executed `stdout`/`stderr` outputs and compiler error diagnostics whenever safe host compilers/interpreters exist (explicitly distinguishing verified runnable programs, unexecuted fragments/pseudocode, and `[INTENTIONALLY INVALID / BUGGY]` snippets); otherwise apply [lab integrity rules](../authoring/experimental-lab.md) and mark `Source and static review only; not compiled or executed here.`
 
 ### `VERIFY-5` — Presentation, Mathematics, Visuals, Metadata, Links & Bounded Acceptance (Before Saving)
@@ -107,6 +109,11 @@ quality_manifest:
   artifact_status:
     - artifact: <role and intended path from the resolved plan>
       status: <accepted | accepted_with_disclosed_limitations | repair_required | omitted | blocked>
+      rubric: <RUB-001 | COMP-001-lab | COMP-001-assessment | not_applicable>
+      score: <earned/100 | not_scored>
+      critical_defects: []
+      evidence: []
+      reviewer: <independent_context | author_self_review>
   review:
     theory: <not_applicable | not_reviewed | manually_reviewed | independently_reviewed>
     domain_rubric: <passed | failed | not_applicable>

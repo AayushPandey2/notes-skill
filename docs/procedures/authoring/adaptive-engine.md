@@ -50,7 +50,7 @@ artifact_plan:
       required: <true | false>
       planning_status: <planned | omitted>
       dependencies: []
-  omitted_artifacts: []
+  omitted_artifacts: [] # role + reason + objective evidence; never a dangling navigation target
   permissions:
     external_visuals: <true | false>
 ```
@@ -208,3 +208,14 @@ Use [module-catalog.md](../../blueprints/components/module-catalog.md) only for 
 ## 4. Coherent Composition & Targeted Repair
 
 Assign every definition, equation, example, and assumption one canonical home. Gather verified claims via [research-engine.md](../sourcing/research-engine.md) and [claim-verification.md](../sourcing/claim-verification.md) within [source-fidelity.md](../sourcing/source-fidelity.md), enrich dependency ordering and misconception placement via [pedagogical-intelligence.md](pedagogical-intelligence.md), and apply dependency-aware local repairs on review rather than regenerating unrelated sections.
+
+## 1B. Companion Planning
+
+Resolve this inside the existing request-level `artifact_plan`, after classification and source permissions, before loading a companion blueprint. Re-evaluate separately for every topic/subtopic; a broad domain label never determines eligibility alone.
+
+1. Record `lab_eligibility: {domain, subdomain, knowledge_types, practical_objectives, decision, reason}`. Set `decision: include` when a meaningful objective requires implementation, computation, problem-solving, proof construction, experimentation, simulation, diagnostic operation or practical design. Purely conceptual humanities, history, philosophy, interpretation or argument comparison without a practical construction objective use `decision: omit`; retain analytical exercises in `mastery_pack`. Formal logic proof construction or quantitative historical analysis may qualify through their actual objectives. Do not invent activities to qualify a topic.
+2. Apply explicit artifact selection, single-file, existing-layout, source and M5 nonduplication overrides. An explicit lab request still requires a meaningful practical scope; explain a mismatch rather than fabricate experiments. Record exclusions in `omitted_artifacts` with the reason (ineligible, user scope, source restriction, duplicate guide). No omission counts as a failed lab. Preserve preexisting user companions; remove stale links only within authorized revisions, never delete user files.
+3. For included labs, extend the existing `educational_skeleton` with `lab_skeleton`: practical objectives and parent anchors; all major in-scope implementation operations, problem families, methods and application scenarios; selected investigation profile/modules; ordered activities with unique skill, prerequisites, difficulty, method, alternatives, artifact/output, verification and evidence status. Native modules may be numerical solving, proof construction, circuit analysis, code construction, simulation or experimental procedure. Choose modules rather than imposing four track headings. Map every essential practical family to an activity before drafting; justify exclusions against scope/source limits. Reject repeated activities with no new capability. Validate foundational-to-advanced dependency order and coverage against parent learning objectives at AUTHOR-3/4.
+4. For included mastery packs, record `assessment_plan` per [cheatsheet-interview.md](cheatsheet-interview.md): family/objective mapping, teaching anchors, category importance, independent difficulty counts, answer requirements and verification. Validate before drafting. Keep this planning internal, not a new learner-facing metadata file.
+5. Main notes own prerequisites, foundational explanations and essential worked examples; labs own guided practical mastery and alternatives; assessment owns independent recall, method choice and examination answers. Use distinct examples; reuse only with a stated change in educational purpose (e.g., guided trace versus unseen fault diagnosis). No companion compensates for missing main-note teaching.
+6. Generate navigation from planned deliverable members, then reconcile it against actually accepted/saved files at VERIFY-5/6, including MOCs and sibling links. Omitted/blocked companions have no placeholder links; each published companion links back to its actual parent and only published siblings. On partial writes reconcile links and disclose missing files.

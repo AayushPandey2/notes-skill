@@ -4,7 +4,7 @@ Emit this sibling file (`<note stem> - Cheatsheet & Interview Q&A.md`) only when
 
 ## Required Structure of the Cheatsheet & Interview Pack (Subject-Adaptive)
 
-Open with line-1 YAML frontmatter matching the active profile, a discipline-appropriate H1 (`# <Topic> — Cheat Sheet, Interview Q&A & Practice` for technical/engineering topics, or `# <Topic> — Reference Sheet, Viva & Critical Thinking Pack` for humanities/natural sciences), and a concise navigation callout linking `[[<Parent Note>]]` and `[[<Parent Note> - Experimental Lab]]` (only linking existing/generated files). Do **not** duplicate long prose derivations from the parent note; keep the companion pack dense, scannable, and self-testing.
+Open with line-1 YAML frontmatter matching the active profile, a discipline-appropriate H1 (`# <Topic> — Cheat Sheet, Interview Q&A & Practice` for technical/engineering topics, or `# <Topic> — Reference Sheet, Viva & Critical Thinking Pack` for humanities/natural sciences), and a concise navigation callout linking `[[<Parent Note>]]` and `[[<Parent Note> - Experimental Lab]]` (only linking existing/generated files). Do **not** duplicate long prose derivations from the parent note; keep the reference sheet scannable and the question bank self-testing; model answers retain full examination depth.
 
 ### Section 1 — Subject-Adaptive Reference & Formula / Rule Sheet
 | Subject | Reference Sheet Focus | Applied Problems Focus |
@@ -27,10 +27,19 @@ Open with line-1 YAML frontmatter matching the active profile, a discipline-appr
 - Display multi-line reasoning in separate-line `$$...$$` blocks. Link to canonical derivations in compact references and show needed transformations directly inside worked answers ([math_gates.md](../../../core/math_gates.md)).
 
 ### Section 2 — Tiered Interview / Viva Questions & Answers (Tap-to-Reveal)
-Default to **30 high-yield questions** for comprehensive topics (scaling count naturally to actual topic scope), sampling across the ten mastery dimensions in [mastery-design.md](mastery-design.md) (`Recognition`, `Explanation`, `Prediction`, `Diagnosis`, `Discrimination`, `Critique`, `Transfer`, etc.), and **compute tier headings dynamically** to match the actual question count:
-- `### Beginner-Level Questions (Q1–Q<n1>)`
-- `### Intermediate-Level Questions (Q<n1+1>–Q<n2>)`
-- `### Advanced-Level Questions (Q<n2+1>–Q<N>)`
+Before drafting, build an internal `assessment_plan` inside the existing request plan. For each essential concept/practical family record objective, parent teaching anchor, relevant category, priority with reason, difficulty/prerequisites, item IDs, expected answer form and verification. Cover every significant objective and question family; identify gaps before generation. Ten mastery dimensions are candidate evidence types, never equal quotas or compulsory categories.
+
+| Domain | Prioritize when relevant |
+|---|---|
+| Programming / CS | Syntax, code writing, output prediction, tracing, debugging, implementations, conceptual distinctions |
+| Mathematics | Method selection, numericals, formula applications, proofs, derivations, counterexamples, mixed examination questions |
+| Physics / ECE | Laws, derivations, numericals, diagrams, circuit/waveform analysis, experiment design and applications |
+| AI / ML | Mechanisms, manual mathematics, implementations, evaluation, training/inference behavior, failure diagnosis |
+| Cybersecurity / systems | Trust boundaries, protocol/log interpretation, defensive configuration, scenario analysis, mitigation trade-offs |
+| Humanities / philosophy | Structured arguments, evidence interpretation, comparisons, objections, critical reasoning and descriptive answers |
+| Other applied subjects | Discipline-native calculations, data interpretation, methods, design and case analysis |
+
+Choose question quantity from breadth, essential families, intended outcomes and reliable examination formats. There is no default total or fixed practice-problem count. Independently choose beginner, intermediate and advanced allocations from prerequisite depth and actual reasoning demands; do not enforce equal tiers or fixed percentages. Omit empty tiers and compute headings/ranges from actual item IDs. Use short/long answers, numericals, derivations, code and scenarios only where relevant. State marks-based expectations only when reliable syllabus/exam information is supplied or verified; otherwise describe demand without inventing marks. Reject paraphrase duplicates unless variation adds a distinct method, boundary or difficulty. Reconcile final items with the plan and audit via [companion-rubrics.md](../review/companion-rubrics.md).
 
 **Mandatory Collapsible Answer Rule:** Quote **every** interior line inside `> [!success]- Answer` (including blank lines and `$$...$$` blocks with `>`) and leave an unquoted blank line before the next question:
 
@@ -42,8 +51,20 @@ Default to **30 high-yield questions** for comprehensive topics (scaling count n
 ````
 
 ### Section 3 — Applied Practice Problems with Worked Solutions (Tap-to-Reveal)
-Provide **4–6 domain-appropriate applied problems** when source permissions permit (under `strict` source mode, include only problems supported by the supplied material rather than inventing outside exercises—matching the Applied Problems Focus table above; never force ML loss/threshold templates onto unrelated disciplines):
+Provide a coverage-driven selection of domain-appropriate applied problems when source permissions permit (under `strict` source mode, include only problems supported by the supplied material rather than inventing outside exercises—matching the Applied Problems Focus table above; never force ML loss/threshold templates onto unrelated disciplines):
 - **Applied Practice Problems:** State **Given / Context** (including any custom struct/class/schema definition referenced by the problem so the prompt is independently compilable and self-contained) and exact task visibly under `### Problem <k>: <Title>`.
 - Place the complete step-by-step reasoning, final result (boxed when numeric), and independent verification check inside `> [!success]- Solution`.
 
 *Review against [verification-checklist.md](../review/verification-checklist.md) for collapsed `> [!success]-` prefixes, quoted interior lines, compatible delimiters, and notation alignment.*
+
+## Professional Model Answers
+
+Answer depth follows the question's demand, never the reference sheet's compression. A definition may be brief; a multi-step problem cannot be reduced to a final number or solution outline. Put all consequential working inside the complete collapsed answer and quote every interior line, including code fences, blank lines and math delimiters.
+
+- **Numerical:** givens, unknowns, law/formula with validity conditions, substitutions, justified intermediate calculations, units, rounding, clear final answer and an independent substitution/dimensional/limiting check.
+- **Theory:** precise definitions, governing principles, causal explanation, relevant example and necessary diagram explained where used.
+- **Programming:** problem approach and algorithm, complete correct code in the requested language, execution explanation/trace, expected output and applicable time/space complexity with assumptions. Execute safe standalone answers when available under the lab integrity rules; label predicted versus observed output honestly.
+- **Proof/derivation:** hypotheses, domains, justified transformations or logical steps, conclusion and boundary/counterexample checks. Never circular verification.
+- **Descriptive/analytical:** coherent claim, reasoning with relevant evidence, competing interpretation or objection when asked, and a complete conclusion. Do not manufacture citations or evidence.
+
+Assess unseen independent application; recognition cues belong in the reference or revealed solution when a visible cue would give away the assessed method. Diagrams, aligned calculations, readable tables and syntax-highlighted code follow canonical math/visual policies; no SVG or generated plots. Never hide essential parent-note teaching only in answers.

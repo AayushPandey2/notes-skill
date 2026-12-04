@@ -13,3 +13,6 @@ Applies to molecular/cellular biology, genetics, physiology, evolution, and ecol
 
 ## Specialized Walkthrough & Verification
 Separate experimental mechanism from statistical correlation and distinguish illustrative sample values from supplied/published readings. If modeling code appears end with **`Source and static review only; not compiled or executed here.`** otherwise **`Biological mechanism and published/analytical evidence review only (no wet lab or code executed).`**
+
+## Topic-Native Practical Coverage
+Select mechanism tracing, genetics/probability problems, experimental design, data interpretation or safe published experimental analysis by objective. Teach question recognition, controls, method choice, justified interpretation and alternative explanations; include characteristic confounds and independent checks. No automatic apparatus, datasets or programming: conceptual-only topics without a meaningful practical objective omit the lab. Preserve safety and never invent biological observations.

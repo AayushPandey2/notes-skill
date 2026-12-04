@@ -1,6 +1,8 @@
 # Canonical Theory Quality Rubric (`RUB-001`)
 
-*Single authoritative 100-point quality rubric used across `AUTHOR-7` (`VERIFY-5` in [verification-checklist.md](verification-checklist.md)) and `/scribe-audit` ([skills/scribe-audit/SKILL.md](../../../skills/scribe-audit/SKILL.md)). Apply criteria proportionally to the intended artifact (`M1`–`M7`, `video_notes`, or strict-source note) rather than penalizing material intentionally excluded by `artifact_plan` or `source_policy`.*
+*Authoritative 100-point theory quality rubric used across `AUTHOR-7` (`VERIFY-5` in [verification-checklist.md](verification-checklist.md)) and `/scribe-audit` ([skills/scribe-audit/SKILL.md](../../../skills/scribe-audit/SKILL.md)). Apply criteria proportionally to the intended artifact (`M1`–`M7`, `video_notes`, or strict-source note) rather than penalizing material intentionally excluded by `artifact_plan` or `source_policy`.*
+
+For Experimental Labs and mastery/assessment artifacts, use the separate domain-adaptive [companion rubrics](companion-rubrics.md) (COMP-001); never inherit the parent theory score. Shared source, safety, math, visual and formatting gates remain active.
 
 ## 1. Evidence, Honesty & Scoring Coverage
 

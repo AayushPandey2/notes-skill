@@ -162,6 +162,22 @@ policies:
     activation:
       artifact_roles: [experimental_lab, implementation_guide]
 
+  companion_assessment:
+    id: ASSESS-001
+    path: docs/procedures/authoring/cheatsheet-interview.md
+    stage: AUTHOR-4
+    classification: conditional
+    activation:
+      artifact_roles: [mastery_pack]
+
+  companion_quality:
+    id: COMP-001
+    path: docs/procedures/review/companion-rubrics.md
+    stage: AUTHOR-7
+    classification: conditional
+    activation:
+      artifact_roles: [experimental_lab, mastery_pack, assessment]
+
   authoring_formatting:
     id: FMT-001
     path: core/authoring_rules.md
@@ -225,6 +241,7 @@ canonical_authorities:
   visual_media_allowlist_and_selection: docs/procedures/authoring/representations.md (VIS-001)
   programming_syntax_first_pedagogy: docs/blueprints/subjects/programming.md
   mathematics_procedural_and_proof_pedagogy: docs/blueprints/subjects/mathematics.md
+  companion_rubric_and_thresholds: docs/procedures/review/companion-rubrics.md (COMP-001)
   quality_rubric_and_thresholds: docs/procedures/review/theory-rubric.md (RUB-001)
   verification_and_acceptance_gates: docs/procedures/review/verification-checklist.md (PUB-001)
   adversarial_and_beginner_audit: docs/procedures/review/adversarial-theory-review.md (REV-001)
@@ -241,6 +258,10 @@ canonical_authorities:
   objective_to_evidence_mastery: docs/procedures/authoring/mastery-design.md
   visual_contracts_and_media_selection: docs/procedures/authoring/representations.md
   non_stem_and_unregistered_profiles: docs/blueprints/components/subject-theory-profiles.md
+  companion_quality_rubrics_and_90_threshold: docs/procedures/review/companion-rubrics.md
   quality_rubrics_and_90_threshold: docs/procedures/review/theory-rubric.md
   independent_auditor_and_defect_contract: docs/procedures/review/adversarial-theory-review.md
   publication_gates_and_manifest: docs/procedures/review/verification-checklist.md
+
+# Companion-specific scoring supplements theory RUB-001, never inherits its score.
+companion_quality_owner: docs/procedures/review/companion-rubrics.md

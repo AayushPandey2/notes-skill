@@ -11,8 +11,8 @@ Route across **four independent dimensions** without forcing unrelated domain as
 1. Respect the user's explicit command and source limits, and **never** ask *"which type of notes do you want?"* or pause for reverification after a note-making command. Infer everything directly from the prompt after the command. A source-only request uses `R-S0` and never browses outside supplied material. `R-S1` permits targeted external verification only when the user permits source-first verification. An output choice never loosens a source restriction.
 2. Honor explicit products such as “formula sheet” or “worked solutions.” Ignore a negated product phrase such as “don't make a cheat sheet.” Otherwise match the dominant learning objective to a format.
 3. **Canonical Artifact & Route Resolution:**
-   - **Independent lesson:** `M1` (`deep-notes.md`), defaulting to `theory_bundle` unless single-file is requested.
-   - **Source-ordered textbook/PDF/lecture:** `M2` (`study-notes.md`), defaulting to `theory_bundle` unless single-file is requested.
+   - **Independent lesson:** `M1` (`deep-notes.md`), defaulting to `theory_bundle` unless single-file is requested; lab membership is conditional on topic-level practical eligibility in [adaptive-engine.md §1B](../procedures/authoring/adaptive-engine.md#1b-companion-planning).
+   - **Source-ordered textbook/PDF/lecture:** `M2` (`study-notes.md`), defaulting to `theory_bundle` unless single-file is requested; lab membership is conditional on topic-level practical eligibility in [adaptive-engine.md §1B](../procedures/authoring/adaptive-engine.md#1b-companion-planning).
    - **Comprehensive video notes:** `video_notes` (`video-notes.md`, one note per video—never `M2`).
    - **Brief video summary:** `M7` (`quick-summary.md`).
    - **User-supplied video screenshot explanation:** Source analysis of the supplied image (never authorizes playing videos or capturing frames).

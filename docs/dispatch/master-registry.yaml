@@ -12,11 +12,13 @@ masters:
 artifact_policy:
   M1:
     default: theory_bundle
-    bundle_members: [theory, experimental_lab, mastery_pack]
+    bundle_members: [theory, mastery_pack]
+    conditional_members: {experimental_lab: topic_practical_eligibility}
     multi_branch: moc_plus_bundle_per_subtopic
   M2:
     default: theory_bundle
-    bundle_members: [theory, experimental_lab, mastery_pack]
+    bundle_members: [theory, mastery_pack]
+    conditional_members: {experimental_lab: topic_practical_eligibility}
     multi_branch: moc_plus_bundle_per_subtopic
   M3:
     default: single_artifact
@@ -32,6 +34,7 @@ artifact_policy:
     default: single_artifact
   video_notes:
     default: one_note_per_video
+  lab_eligibility: docs/procedures/authoring/adaptive-engine.md#1b-companion-planning
   companion_blueprints:
     experimental_lab: docs/procedures/authoring/experimental-lab.md
     mastery_pack: docs/procedures/authoring/cheatsheet-interview.md

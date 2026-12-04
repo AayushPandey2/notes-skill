@@ -47,3 +47,5 @@ Scale question count dynamically (`10–14` narrow sets; `15–20` full sets) an
 ````
 
 *Contract: [authoring_rules.md](../../../core/authoring_rules.md), [math_gates.md](../../../core/math_gates.md), [verification-checklist.md](../../procedures/review/verification-checklist.md).*
+
+For examination answer completeness, domain-specific question distribution and coverage-driven counts use [cheatsheet-interview.md](../../procedures/authoring/cheatsheet-interview.md); assess this standalone artifact with [companion-rubrics.md](../../procedures/review/companion-rubrics.md). Do not inherit companion navigation or reference-sheet sections when outside the standalone request.

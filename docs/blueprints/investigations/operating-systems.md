@@ -9,7 +9,7 @@ Applies to OS kernel mechanisms, concurrency, memory/filesystems, and Linux admi
 1. **Manual Mechanism Trace:** Hand-trace virtual-to-physical translation (TLB lookup vs. page-table walk vs. page/permission fault), CPU scheduling timelines, or inode resolution.
 2. **Documented System / CLI Interfaces:** Standard POSIX syscalls or Linux tools, clearly separating **read-only inspection** from **state-changing** commands.
 3. **Educational Simulation / Systems Snippet:** Bounded simulation or POSIX snippet demonstrating the mechanism.
-4. **Fault, Concurrency Diagnosis & Independent Practice:** Inspect thrashing, deadlock/race interleavings, permission denials, or OOM behavior and include 1–2 **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
+4. **Fault, Concurrency Diagnosis & Independent Practice:** Inspect thrashing, deadlock/race interleavings, permission denials, or OOM behavior and include coverage-driven **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification
 Distinguish portable theory from OS/distro-specific behavior, honor requested systems languages (C/Python) without adding unsolicited languages, apply the shared 3-attribute integrity rules; when standalone educational C/Python simulations or userspace checks compile/run safely in an isolated scratch directory, record `code_execution: verified_scratch`, and otherwise close with **`Source and static review only; not compiled or executed here.`** (or **`Manual kernel and scheduling trace review only (no commands or code executed).`** when no code appears).

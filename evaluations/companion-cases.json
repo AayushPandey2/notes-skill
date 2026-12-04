@@ -1,0 +1,898 @@
+[
+  {
+    "id": "math-computation",
+    "domain": "mathematics",
+    "subdomain": "quadratics",
+    "knowledge_types": [
+      "computational",
+      "procedural"
+    ],
+    "objectives": [
+      "factor",
+      "parameter roots"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "numerical solving",
+      "method comparison"
+    ],
+    "categories": [
+      "numerical",
+      "method selection"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "factor": {
+        "activity": "numerical solving",
+        "item": "Q1"
+      },
+      "parameter roots": {
+        "activity": "method comparison",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 67,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run"
+    }
+  },
+  {
+    "id": "math-proof",
+    "domain": "mathematics",
+    "subdomain": "induction",
+    "knowledge_types": [
+      "proof_based"
+    ],
+    "objectives": [
+      "construct induction",
+      "repair hypotheses"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "proof construction",
+      "counterexample"
+    ],
+    "categories": [
+      "proof",
+      "counterexample"
+    ],
+    "tier_counts": [
+      1,
+      1,
+      2
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "construct induction": {
+        "activity": "proof construction",
+        "item": "Q1"
+      },
+      "repair hypotheses": {
+        "activity": "counterexample",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "c-arrays",
+    "domain": "programming",
+    "subdomain": "array operations",
+    "knowledge_types": [
+      "syntax_based",
+      "algorithmic"
+    ],
+    "objectives": [
+      "scan array",
+      "diagnose boundary"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "code construction",
+      "memory trace"
+    ],
+    "categories": [
+      "code writing",
+      "debugging",
+      "output prediction"
+    ],
+    "tier_counts": [
+      2,
+      3,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "scan array": {
+        "activity": "code construction",
+        "item": "Q1"
+      },
+      "diagnose boundary": {
+        "activity": "memory trace",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 67,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run",
+      "repair_reaudit": "Independent source-only recheck resolved local syntax findings; no score revision or rendering/execution claim"
+    }
+  },
+  {
+    "id": "physics-motion",
+    "domain": "physics",
+    "subdomain": "vertical motion",
+    "knowledge_types": [
+      "computational"
+    ],
+    "objectives": [
+      "model apex",
+      "check units"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "numerical solving",
+      "derivation"
+    ],
+    "categories": [
+      "numerical",
+      "derivation"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "model apex": {
+        "activity": "numerical solving",
+        "item": "Q1"
+      },
+      "check units": {
+        "activity": "derivation",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 67,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run"
+    }
+  },
+  {
+    "id": "ece-divider",
+    "domain": "electrical",
+    "subdomain": "loaded divider",
+    "knowledge_types": [
+      "computational",
+      "diagnostic"
+    ],
+    "objectives": [
+      "model loading",
+      "check power"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "circuit analysis",
+      "conservation verification"
+    ],
+    "categories": [
+      "circuit analysis",
+      "numerical"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "model loading": {
+        "activity": "circuit analysis",
+        "item": "Q1"
+      },
+      "check power": {
+        "activity": "conservation verification",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 67,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run"
+    }
+  },
+  {
+    "id": "ml-neighbor",
+    "domain": "machine-learning",
+    "subdomain": "nearest neighbors",
+    "knowledge_types": [
+      "algorithmic"
+    ],
+    "objectives": [
+      "trace neighbor",
+      "diagnose tie"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "manual algorithm trace",
+      "code construction"
+    ],
+    "categories": [
+      "mechanism",
+      "failure diagnosis"
+    ],
+    "tier_counts": [
+      2,
+      1,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "trace neighbor": {
+        "activity": "manual algorithm trace",
+        "item": "Q1"
+      },
+      "diagnose tie": {
+        "activity": "code construction",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 65,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run",
+      "repair_reaudit": "Independent source-only recheck resolved local syntax findings; no score revision or rendering/execution claim"
+    }
+  },
+  {
+    "id": "security-auth",
+    "domain": "cybersecurity",
+    "subdomain": "resource authorization",
+    "knowledge_types": [
+      "architectural",
+      "diagnostic"
+    ],
+    "objectives": [
+      "design access decision",
+      "verify denial"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "trust boundary analysis",
+      "defensive verification"
+    ],
+    "categories": [
+      "scenario",
+      "failure diagnosis"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "design access decision": {
+        "activity": "trust boundary analysis",
+        "item": "Q1"
+      },
+      "verify denial": {
+        "activity": "defensive verification",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": 67,
+      "lab_possible": 70,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run"
+    }
+  },
+  {
+    "id": "philosophy-concept",
+    "domain": "general",
+    "subdomain": "conceptual ethics",
+    "knowledge_types": [
+      "conceptual",
+      "analytical"
+    ],
+    "objectives": [
+      "compare arguments"
+    ],
+    "lab_eligible": false,
+    "modules": [],
+    "categories": [
+      "argument",
+      "objection"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      2
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack"
+      ],
+      "mastery_pack": [
+        "theory"
+      ]
+    },
+    "coverage": {
+      "compare arguments": {
+        "activity": null,
+        "item": "Q1"
+      }
+    },
+    "reason": "Conceptual analysis stays in assessment",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan",
+    "independent_review_snapshot": {
+      "artifact": "companion-examples.md matching domain section",
+      "reviewer": "independent subagent context",
+      "lab_earned": null,
+      "lab_possible": null,
+      "assessment_earned": 55,
+      "assessment_possible": 55,
+      "unscored": "Full anchored coverage, distribution, artifact reproducibility/navigation and rendering; scores must not be normalized to 100 or treated as acceptance",
+      "timing": "After ECE/security fixture repair; before local sizeof/Python syntax clarification",
+      "verification": "Read-only review and manual arithmetic/logic inspection; execution evidence belongs to root regression run"
+    }
+  },
+  {
+    "id": "history-concept",
+    "domain": "general",
+    "subdomain": "historical interpretation",
+    "knowledge_types": [
+      "conceptual"
+    ],
+    "objectives": [
+      "interpret sources"
+    ],
+    "lab_eligible": false,
+    "modules": [],
+    "categories": [
+      "evidence interpretation",
+      "comparison"
+    ],
+    "tier_counts": [
+      2,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack"
+      ],
+      "mastery_pack": [
+        "theory"
+      ]
+    },
+    "coverage": {
+      "interpret sources": {
+        "activity": null,
+        "item": "Q1"
+      }
+    },
+    "reason": "Conceptual analysis stays in assessment",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "economics-quantitative",
+    "domain": "general",
+    "subdomain": "market equilibrium",
+    "knowledge_types": [
+      "computational"
+    ],
+    "objectives": [
+      "solve equilibrium",
+      "comparative statics"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "numerical solving",
+      "assumption variation"
+    ],
+    "categories": [
+      "numerical",
+      "case analysis"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "solve equilibrium": {
+        "activity": "numerical solving",
+        "item": "Q1"
+      },
+      "comparative statics": {
+        "activity": "assumption variation",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "economics-conceptual",
+    "domain": "general",
+    "subdomain": "history of economic thought",
+    "knowledge_types": [
+      "conceptual"
+    ],
+    "objectives": [
+      "compare schools"
+    ],
+    "lab_eligible": false,
+    "modules": [],
+    "categories": [
+      "argument",
+      "comparison"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack"
+      ],
+      "mastery_pack": [
+        "theory"
+      ]
+    },
+    "coverage": {
+      "compare schools": {
+        "activity": null,
+        "item": "Q1"
+      }
+    },
+    "reason": "Conceptual analysis stays in assessment",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "chemistry",
+    "domain": "chemistry",
+    "subdomain": "stoichiometry",
+    "knowledge_types": [
+      "computational"
+    ],
+    "objectives": [
+      "balance reaction",
+      "find limiting reagent"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "reaction calculation",
+      "conservation check"
+    ],
+    "categories": [
+      "numerical",
+      "method selection"
+    ],
+    "tier_counts": [
+      2,
+      1,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "balance reaction": {
+        "activity": "reaction calculation",
+        "item": "Q1"
+      },
+      "find limiting reagent": {
+        "activity": "conservation check",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "biology",
+    "domain": "biology",
+    "subdomain": "genetics",
+    "knowledge_types": [
+      "analytical",
+      "procedural"
+    ],
+    "objectives": [
+      "trace inheritance",
+      "interpret cross"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "mechanism trace",
+      "probability calculation"
+    ],
+    "categories": [
+      "data interpretation",
+      "numerical"
+    ],
+    "tier_counts": [
+      2,
+      2,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "trace inheritance": {
+        "activity": "mechanism trace",
+        "item": "Q1"
+      },
+      "interpret cross": {
+        "activity": "probability calculation",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "statistics",
+    "domain": "statistics",
+    "subdomain": "confidence intervals",
+    "knowledge_types": [
+      "computational"
+    ],
+    "objectives": [
+      "choose interval",
+      "interpret uncertainty"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "statistical calculation",
+      "assumption check"
+    ],
+    "categories": [
+      "numerical",
+      "interpretation"
+    ],
+    "tier_counts": [
+      1,
+      3,
+      1
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "choose interval": {
+        "activity": "statistical calculation",
+        "item": "Q1"
+      },
+      "interpret uncertainty": {
+        "activity": "assumption check",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  },
+  {
+    "id": "mechanical",
+    "domain": "general",
+    "subdomain": "beam design",
+    "knowledge_types": [
+      "computational"
+    ],
+    "objectives": [
+      "draw free body",
+      "size section"
+    ],
+    "lab_eligible": true,
+    "modules": [
+      "engineering design",
+      "conservation check"
+    ],
+    "categories": [
+      "design",
+      "numerical"
+    ],
+    "tier_counts": [
+      1,
+      2,
+      2
+    ],
+    "artifacts": [
+      "theory",
+      "mastery_pack",
+      "experimental_lab"
+    ],
+    "navigation": {
+      "theory": [
+        "mastery_pack",
+        "experimental_lab"
+      ],
+      "mastery_pack": [
+        "theory",
+        "experimental_lab"
+      ],
+      "experimental_lab": [
+        "theory",
+        "mastery_pack"
+      ]
+    },
+    "coverage": {
+      "draw free body": {
+        "activity": "engineering design",
+        "item": "Q1"
+      },
+      "size section": {
+        "activity": "conservation check",
+        "item": "Q2"
+      }
+    },
+    "reason": "Practical construction/calculation objective",
+    "fixture_scope": "Eligibility, native-module, distribution and navigation probe; not a complete validated lab_skeleton or assessment_plan"
+  }
+]

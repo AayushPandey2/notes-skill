@@ -34,3 +34,5 @@ Verify before acceptance that included practical/mastery artifacts align cleanly
 ## Claim Propagation & Defect Tracking
 
 Whenever a canonical claim, assumption, counterexample, or defect is established or repaired (for example, clarifying that raising a classification threshold does *not* monotonically guarantee higher precision), trace and update **every dependent occurrence** across Theory explanatory prose, Lab traces and explanations, Cheatsheet summary rows, Interview Q&A answers, and related Quiz/Revision prompts—preserving productive retrieval repetition without propagating conflicting claims.
+
+Companion responsibility and reuse follow [adaptive-engine.md §1B](adaptive-engine.md#1b-companion-planning): keep essential foundations in theory, guided practical alternatives in labs, and independent examination questions with complete model answers in mastery/assessment. Shared examples require a distinct educational purpose; avoid identical repeated solutions.
