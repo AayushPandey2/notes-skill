@@ -7,14 +7,17 @@ from pathlib import Path
 import yaml
 
 
-def inspect(condition):
-    files=sorted(condition.rglob('*.md'))
+def inspect(condition, complete_only=False):
+    files=sorted(p for p in condition.rglob('*.md') if not complete_only or (p.parent/'evaluation-plan.json').exists())
     findings=[]
     def defect(p,rule,line,message):
         findings.append({'file':str(p.relative_to(condition)),'rule':rule,'line':line,'message':message})
     stats=[]
     for p in files:
-        text=p.read_text(); lines=text.splitlines(); data={}
+        text=p.read_bytes().decode('utf-8'); lines=text.splitlines(); data={}
+        for offset,char in enumerate(text):
+            if ord(char)<32 and char not in '\n\t':
+                defect(p,'control-character',text.count('\n',0,offset)+1,f'Raw U+{ord(char):04X}; inspect serialization before rendering')
         if not text.startswith('---\n'):
             defect(p,'frontmatter',1,'Missing line-one YAML')
         else:
@@ -71,8 +74,8 @@ def inspect(condition):
     return {'condition':condition.name,'files':len(files),'findings':findings,'artifacts':stats,'educational_quality':'not inferred; requires independent artifact review'}
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(); parser.add_argument('condition',type=Path); parser.add_argument('--output',type=Path); args=parser.parse_args()
-    result=inspect(args.condition)
+    parser=argparse.ArgumentParser(); parser.add_argument('condition',type=Path); parser.add_argument('--output',type=Path); parser.add_argument('--complete-only',action='store_true'); args=parser.parse_args()
+    result=inspect(args.condition,args.complete_only)
     if not result['files']: raise SystemExit('No educational artifacts found')
     serialized=json.dumps(result,indent=2,ensure_ascii=False)+'\n'
     if args.output:

@@ -1,0 +1,92 @@
+{
+  "purpose": "Behavioral regressions discovered by independent inspection of complete generated bundles; these require generation and evidence-cited review, not keyword matching or automatic quality scores.",
+  "request_source": "companion-validation-20261204/request.json and contrast-request.json in external evaluation evidence",
+  "cases": [
+    {
+      "id": "transformer-training-state-transfer",
+      "trigger": "Generate the complete comprehensive beginner Transformers bundle using the matched request, including training and inference objectives.",
+      "observed_failure": "revised-v1 Transformers main lines 147-149 and lab activities A-D: supplied single gradient and forward agreement, no carried optimization rounds or unseen inference from updated state.",
+      "pass_evidence": "Independent reader traces actual stated loss/gradient/update through two state-carrying updates and an unseen inference; replays safe complete code or analytical checks; checks frozen components and conventions.",
+      "boundary": "A forward-only attention request may legitimately omit optimization. Do not force gradient training on noniterative KNN.",
+      "status": "v1 independently failed; v2 regeneration and independent review pending"
+    },
+    {
+      "id": "transformer-local-mathematical-bridges",
+      "trigger": "Inspect the complete generated Transformers main note with answer folds closed.",
+      "observed_failure": "revised-v1 main lines 55-59,101,141: exp, natural logarithm, indexed target probability and feed-forward parameters/dimensions used without required local teaching.",
+      "pass_evidence": "Reviewer reconstructs the operations and representative calculations from earlier visible passages, verifies every weight/bias shape and row/column convention before use.",
+      "status": "v1 independently failed; v2 pending"
+    },
+    {
+      "id": "guided-listing-first-use-syntax",
+      "trigger": "Inspect every complete guided program and reference answer in the generated Transformers bundle.",
+      "observed_failure": "revised-v1 lab lines 56,75-81,91: np.round/np.zeros unexplained; try/except/else explanation delayed until after listing.",
+      "pass_evidence": "Each consequential new operation is taught in the parent or visibly before its first listing use, not merely before a later challenge. The final complete listing executes and outputs match its explanations.",
+      "status": "v1 independently failed; v2 pending"
+    },
+    {
+      "id": "construction-versus-supplied-case-coverage",
+      "trigger": "Generate the complete Philosophy - Formal Argument Construction bundle from contrast-request.json and audit its whole question bank.",
+      "observed_failure": "revised-v1 Q2 evaluates one supplied truth assignment; no question requires construction of a full truth table despite that explicit objective.",
+      "pass_evidence": "An independent assessment item requires the learner to enumerate all assignments and construct the full compound-statement table, with a complete verified revealed solution. A category label or a guided lab alternative does not substitute.",
+      "status": "v1 independently failed; v2 pending"
+    },
+    {
+      "id": "integration-secant-power-derivative",
+      "trigger": "Complete Integration bundle, secant-power question family",
+      "observed_failure": "Author self-review retained a real bad draft: integral sec^3(x)tan(x) incorrectly written sec^4(x)/4. At x=.37 derivative .5133396893 differs from integrand .4786006299.",
+      "pass_evidence": "Corrected sec^3(x)/3 differentiates to the integrand; numeric derivative check independently rejects the bad primitive. Complete-artifact independent audit still required.",
+      "policy_response": "Existing derivative verification gate caught the error; regression added without inventing another authoring policy.",
+      "status": "Executable numeric regression added; whole-bundle review pending"
+    },
+    {
+      "id": "security-local-prerequisite-bridge",
+      "trigger": "Complete introductory Cybersecurity bundle with session/cookie and SQLite examples",
+      "observed_failure": "Independent C10: revised-v1 main85-87 and103-107; lab70 rely on principal, anti-CSRF, HTTPS and schema declarations before teaching them.",
+      "pass_evidence": "Independent closed-fold reader reconstructs the identity, transport, request-forgery mechanism and schema semantics from visible earlier teaching.",
+      "status": "v1 failed; v2 pending"
+    },
+    {
+      "id": "security-configuration-diagnosis",
+      "trigger": "Complete Cybersecurity lab configuration-validation activity",
+      "observed_failure": "Independent C11: revised-v1 lab24-28,77-90 asserts a fixed allowed set without diagnosing excessive or denial-all input policies.",
+      "pass_evidence": "Distinct offline bad and corrected policy cases yield explained findings, including confidentiality and availability trade-offs; no live system mutations.",
+      "status": "v1 failed; v2 pending"
+    },
+    {
+      "id": "integration-assessment-technique-coverage",
+      "trigger": "Complete comprehensive Integration question bank under the matched scope",
+      "observed_failure": "Independent review_a: revised-v1 Q1-Q12 and Problems1-4 have no actual trig-substitution or trigonometric-power/secant solving item.",
+      "pass_evidence": "Independent reader maps every major scoped technique family to an actual solved assessment item, not a method-name or selection-only question.",
+      "status": "v1 failed; regeneration pending"
+    },
+    {
+      "id": "biot-current-continuity-and-symmetry",
+      "trigger": "Complete Biot\u2013Savart chapter comparing finite segment calculation and Amp\u00e8re simplification",
+      "observed_failure": "Independent review_a: both versions attribute loss of circular constant tangential segment field to finite length alone, omitting complete return-current geometry.",
+      "pass_evidence": "Distinguishes finite contribution, its rotational symmetry and complete current-continuous source before circulation; independent observer checks source geometry and limiting cases.",
+      "status": "v1 failed; physics profile corrected; regeneration pending"
+    },
+    {
+      "id": "physics-calculus-before-use",
+      "trigger": "Complete introductory Biot\u2013Savart derivations and parameterizations",
+      "observed_failure": "Independent review_a: product/chain differentiation and differentiated trig parameterization invoked without promised local bridge.",
+      "pass_evidence": "Visible small demonstrations of the actually used rules precede each dependent derivation, followed by independent derivative/limit checks.",
+      "status": "v1 failed; regeneration pending"
+    },
+    {
+      "id": "opamp-impedance-bridge",
+      "trigger": "Complete beginner Op-Amp chapter with practical integrator/differentiator frequency response",
+      "observed_failure": "Independent review_b: revised main182/200 uses -Zf/Zin and phasor/parallel impedances without local meanings or needed derivation.",
+      "pass_evidence": "Reader can reconstruct every impedance, its circuit location, frequency assumptions and required parallel reduction from visible earlier teaching.",
+      "status": "v1 finding; final scores pending"
+    },
+    {
+      "id": "integration-tex-escaping",
+      "trigger": "Render the complete Integration bundle in actual Obsidian",
+      "observed_failure": "Independent review_a confirmed baseline main60/68 literal doubled backslash before comma makes a row break and displaced integral differential.",
+      "pass_evidence": "Saved TeX spacing commands retain one backslash; actual rendered expression preserves the intended integral and differential without unintended punctuation/rows.",
+      "status": "baseline confirmed; canonical escaping rule clarified"
+    }
+  ]
+}

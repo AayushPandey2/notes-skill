@@ -14,7 +14,7 @@ Teach Algorithms and Data Structures through **problem representation, problem-f
    - *Dynamic programming:* Overlapping subproblems, optimal substructure, state/transition recurrence, topological/base-case ordering.
    - *Graph algorithms:* Reachability/cut/cycle/relaxation invariants and negative-weight/cycle preconditions.
    - *Data structures:* Structural & balance invariants plus **amortized analysis** (aggregate, accounting, or potential method) where relevant.
-3. **Complexity & Memory Models:** Derive time and auxiliary space complexity (best/average/worst/amortized), distinguish asymptotic complexity from constant factors and cache/memory-hierarchy behavior, and explain *why* a baseline bottlenecks before introducing the optimization.
+3. **Complexity & Memory Models:** Introduce **every** asymptotic class used anywhere in the chapter (`$O(1)$`, `$O(n)$`, `$O(n^2)$`, `$O(n + m)$`) together before first appearance, derive time and auxiliary space complexity (best/average/worst/amortized, unpacking terms, boundary values, assumptions, and exact summation endpoints on cited probe/doubling bounds), distinguish asymptotic complexity from constant factors and cache/memory-hierarchy behavior, and explain *why* a baseline bottlenecks before introducing the optimization.
 4. **Transfer & Failure Modes:** Show how invariants generalize (e.g., binary search to monotonic predicates), and diagnose off-by-one errors, integer mid-overflow, stale states, and broken preconditions.
 
 ## Conditional Topic-Family Overlays

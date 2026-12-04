@@ -17,6 +17,13 @@ try {
     for (const x of [2,3]) assert.equal(x*x-5*x+6,0);
     for (const k of [-6,6]) { assert.equal(k*k-36,0); const x=k/2; assert.equal(x*x-k*x+9,0); }
   });
+  check('full Integration draft regression: reject wrong secant power and verify repaired primitive',()=>{
+    const x=.37,h=1e-6,sec=v=>1/Math.cos(v);
+    const derivative=f=>(f(x+h)-f(x-h))/(2*h);
+    const integrand=sec(x)**3*Math.tan(x);
+    assert.ok(Math.abs(derivative(v=>sec(v)**4/4)-integrand)>1e-3);
+    assert.ok(Math.abs(derivative(v=>sec(v)**3/3)-integrand)<1e-8);
+  });
   check('physics: kinematics equals energy; ascent returns apex',()=>{
     const u=10,g=10,t=u/g,h=u*u/(2*g);
     assert.equal(h,5); assert.equal(u*t-g*t*t/2,h); assert.equal(u-g*t,0);

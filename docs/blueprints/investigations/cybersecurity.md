@@ -3,12 +3,12 @@
 Inherits shared structure, YAML, navigation, shared-foundation A–G deduplication, and 3-attribute integrity rules from [experimental-lab.md](../../procedures/authoring/experimental-lab.md), and enforces [security-education.md](../../procedures/safety/security-education.md).
 
 ## Applicability & Shared Threat Boundary
-Applies to security engineering, defensive controls, cryptography usage, and AI security. Define the protected asset, intended security property, trust boundary, and isolated training environment (*OWASP Juice Shop*, *PortSwigger Web Security Academy*, *OWASP WSTG*, or synthetic training examples—never real targets).
+Applies to security engineering, defensive controls, cryptography usage, and AI security. Before a session, cookie or defensive schema example, explain the identities, protocol assumptions, threat and unfamiliar syntax on which it depends; merely expanding an acronym is not teaching the mechanism. For example, teach the acting identity (principal), HTTPS transport protection and cross-site request forgery before relying on secure-cookie or anti-CSRF controls, and explain SQL type/key declarations before the schema listing. Define the protected asset, intended security property, trust boundary, and isolated training environment (*OWASP Juice Shop*, *PortSwigger Web Security Academy*, *OWASP WSTG*, or synthetic training examples—never real targets).
 
 ## Practical Realizations
 1. **Bounded Mechanism Demonstration:** Synthetic, non-weaponized illustration of why the vulnerability occurs (e.g., unsafe query concatenation vs. structural binding).
 2. **Defensive Implementation:** Implement the secure control (e.g., parameterized SQL, contextual output encoding, least-privilege IAM, constant-time check) and state what residual risks it does **not** fix.
-3. **Authorized Validation Criteria:** Defensive test cases and assertions verifying the intended security property, boundary cases, and state transitions in an isolated environment.
+3. **Authorized Validation Criteria:** Defensive test cases and assertions verifying the intended security property, boundary cases, and state transitions in an isolated environment. When configuration validation is a scoped family, evaluate distinct supplied configurations or an annotated policy table: demonstrate an excessive-permission case, an overrestrictive availability failure and a corrected policy, with reasoned findings. An assertion about an already-fixed constant is a self-consistency check, not a demonstration that the learner can diagnose configuration faults. Keep validation offline/read-only; do not change a real system.
 4. **Detection, Remediation & Independent Practice:** Log/telemetry debugging signals detecting misuse or misconfiguration, safe remediation steps, and coverage-driven **Independent Exercises** (`> [!hint]-` / `> [!success]-`).
 
 ## Specialized Walkthrough & Verification

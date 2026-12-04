@@ -3,6 +3,7 @@
 // Screenshots are evaluation evidence, never authored educational illustrations.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 const [evidence,condition,filter]=process.argv.slice(2);
 if(!evidence||!condition) throw Error('Usage: render_bundles.mjs EVIDENCE_DIR CONDITION [TOPIC]');
 const source=path.join(evidence,'artifacts',condition),vault=path.join(evidence,'render-vault');
@@ -33,7 +34,7 @@ for(const p of files){
    const root=document.querySelector('.workspace-leaf.mod-active .markdown-preview-view');
    if(!root)return {error:'No reading preview'};
    const errors=new Set(),brokenImages=new Set(),answers=new Set(),mermaids=new Set(),math=new Set();
-   let samples=0,expanded=0,overflow=false;
+   let samples=0,expanded=0,overflow=false,transientOverflow=0;const overflowEvidence=new Set();
    for(let y=0;y<root.scrollHeight;y+=600){
     root.scrollTop=y; await new Promise(r=>setTimeout(r,45));
     for(const c of root.querySelectorAll('.callout.is-collapsed')){c.querySelector('.callout-title')?.click();expanded++;}
@@ -43,11 +44,11 @@ for(const p of files){
     for(const m of root.querySelectorAll('.math,.math-block'))math.add(m.textContent.trim());
     for(const e of root.querySelectorAll('.math-error,.mermaid-error,mjx-merror,.mermaid .error-text'))errors.add(e.textContent.trim());
     for(const i of root.querySelectorAll('img'))if(i.complete&&i.naturalWidth===0)brokenImages.add(i.getAttribute('src'));
-    overflow ||= root.scrollWidth>root.clientWidth+2;samples++;
+    if(root.scrollWidth>root.clientWidth+2){await new Promise(r=>setTimeout(r,250));if(root.scrollWidth<=root.clientWidth+2)transientOverflow++;} overflow ||= root.scrollWidth>root.clientWidth+2; if(root.scrollWidth>root.clientWidth+2){for(const e of root.querySelectorAll('table,.math-block,pre,.mermaid,p,img,svg,mjx-container,a')){if(e.getBoundingClientRect().right>root.getBoundingClientRect().right+2 || e.scrollWidth>e.clientWidth+2)overflowEvidence.add(e.tagName+': '+(e.textContent.trim()||e.getAttribute('src')||e.getAttribute('href')||'').slice(0,240));}}samples++;
     if(samples>1500){errors.add('Traversal exceeded bounded 1500 viewport samples');break;}
    }
    root.scrollTop=0;await new Promise(r=>setTimeout(r,100));
-   return {title:document.title,themeApplied:document.body.classList.contains(${JSON.stringify(theme)}),previewWidth:root.clientWidth,scrollHeight:root.scrollHeight,viewportSamples:samples,uniqueMath:math.size,uniqueMermaid:mermaids.size,uniqueCallouts:answers.size,expansionEvents:expanded,errors:[...errors],brokenImages:[...brokenImages],horizontalOverflow:overflow,textLengthAtTop:root.innerText.length};
+   return {title:document.title,themeApplied:document.body.classList.contains(${JSON.stringify(theme)}),previewWidth:root.clientWidth,scrollHeight:root.scrollHeight,viewportSamples:samples,uniqueMath:math.size,uniqueMermaid:mermaids.size,uniqueCallouts:answers.size,expansionEvents:expanded,errors:[...errors],brokenImages:[...brokenImages],horizontalOverflow:overflow,transientOverflow,overflowEvidence:[...overflowEvidence],textLengthAtTop:root.innerText.length};
   })()`);
   const name=path.relative(source,p).replaceAll(path.sep,'--').replace(/\.md$/,'')+`--${theme}--${width}.png`;
   const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,name),Buffer.from(shot.data,'base64'));
@@ -56,7 +57,7 @@ for(const p of files){
    representativeVisual=await evaluate(`(async()=>{const r=document.querySelector('.workspace-leaf.mod-active .markdown-preview-view');for(let y=0;y<r.scrollHeight;y+=600){r.scrollTop=y;await new Promise(x=>setTimeout(x,35));const v=r.querySelector('.mermaid, img, .math-block, .callout[data-callout="success"]');if(v){v.scrollIntoView({block:'center'});await new Promise(x=>setTimeout(x,120));return {type:v.className||v.tagName,text:v.textContent.trim().slice(0,200)};}}return null;})()`);
    if(representativeVisual){const s=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});const vn=name.replace('.png','--representative.png');fs.writeFileSync(path.join(out,vn),Buffer.from(s.data,'base64'));representativeVisual.screenshot=vn;}
   }
-  results.push({file,theme,width,...inspect,screenshot:name,representativeVisual});
+  results.push({file,source_sha256:crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex'),theme,width,...inspect,screenshot:name,representativeVisual});
   fs.writeFileSync(path.join(out,'in-progress.json'),JSON.stringify({complete:false,results},null,2)+'\n');
  }
 }
