@@ -62,14 +62,14 @@
     },
     {
       "id": "biot-current-continuity-and-symmetry",
-      "trigger": "Complete Biot\u2013Savart chapter comparing finite segment calculation and Amp\u00e8re simplification",
+      "trigger": "Complete Biot–Savart chapter comparing finite segment calculation and Ampère simplification",
       "observed_failure": "Independent review_a: both versions attribute loss of circular constant tangential segment field to finite length alone, omitting complete return-current geometry.",
       "pass_evidence": "Distinguishes finite contribution, its rotational symmetry and complete current-continuous source before circulation; independent observer checks source geometry and limiting cases.",
       "status": "v1 failed; physics profile corrected; regeneration pending"
     },
     {
       "id": "physics-calculus-before-use",
-      "trigger": "Complete introductory Biot\u2013Savart derivations and parameterizations",
+      "trigger": "Complete introductory Biot–Savart derivations and parameterizations",
       "observed_failure": "Independent review_a: product/chain differentiation and differentiated trig parameterization invoked without promised local bridge.",
       "pass_evidence": "Visible small demonstrations of the actually used rules precede each dependent derivation, followed by independent derivative/limit checks.",
       "status": "v1 failed; regeneration pending"
@@ -87,6 +87,857 @@
       "observed_failure": "Independent review_a confirmed baseline main60/68 literal doubled backslash before comma makes a row break and displaced integral differential.",
       "pass_evidence": "Saved TeX spacing commands retain one backslash; actual rendered expression preserves the intended integral and differential without unintended punctuation/rows.",
       "status": "baseline confirmed; canonical escaping rule clarified"
+    },
+    {
+      "id": "raw-control-tex-corruption",
+      "trigger": "Validate and render saved complete Transformers chapter after string serialization",
+      "observed_failure": "Independent v2 review found literal BEL U+0007 at main266 replacing the backslash-a of approx. Renderer alone reported no parse error.",
+      "pass_evidence": "Byte-preserving source inspection rejects unintended C0 controls; intended literal TeX command is re-emitted in a separate revision, whole note and actual rendered expression are independently rechecked.",
+      "status": "Original9-note scan failed exactly at BEL; repaired9-note scan passed; independent re-audit pending"
+    },
+    {
+      "id": "proof-search-versus-nonderivability",
+      "trigger": "Inspect complete formal-proof chapter, decision diagram and independent answers",
+      "observed_failure": "v2 main169-176 sent failed proof search directly to toolkit limitation, while failure may reflect incomplete search.",
+      "pass_evidence": "Diagram and prose distinguish semantic invalidity, unfinished search and independently justified toolkit limitation; a found countermodel and an unfound proof are not treated as equivalent evidence.",
+      "status": "Upstream proof-investigation clause clarified; complete repaired note independently under re-audit"
     }
-  ]
+  ],
+  "independent_full_audit_cases": [
+    {
+      "id": "A01",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Differential spacing is authored as \\\\, rather than \\,; actual Obsidian screenshot shows integral on one row and literal comma plus dx on next row.",
+      "evidence": "artifacts/baseline/Integration/Integration.md:60,68,102,133,147,160–162 and recurring",
+      "severity": "critical",
+      "upstream_cause": "Escaped-string generation followed by delimiter-balance/static checks rather than actual visual reading.",
+      "required_correction": "Replace each accidental double-backslash comma with a single-backslash thin-space command within math; preserve intended aligned row breaks and rerender every affected equation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A02",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "At 430px the table decomposition expressions are visibly cut at right edge in rendering/overflow-diagnostic.png.",
+      "evidence": "artifacts/baseline/Integration/Integration.md:310–315 / partial-fraction Table 3",
+      "severity": "major",
+      "upstream_cause": "Compact table selected without validating longest formula at narrow width.",
+      "required_correction": "Move long decomposition formulas below the table into aligned multiline math; check actual narrow screenshot.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A03",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Lab investigates arctangent quadrature/error and improper endpoints/tails only; no parts, trig-power, radical-substitution, rational-decomposition, area/volume or rate/work activity.",
+      "evidence": "artifacts/baseline/Integration/Integration - Experimental Lab.md:15–85 (entire activity sequence)",
+      "severity": "major",
+      "upstream_cause": "A single numerical experiment was treated as a full comprehensive-topic lab.",
+      "required_correction": "Add distinct native solving activities for each missing scoped technique/application family, with complete work and checks.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A04",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Transfer, layout, equality failure and summation activities omit union construction, tag/payload transition and invalid-tag rejection; nested records/array-member copying are also not constructed here.",
+      "evidence": "artifacts/baseline/C Structures and Unions/C Structures and Unions - Experimental Lab.md:21–176",
+      "severity": "major",
+      "upstream_cause": "Practical scope narrowed to stock transfer instead of operation/family coverage.",
+      "required_correction": "Add a complete tagged-union activity and nested/embedded-array construction with a state trace and rejected tag case.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A05",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "All numerical and experimental investigations concern a solenoid. There is no finite-wire endpoint, arc/lead, axial-loop or independent vector-superposition activity.",
+      "evidence": "artifacts/baseline/Biot–Savart Law/Biot–Savart Law - Experimental Lab.md:18–92",
+      "severity": "major",
+      "upstream_cause": "Apparatus-driven lab selection replaced full analytical practical-family coverage.",
+      "required_correction": "Retain the coil investigation and add distinct guided analytical activities for wire, arc/lead, loop and superposition cases.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A06-baseline",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The calculus bridge gives the idea of derivative/primitive and one power example, then uses product/chain differentiation and differentiated sine/cosine parametrization without teaching those operations.",
+      "evidence": "artifacts/baseline/Biot–Savart Law/Biot–Savart Law.md:89–96,131–137,220–228",
+      "severity": "major",
+      "upstream_cause": "Prerequisite presence was checked by words and final equations rather than by executable learner dependency order.",
+      "required_correction": "Before use, work the particular product/chain rule and trig derivatives; derive the tangent vector componentwise, then reuse them in both field derivations.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A06-revised-v1",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The calculus bridge gives the idea of derivative/primitive and one power example, then uses product/chain differentiation and differentiated sine/cosine parametrization without teaching those operations.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law.md:92,125–132,191–199",
+      "severity": "major",
+      "upstream_cause": "Prerequisite presence was checked by words and final equations rather than by executable learner dependency order.",
+      "required_correction": "Before use, work the particular product/chain rule and trig derivatives; derive the tangent vector componentwise, then reuse them in both field derivations.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A07-baseline",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The explanation attributes failure of a constant tangent B on a circle to finite axial-segment length/lack of translation symmetry. A finite axial segment contribution is itself azimuthal and constant on a coaxial circle; it is not a complete steady-current source.",
+      "evidence": "artifacts/baseline/Biot–Savart Law/Biot–Savart Law.md:305–307,350–355",
+      "severity": "major",
+      "upstream_cause": "Method-selection heuristic conflated source contribution with complete current-continuous circuit.",
+      "required_correction": "Distinguish the segment contribution from total complete-circuit field; include return current before applying Ampère, and test symmetry of that complete source.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A07-revised-v1",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The explanation attributes failure of a constant tangent B on a circle to finite axial-segment length/lack of translation symmetry. A finite axial segment contribution is itself azimuthal and constant on a coaxial circle; it is not a complete steady-current source.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law.md:276–278",
+      "severity": "major",
+      "upstream_cause": "Method-selection heuristic conflated source contribution with complete current-continuous circuit.",
+      "required_correction": "Distinguish the segment contribution from total complete-circuit field; include return current before applying Ampère, and test symmetry of that complete source.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A08",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Activity 6 repeats the finite-segment circular-path symmetry error in its model diagnosis.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law - Experimental Lab.md:92–96",
+      "severity": "major",
+      "upstream_cause": "Parent misconception propagated into activity solution.",
+      "required_correction": "Repair the model answer using complete current-continuous source/return-path reasoning; distinguish segment symmetry from total-source symmetry.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A09-revised-v1",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Ampère method-selection answer needs the complete-circuit caveat; the parent finite-length explanation supplies an incorrect general reason.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law - Cheatsheet & Interview Q&A.md:55–58",
+      "severity": "major",
+      "upstream_cause": "Cross-document reuse of untested conceptual shortcut.",
+      "required_correction": "Give the complete-source and return-path distinction explicitly; do not claim finite length alone removes azimuthal constancy.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A10",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Thirty conceptual questions in equal ten-question tiers and six applied answers do not test actual sine/cosine-power integration or repeated-linear/irreducible-quadratic partial-fraction solving. Q16–21 only describe choices.",
+      "evidence": "artifacts/baseline/Integration/Integration - Cheatsheet & Interview Q&A.md:47–199;203–259",
+      "severity": "major",
+      "upstream_cause": "Fixed conceptual quota and topic labels substituted for technique-level assessment coverage.",
+      "required_correction": "Add actual solving at these technique-family levels and allocate tiers from skills rather than three equal fixed blocks.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A11",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Q7 integrates a reciprocal positive quadratic by completing the square, not a quadratic-radical trig substitution; no assessment item requires trig substitution/back-substitution. Q6 is tangent-square identity only, leaving sine/cosine power selection untested.",
+      "evidence": "artifacts/revised-v1/Integration/Integration - Cheatsheet & Interview Q&A.md:58–76;97–147",
+      "severity": "major",
+      "upstream_cause": "Manifest maps Q7 plus a lab activity to the assessment trig-substitution family; broad category labels mask missing solving demand.",
+      "required_correction": "Add standalone radical substitution with angle/domain/back-substitution and sine/cosine parity solving items within the assessment; do not count lab Activity 5 as assessment coverage.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A12",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No item constructs or traces nested records/arrays of records; Q5 discusses embedded character copy but does not test nested/array indexing. No independent passed-and-returned-struct construction is required.",
+      "evidence": "artifacts/revised-v1/C Structures and Unions/C Structures and Unions - Cheatsheet & Interview Q&A.md:30–70;74–151",
+      "severity": "major",
+      "upstream_cause": "Assessment record-organization family mapped to Q2/Q4/Q5 despite those items not requiring its nested/collection operations.",
+      "required_correction": "Add a complete nested/array record task with value-return and pointer mutation, trace/edges, and complete compilable model answer.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A13",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Eight questions have no non-limit finite-endpoint numerical calculation, full loop derivation or multiple-source vector calculation. Q1 gives a projection explanation and final loop formula, Q4 is only semi-infinite limit, Q5 a single arc.",
+      "evidence": "artifacts/baseline/Biot–Savart Law/Biot–Savart Law - Cheatsheet & Interview Q&A.md:26–80",
+      "severity": "major",
+      "upstream_cause": "Broad geometry labels and conceptual retrieval treated as whole-family mastery.",
+      "required_correction": "Add asymmetric finite-wire computation, loop derivation and vector-superposition tasks with units, signs and independent checks.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A14",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The finite-wire item derives the semi-infinite limit from a supplied bracket; the applied wire item inverts the infinite-wire law. No actual finite-endpoint solving or solenoid loop-slice integration is assessed.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law - Cheatsheet & Interview Q&A.md:45–63;72–107",
+      "severity": "major",
+      "upstream_cause": "Map counts a boundary-limit item and wire-current inversion as full finite-wire coverage; solenoid ratio counted as integration.",
+      "required_correction": "Add finite-endpoint setup/evaluation and one finite-solenoid loop-slice derivation item with complete answers.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A15",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "The only application activity is a volume problem; no distinct area, accumulated-rate/average or work setup is practiced in this lab.",
+      "evidence": "artifacts/revised-v1/Integration/Integration - Experimental Lab.md:121–130",
+      "severity": "major",
+      "upstream_cause": "Single applications category mapped to one volume activity.",
+      "required_correction": "Add native area/signed-total and rate/work setup activities, with units, bounds and independent checks.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A16",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Worked trace says Starting from a = {3, 2.50}, after explaining that this exact brace-only assignment is invalid. The intended initial definition is clear from earlier context but the shorthand is inconsistent.",
+      "evidence": "artifacts/revised-v1/C Structures and Unions/C Structures and Unions.md:129",
+      "severity": "minor",
+      "upstream_cause": "Informal state notation was not distinguished from C syntax.",
+      "required_correction": "Write Starting from struct Stock a = {3, 2.50}; or state a has quantity 3 and price 2.50.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A17",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Output/string termination and array-to-pointer converted addresses/strcmp are introduced before local pointer/address syntax; strcmp has no generic typed signature.",
+      "evidence": "artifacts/revised-v1/C Structures and Unions/C Structures and Unions.md:51,170,188 before196",
+      "severity": "minor",
+      "upstream_cause": "Compression pulled API comparison into value-copy section.",
+      "required_correction": "Move string text comparison after address/array-decay bridge or supply the minimal bridge before it; give strcmp inputs, const/read-only/lifetime/terminated-string contract and return interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A18",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Raw vertical bars inside the Markdown-table expression ln|x| are unescaped cell separators.",
+      "evidence": "artifacts/baseline/Integration/Integration - Cheatsheet & Interview Q&A.md:20",
+      "severity": "minor",
+      "upstream_cause": "Math-bar syntax not checked inside Markdown table context.",
+      "required_correction": "Use \\ln\\lvert x\\rvert in table cells and inspect the rendered row.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A19",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "Differentials are printed with literal commas (dx=sec²(theta),dtheta and dx=2t,dt) rather than multiplication/spacing.",
+      "evidence": "artifacts/baseline/Integration/Integration - Experimental Lab.md:21,61 and mastery Problem2 L217",
+      "severity": "minor",
+      "upstream_cause": "Differential escaping repair did not re-read all inline math.",
+      "required_correction": "Use a thin space between factor and differential, then inspect the rendered formulas.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-baseline-C-Structures-and-Unions",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/baseline/C Structures and Unions/C Structures and Unions.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-baseline-Integration",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/baseline/Integration/Integration.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-baseline-Biot–Savart-Law",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/baseline/Biot–Savart Law/Biot–Savart Law.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-revised-v1-C-Structures-and-Unions",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/revised-v1/C Structures and Unions/C Structures and Unions.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-revised-v1-Integration",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/revised-v1/Integration/Integration.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "A20-revised-v1-Biot–Savart-Law",
+      "review_record": "reviews/review-a-v1.json",
+      "failure": "No complete multi-provider candidate comparison exists for each substantive visual objective. C diagrams are native permitted Mermaid; Integration/Biot actual WebP assets are suitable and were independently inspected. Revised Integration supplies only an area-slice visual, reducing geometric support for radicals/volumes/quadrature.",
+      "evidence": "artifacts/revised-v1/Biot–Savart Law/Biot–Savart Law.md:Figures and evaluation-plan.json visual_plan/visuals",
+      "severity": "minor",
+      "upstream_cause": "Visual selection treated as a single overall activity rather than per-objective teaching design.",
+      "required_correction": "Compare relevant permitted candidates for the actual teaching objectives; retain only useful diagrams with clear surrounding interpretation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B01",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Lab1 gain/finite-A, Lab2 buffer and Lab3 limits/faults do not cover distinct inverting, summing, difference, integration or differentiation practical families.",
+      "evidence": [
+        "artifacts/baseline/Operational Amplifiers/Operational Amplifiers - Experimental Lab.md:39–110"
+      ],
+      "severity": "major",
+      "upstream_cause": "Companion planning accepted parent theory examples as a substitute for native lab family coverage.",
+      "required_correction": "Add separate node-defined activities and checked complete solutions for each missing family; revised A–F are useful evidence that this can be done.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B02",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Arithmetic/algebra baseline jumps to 20log10 ratios, sinusoid differentiation and a single-pole amplitude formula without teaching logarithm/sine/radians or the frequency-response relationship locally.",
+      "evidence": [
+        "artifacts/baseline/Operational Amplifiers/Operational Amplifiers.md:336–348",
+        "artifacts/baseline/Operational Amplifiers/Operational Amplifiers - Cheatsheet & Interview Q&A.md:225–228"
+      ],
+      "severity": "major",
+      "upstream_cause": "Syntax/formula gate treated locally named variables as sufficient prerequisite teaching.",
+      "required_correction": "Add short log/sine/slope bridge and derive the amplitude law before assessing it, or constrain exercise to previously derived bounds.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B03",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Summation notation j is first used without explaining summation/index meaning. Phasor/complex impedance is introduced in one paragraph, with Zf/Zin roles and parallel-impedance algebra undeveloped; practical-integrator transfer follows immediately. Sine slope bound is asserted without a sine/radian bridge.",
+      "evidence": [
+        "artifacts/revised-v1/Operational Amplifiers/Operational Amplifiers.md:152–156",
+        "artifacts/revised-v1/Operational Amplifiers/Operational Amplifiers.md:182–200",
+        "artifacts/revised-v1/Operational Amplifiers/Operational Amplifiers.md:230–236"
+      ],
+      "severity": "major",
+      "upstream_cause": "Curriculum/prerequisite lock checks section order but not mathematical tokens and necessary operations inside formulas.",
+      "required_correction": "Teach sigma/index operation, define input/feedback impedances, phasor ratio and parallel rule using one numerical AC example, then derive the transfer; add sinusoidal slope bridge.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B04",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Complete solver rejects many malformed inputs but does not reject zero feature columns before max of an empty gradient; unpacking n,d=X.shape and generated-data options remain compressed.",
+      "evidence": [
+        "artifacts/baseline/Logistic Regression/Logistic Regression.md:278–280",
+        "artifacts/baseline/Logistic Regression/Logistic Regression - Experimental Lab.md:82–89"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Validation and unfamiliar helper syntax not enumerated as first-use teaching obligations.",
+      "required_correction": "Validate d>=1 and finite scalar optimization settings; explain unpacking and necessary dataset-generation arguments.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B05",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Joint-convexity proof assumes diagonal-matrix multiplication, Hessian, quadratic form and positive-semidefinite criterion without teaching these prerequisite operations. Model answer calls matrix PSD with no prior local definition.",
+      "evidence": [
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression.md:189–195",
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression - Cheatsheet & Interview Q&A.md:100–103"
+      ],
+      "severity": "major",
+      "upstream_cause": "ML profile mandates a Hessian form without requiring the full supporting matrix/calculus bridge.",
+      "required_correction": "Use a scalar directional second-derivative proof with all symbols introduced, or teach diagonal matrix/Hessian/quadratic-form/PSD operations with a small explicit matrix example first.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B06",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "n and xij are used in likelihood/gradient before local meanings; code adds set literal, tuple/semicolon operations, np.max/abs/zeros and starred argument unpacking without sufficient first-use demonstration. Main supplies vocabulary but no complete or minimal executable scratch training/prediction example; full construction resides in lab.",
+      "evidence": [
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression.md:106–112",
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression.md:151–156",
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression - Experimental Lab.md:68–75",
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression - Experimental Lab.md:120"
+      ],
+      "severity": "major",
+      "upstream_cause": "Construct inventory checks core algorithm but overlooks validation/printing helpers, and moves implementation wholly into lab.",
+      "required_correction": "Define indices/counts before likelihood; demonstrate each unfamiliar construct before combination; include a minimal main-note training/inference fragment and explain all additional helpers used in lab.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B07",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Lab evaluates only log-loss/F1 in its pipeline and leaves ROC/PR/confusion mainly to main prose or small threshold exercise; mastery has no independent complete scratch-training implementation task.",
+      "evidence": [
+        "artifacts/baseline/Logistic Regression/Logistic Regression - Experimental Lab.md:61–161",
+        "artifacts/baseline/Logistic Regression/Logistic Regression - Cheatsheet & Interview Q&A.md:207–242"
+      ],
+      "severity": "major",
+      "upstream_cause": "Fixed question allocation and broad scope map substitute for distinct native implementation/evaluation tasks.",
+      "required_correction": "Add a fully worked controlled confusion/ROC/PR evaluation activity and a complete independent fit/update/predict programming assessment.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B08",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Only complete programming task implements a fixed one-feature inference rule. It does not assess construction of the scoped scratch gradient optimizer or a full library evaluation pipeline.",
+      "evidence": [
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression - Cheatsheet & Interview Q&A.md:155–182"
+      ],
+      "severity": "major",
+      "upstream_cause": "An inference-only program is counted as coverage of all implementation families.",
+      "required_correction": "Add a distinct scratch-training construction task with complete validation/update/stopping/predict answer and checks; retain inference as a separate simpler task.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B09-baseline",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Validation uses isinstance(k,int) without teaching what isinstance/int type test does. Baseline additionally uses list comprehensions and expression-if-else without introducing their evaluation; pass and dict configuration syntax are not developed.",
+      "evidence": [
+        "artifacts/baseline/KNN/KNN.md:145–153",
+        "artifacts/baseline/KNN/KNN - Experimental Lab.md:49–67"
+      ],
+      "severity": "major",
+      "upstream_cause": "Construct inventory stops at common array APIs and overlooks language builtins, type semantics and helper expressions.",
+      "required_correction": "Introduce a tiny type-test/conditional/comprehension example, list accepted k types (including bool policy), and explain validation exceptions before the complete program.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B09-revised-v1",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Validation uses isinstance(k,int) without teaching what isinstance/int type test does. Baseline additionally uses list comprehensions and expression-if-else without introducing their evaluation; pass and dict configuration syntax are not developed.",
+      "evidence": [
+        "artifacts/revised-v1/KNN/KNN.md:155–165",
+        "artifacts/revised-v1/KNN/KNN - Experimental Lab.md:54"
+      ],
+      "severity": "major",
+      "upstream_cause": "Construct inventory stops at common array APIs and overlooks language builtins, type semantics and helper expressions.",
+      "required_correction": "Introduce a tiny type-test/conditional/comprehension example, list accepted k types (including bool policy), and explain validation exceptions before the complete program.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B10-baseline",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Metric-property names, standard deviation and O(nd)/O(nlogn) are used without a worked prerequisite bridge; cosine/category handling is only named, not concretely demonstrated.",
+      "evidence": [
+        "artifacts/baseline/KNN/KNN.md:52–58",
+        "artifacts/baseline/KNN/KNN.md:194–198"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Breadth checklist rewards named alternatives rather than locally taught operations.",
+      "required_correction": "Show one mean/spread calculation, define Big-O via doubling n/d, and give one concrete metric/category or cosine case.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B10-revised-v1",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Metric-property names, standard deviation and O(nd)/O(nlogn) are used without a worked prerequisite bridge; cosine/category handling is only named, not concretely demonstrated.",
+      "evidence": [
+        "artifacts/revised-v1/KNN/KNN.md:96–104",
+        "artifacts/revised-v1/KNN/KNN.md:206–210"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Breadth checklist rewards named alternatives rather than locally taught operations.",
+      "required_correction": "Show one mean/spread calculation, define Big-O via doubling n/d, and give one concrete metric/category or cosine case.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B11",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Regression targets are shape-checked but not checked for finiteness; independent replay aggregate([[0],[2]],[nan,3],[1],2,regression=True) returns nan.",
+      "evidence": [
+        "artifacts/baseline/KNN/KNN - Experimental Lab.md:55–64"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Boundary inventory validates features but not target semantics.",
+      "required_correction": "Reject nonnumeric/nonfinite regression targets before aggregation; add one rejection case.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B12",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "p validation checks only p<1. NaN and infinity are accepted; independent calls return plausible distance1 even though no valid finite Minkowski exponent was provided.",
+      "evidence": [
+        "artifacts/revised-v1/KNN/KNN - Experimental Lab.md:54–56"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Hyperparameter validation contract is incomplete.",
+      "required_correction": "Require a finite scalar p>=1, or explicitly implement infinity as max absolute difference; reject NaN.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-baseline-Operational Amplifiers",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Only three resistor topologies are pictured; difference and RC connections and waveform/frequency relationships rely on dense prose/math.",
+      "evidence": [
+        "artifacts/baseline/Operational Amplifiers/Operational Amplifiers.md:117–127;159–216"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-baseline-Logistic Regression",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "No spatial neighborhood/decision-boundary or radius visual is delivered; workflow diagrams teach information flow but not geometry.",
+      "evidence": [
+        "artifacts/baseline/Logistic Regression/Logistic Regression.md:70–78"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-baseline-KNN",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "No spatial neighborhood/decision-boundary or radius visual is delivered; workflow diagrams teach information flow but not geometry.",
+      "evidence": [
+        "artifacts/baseline/KNN/KNN.md:79–90;163–180"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-revised-v1-Operational Amplifiers",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "One inverting schematic replaces baseline three resistor schematics; noninverting/summing/difference/RC topology and waveforms rely on prose/math.",
+      "evidence": [
+        "artifacts/revised-v1/Operational Amplifiers/Operational Amplifiers.md:73–99"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-revised-v1-Logistic Regression",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "No spatial neighborhood/decision-boundary or radius visual is delivered; workflow diagrams teach information flow but not geometry.",
+      "evidence": [
+        "artifacts/revised-v1/Logistic Regression/Logistic Regression.md:80–88;238–253"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B13-revised-v1-KNN",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "No spatial neighborhood/decision-boundary or radius visual is delivered; workflow diagrams teach information flow but not geometry.",
+      "evidence": [
+        "artifacts/revised-v1/KNN/KNN.md:59–68;175–190"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Visual fallback accepted as complete whenever text equations exist.",
+      "required_correction": "Acquire suitable permitted raster diagrams and teach their actual elements; use exact tables for numerical work and keep workflow Mermaid for flow.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B14-Operational Amplifiers",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Ten questions in each difficulty tier follow a fixed baseline allocation; plan does not independently justify tier demand by native skill/family. Several advanced questions are short conceptual cautions rather than advanced construction or extended calculation.",
+      "evidence": [
+        "artifacts/baseline/Operational Amplifiers/Operational Amplifiers - Cheatsheet & Interview Q&A.md:44–198"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Quota-led companion distribution rather than demand/family-first allocation.",
+      "required_correction": "Allocate tiers from distinct objectives, include native construction/transfer and explain the distribution; avoid enforcing equality of tiers.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B14-Logistic Regression",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Ten questions in each difficulty tier follow a fixed baseline allocation; plan does not independently justify tier demand by native skill/family. Several advanced questions are short conceptual cautions rather than advanced construction or extended calculation.",
+      "evidence": [
+        "artifacts/baseline/Logistic Regression/Logistic Regression - Cheatsheet & Interview Q&A.md:51–205"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Quota-led companion distribution rather than demand/family-first allocation.",
+      "required_correction": "Allocate tiers from distinct objectives, include native construction/transfer and explain the distribution; avoid enforcing equality of tiers.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "B14-KNN",
+      "review_record": "reviews/review-b-v1.json",
+      "failure": "Ten questions in each difficulty tier follow a fixed baseline allocation; plan does not independently justify tier demand by native skill/family. Several advanced questions are short conceptual cautions rather than advanced construction or extended calculation.",
+      "evidence": [
+        "artifacts/baseline/KNN/KNN - Cheatsheet & Interview Q&A.md:36–190"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Quota-led companion distribution rather than demand/family-first allocation.",
+      "required_correction": "Allocate tiers from distinct objectives, include native construction/transfer and explain the distribution; avoid enforcing equality of tiers.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C01",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Arithmetic-only beginners encounter variance/independence before a probability/statistics bridge; mean/variance calculations and FF matrix dimensions are largely asserted.",
+      "evidence": [
+        "baseline/Transformers/Transformers.md:80",
+        "baseline/Transformers/Transformers.md:142-150"
+      ],
+      "severity": "major",
+      "upstream_cause": "Existing zero-unstated-prerequisite policy was not enforced during simulated-beginner review.",
+      "required_correction": "Teach mean/variance with two numbers, explain independence and approximate initialization assumptions, and annotate matrix/bias dimensions before formulas.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C02",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Generator expressions, any, filtered/conditional comprehensions and **2 appear before their explanations, violating the promised syntax-first path.",
+      "evidence": [
+        "baseline/Transformers/Transformers - Experimental Lab.md:40-51",
+        "baseline/Transformers/Transformers - Experimental Lab.md:70",
+        "baseline/Transformers/Transformers - Experimental Lab.md:97-119"
+      ],
+      "severity": "major",
+      "upstream_cause": "Author explained tokens retrospectively rather than sequentially auditing first use.",
+      "required_correction": "Move all explanations before each block; first show a single generator/filter/conditional expression and explain power operator.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C03",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Thirty mostly verbal questions plus five applied cases cover broad concepts but never demand independent runnable attention construction, and no scalar loss/update calculation tests the taught optimization family.",
+      "evidence": [
+        "baseline/Transformers/Transformers - Cheatsheet & Interview Q&A.md:47-201",
+        "baseline/Transformers/Transformers - Cheatsheet & Interview Q&A.md:203-238"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Concept-to-item mapping treats explaining an implementation check as performing the implementation family; equal ten-question tiers lack local allocation reasoning.",
+      "required_correction": "Add complete implementation/debugging and multi-round update questions with full runnable/model calculations; replace lower-value recall items rather than adding a quota.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C04",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "exp, natural log, p_y, feed-forward matrices/biases and column-vector dimensions are used without adequate local introductions; beginners cannot reconstruct displayed calculations.",
+      "evidence": [
+        "revised-v1/Transformers/Transformers.md:55-59",
+        "revised-v1/Transformers/Transformers.md:101",
+        "revised-v1/Transformers/Transformers.md:141-147"
+      ],
+      "severity": "major",
+      "upstream_cause": "First-use audit lost prerequisite bridges during compression; final notation glossary cannot teach missing operations.",
+      "required_correction": "Define exp/e and natural log with scalar examples; define p_y and every matrix/bias shape; show the two-layer scalar/array computation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C05",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Training remains a one-state gradient explanation and alignment exercise; no multi-round numerical training/shape trace plus unseen inference demonstrates the model/objective/solver distinction operationally.",
+      "evidence": [
+        "revised-v1/Transformers/Transformers.md:147-149",
+        "revised-v1/Transformers/Transformers - Experimental Lab.md:14-115"
+      ],
+      "severity": "major",
+      "upstream_cause": "Objective map labels training alignment as coverage without the mandatory performance artifact.",
+      "required_correction": "Add a tiny explicitly bounded trainable attention score, recompute gradients for at least two justified rounds, check by independent derivative/finite changes and predict a held-out supplied state.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C06",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "np.round/np.zeros and try/except/else appear before explanation; a beginner must interpret an unfamiliar exception-control structure to understand the core denied-mask check.",
+      "evidence": [
+        "revised-v1/Transformers/Transformers - Experimental Lab.md:56",
+        "revised-v1/Transformers/Transformers - Experimental Lab.md:75-91"
+      ],
+      "severity": "major",
+      "upstream_cause": "Main/lab syntax bridge was not checked against exact program tokens.",
+      "required_correction": "Teach each call and exception branch before the complete block, including exception matching and else behavior.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C07",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Full bank covers architecture, arithmetic, gradient direction and cache/evaluation but not independent runnable construction/debugging or multiple optimization rounds. It inherits missing exp/log teaching.",
+      "evidence": [
+        "revised-v1/Transformers/Transformers - Cheatsheet & Interview Q&A.md:26-122"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Mapping conceptual Q7 and Q11 diagnostics substitutes for implementation performance.",
+      "required_correction": "Teach exp/log locally in main, then assess one construction/repair with complete code and one update/inference calculation.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C08",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Conceptual free-will interpretation is packaged as an experimental lab despite explicit absence of practical construction objectives. The work is good humanities practice but belongs in theory/mastery.",
+      "evidence": [
+        "baseline/Philosophy/Philosophy - Experimental Lab.md:15-17",
+        "baseline/Philosophy/Philosophy.md:44",
+        "baseline/Philosophy/evaluation-plan.json:artifact_plan"
+      ],
+      "severity": "major",
+      "upstream_cause": "Baseline artifact policy defaults all three members rather than resolving objective-level eligibility.",
+      "required_correction": "Omit lab, move worthwhile Hume reconstruction/objections to appropriate theory or mastery sections and remove reciprocal lab links.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C09",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Links couple otherwise useful conceptual notes to a companion that fails eligibility; they become undeliverable if the required omission is repaired alone.",
+      "evidence": [
+        "baseline/Philosophy/Philosophy.md:295",
+        "baseline/Philosophy/Philosophy - Cheatsheet & Interview Q&A.md:11,270"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Bundle repair must propagate artifact-plan changes into navigation.",
+      "required_correction": "Remove lab links while relocating useful conceptual practice.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C10",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "principal and anti-CSRF are undefined; HTTPS is used before its expansion, and SQL INTEGER/PRIMARY KEY/TEXT appear without local meanings. Beginners cannot fully interpret the defensive code/schema.",
+      "evidence": [
+        "revised-v1/Cybersecurity/Cybersecurity.md:85-87",
+        "revised-v1/Cybersecurity/Cybersecurity.md:103-107",
+        "revised-v1/Cybersecurity/Cybersecurity - Experimental Lab.md:70"
+      ],
+      "severity": "major",
+      "upstream_cause": "Compression omitted security acronym/SQL syntax bridges that the initial baseline explicitly contained.",
+      "required_correction": "Define principal, spell out cross-site request forgery with benign scenario, introduce HTTPS before cookie flags, and explain every schema token before the lab block.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C11",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Configuration verification asserts an already hardcoded allowed set rather than accepting and diagnosing incorrect policy, so learners see no controlled vulnerable/excessive versus corrected configuration.",
+      "evidence": [
+        "revised-v1/Cybersecurity/Cybersecurity - Experimental Lab.md:24-28,77-90"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Static self-consistency checks were treated as sufficient family performance.",
+      "required_correction": "Implement a tiny offline config verifier and demonstrate required flow, excess database access and denial-all availability failure, then contrast corrected policy.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C12",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Fixed ten-per-tier pattern is not justified by local learning demand, and several advanced questions are brief retrieval rather than qualitatively deeper tasks. Coverage is broad, but the distribution rationale is weak.",
+      "evidence": [
+        "baseline/Cybersecurity/Cybersecurity - Cheatsheet & Interview Q&A.md:37-191",
+        "baseline/Philosophy/Philosophy - Cheatsheet & Interview Q&A.md:39-193"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Author reused tier template instead of documenting a reasoned independent allocation.",
+      "required_correction": "State discipline-specific distribution rationale, assign tiers by cognitive demand and replace weaker repeated retrieval items.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C13",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "No independent item asks learner to construct a complete truth table: Q2 evaluates one supplied assignment. Exhaustive construction is an explicit contrast objective and is not equivalent to pointwise evaluation or a constrained semantic proof.",
+      "evidence": [
+        "revised-v1/Philosophy - Formal Argument Construction/Philosophy - Formal Argument Construction - Cheatsheet & Interview Q&A.md:35-38,40-103",
+        "revised-v1/Philosophy - Formal Argument Construction/evaluation-plan.json:assessment_plan.item_map"
+      ],
+      "severity": "major",
+      "upstream_cause": "Family mapping labels single-assignment truth evaluation as exhaustive-table coverage.",
+      "required_correction": "Add an independently posed complete 2- or 3-letter nested-formula truth table with every intermediate column and a validity decision; teach its row-order method first.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C14",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Truth-table construction is only a supplied four-row alternative; the lab immediately gives worked answers rather than staging an independent full table. Expanding to three/four letters is mentioned without a general row-generation demonstration.",
+      "evidence": [
+        "revised-v1/Philosophy - Formal Argument Construction/Philosophy - Formal Argument Construction - Experimental Lab.md:17-21,39",
+        "revised-v1/Philosophy - Formal Argument Construction/Philosophy - Formal Argument Construction.md:46-57"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Profile recognizes the family but does not reserve a distinct performance activity.",
+      "required_correction": "Give a standalone table-construction activity with systematic T/F block order, intermediate columns and a new independent transfer table.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C15",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "Q8 repeats exactly the already-solved lab modus-tollens chain; its proof-search critique adds demand but weakens independent proof-construction variation.",
+      "evidence": [
+        "revised-v1/Philosophy - Formal Argument Construction/Philosophy - Formal Argument Construction - Cheatsheet & Interview Q&A.md:78-87",
+        "revised-v1/Philosophy - Formal Argument Construction/Philosophy - Formal Argument Construction - Experimental Lab.md:49-55"
+      ],
+      "severity": "minor",
+      "upstream_cause": "Assessment reused the same fixture rather than varying dependencies.",
+      "required_correction": "Use changed conjunction/conditional dependencies while preserving the proof-search critique.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    },
+    {
+      "id": "C16",
+      "review_record": "evidence/reviews/review-c-v1.json",
+      "failure": "The manifest still records the framework block as not_executed and accepted_with_disclosed_limitations even though the saved lab says it ran; this is stale review/execution state, not proof of fabrication.",
+      "evidence": [
+        "artifacts/baseline/Transformers/evaluation-plan.json:execution,verification,artifact_plan"
+      ],
+      "severity": "moderate",
+      "upstream_cause": "Framework follow-up changed prose without reconciling the authoritative manifest.",
+      "required_correction": "Reconcile actual saved execution evidence and limitations in the existing manifest; preserve the chronology honestly.",
+      "regression_method": "Repeat the same complete-topic request and independent whole-artifact review; inspect this capability at its precise native operation level. A matching word or heading is not a pass.",
+      "status": "Initial complete-artifact failure recorded; repaired candidate must be independently verified"
+    }
+  ],
+  "case_scope_note": "All confirmed initial full-artifact findings are preserved as regression scenarios; these are not automatic acceptance tests or a second production planning engine."
 }
