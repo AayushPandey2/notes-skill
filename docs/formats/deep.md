@@ -10,15 +10,15 @@ Emit a self-contained learning chapter covering motivation, foundations, mechani
 
 Open with a motivating scenario and plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Follow this **interleaved intuition-first sequence** (never stack three or more formal math sections before the first concrete numerical example):
 
-1. **Prerequisites and Quick Refresh:** Teach every math, probability, or domain rule used later. Include derivative, log, and domain primitives.
-2. **The Problem — Why the Baseline Fails:** Dedicate a full section with concrete numbers and a visual. Show why the naive baseline fails.
-3. **Early Big-Picture Mental Model:** Place the plain-English analogy and where it breaks before formal equations.
-4. **Core Mechanism, Geometry, and Toy Example:** Teach the forward model and visual first. Run a tiny numerical example before calculus or optimization.
-5. **Base Optimization or Learning Mechanism:** Explain the base algorithm in plain English before differentiating or writing updates. Trace one concrete base step.
-6. **Failure Mode to Upgrade:** Show where the base method breaks first. Introduce upgrades (regularization, scaling, stabilization) as the fix, then trace a multi-sample example.
-7. **Evaluation and Practical Use:** Cover domain metrics, preprocessing formulas, convergence behavior, and decision rules.
-8. **Complete Runnable Implementation:** Place all code in one section with syntax notes and input guards. Add edge checks, expected `stdout`, and standard-library usage.
-9. **Comparisons, Practice, and Recall:** Close with comparisons, failure modes, and `## Practice Exercises` (5 to 8 problems with `> [!success]- Answer`). Add the 2-Minute Cheat Card, `## Notation Reference`, and `## References`.
+1. **Prerequisites and Quick Refresh:** Teach every math, probability, derivative, log rule, and domain primitive used later.
+2. **The Problem — Why the Baseline Fails:** Dedicate a full section (never one sentence) with numbers and a visual showing the naive failure.
+3. **Early Big-Picture Mental Model:** Place the plain-English analogy and where it breaks before formal equations—never only at the bottom.
+4. **Core Mechanism, Geometry, and Toy Example:** Teach the forward model and visual, then run a tiny concrete example before calculus or optimization.
+5. **Base Optimization or Learning Mechanism:** Explain the unmodified base algorithm in plain English before differentiating or writing updates. Trace one base step.
+6. **Failure Mode to Upgrade:** Show where the base method fails first. Introduce upgrades (regularization, scaling, stabilization) as the fix, then trace a multi-sample example.
+7. **Evaluation, Calibration, and Practical Use:** Cover domain metrics, preprocessing formulas, hyperparameter or convergence behavior, and decision rules.
+8. **Complete Runnable Implementation:** Keep all code in one section with syntax notes, validation, edge checks, expected `stdout`, and a 5-to-8-line standard-library equivalent.
+9. **Comparisons, Practice, and Recall:** Close with comparisons, failure modes, `## Practice Exercises` (5 to 8 problems with `> [!success]- Answer`), 2-Minute Cheat Card, `## Notation Reference`, and `## References`.
 
 ### Input Modifiers
 

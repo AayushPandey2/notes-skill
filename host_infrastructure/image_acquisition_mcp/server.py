@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextvars
 import fcntl
 import hashlib
 import io
@@ -46,6 +47,8 @@ SERVER_NAME = "scriptorium_image_acquisition_mcp"
 TOOL_NAME = "acquire_existing_image"
 DESTINATIONS_ENV = "SCRIPTORIUM_IMAGE_DESTINATIONS_JSON"
 MAX_DOWNLOAD_BYTES = 10 * 1024 * 1024
+DEFAULT_MIN_IMAGE_WIDTH = 400
+DEFAULT_MIN_IMAGE_HEIGHT = 250
 MAX_IMAGE_WIDTH = 12_000
 MAX_IMAGE_HEIGHT = 12_000
 MAX_IMAGE_PIXELS = 40_000_000
@@ -213,6 +216,7 @@ class ResourceGovernor:
 
 
 RESOURCE_GOVERNOR = ResourceGovernor()
+_RECORD_DOWNLOAD_IDENTITY: contextvars.ContextVar[bool] = contextvars.ContextVar("_RECORD_DOWNLOAD_IDENTITY", default=True)
 
 
 def _failure(category: FailureCategory, message: str, *, retryable: bool = False) -> AcquisitionResult:
@@ -451,6 +455,7 @@ async def _download_image(source_url: str) -> DownloadedBytes:
     )
     headers = {
         "Accept": "image/png,image/jpeg,image/webp;q=0.9",
+        "Accept-Encoding": "identity",
         "User-Agent": "ScriptoriumImageAcquisition/0.1 (+constrained educational raster transport)",
     }
     try:
@@ -501,7 +506,8 @@ async def _download_image(source_url: str) -> DownloadedBytes:
                         if not chunks:
                             raise AcquisitionFailure("invalid_image", "The source returned an empty response.")
                         data = b"".join(chunks)
-                        await RESOURCE_GOVERNOR.record_content_identity(data)
+                        if _RECORD_DOWNLOAD_IDENTITY.get():
+                            await RESOURCE_GOVERNOR.record_content_identity(data)
                         return DownloadedBytes(data=data, resolved_url=str(response.url), redirects=redirects)
     except TimeoutError as exc:
         raise AcquisitionFailure("timeout", "The image request exceeded the total time limit.", retryable=True) from exc
@@ -553,6 +559,23 @@ def _validate_image(data: bytes, expected_media_type: str | None) -> ValidatedIm
                 width, height = image.size
                 if width < 1 or height < 1:
                     raise AcquisitionFailure("invalid_image", "The image dimensions are invalid.")
+                min_width = _read_limit(
+                    "SCRIPTORIUM_IMAGE_MIN_WIDTH",
+                    DEFAULT_MIN_IMAGE_WIDTH,
+                    minimum=0,
+                    maximum=MAX_IMAGE_WIDTH,
+                )
+                min_height = _read_limit(
+                    "SCRIPTORIUM_IMAGE_MIN_HEIGHT",
+                    DEFAULT_MIN_IMAGE_HEIGHT,
+                    minimum=0,
+                    maximum=MAX_IMAGE_HEIGHT,
+                )
+                if width < min_width or height < min_height:
+                    raise AcquisitionFailure(
+                        "invalid_image",
+                        f"The image dimensions ({width}x{height}) are below the minimum permitted size ({min_width}x{min_height}).",
+                    )
                 if width > MAX_IMAGE_WIDTH or height > MAX_IMAGE_HEIGHT or width * height > MAX_IMAGE_PIXELS:
                     raise AcquisitionFailure("file_too_large", "The decoded image dimensions exceed permitted limits.")
                 image.load()
@@ -605,6 +628,52 @@ def _write_all(fd: int, data: bytes) -> None:
         if written <= 0:
             raise OSError("short write")
         view = view[written:]
+
+
+def _find_existing_asset_by_hash(destination_root: Path, expected_sha256: str) -> str | None:
+    root_fd = _open_verified_directory(destination_root)
+    assets_fd: int | None = None
+    try:
+        try:
+            assets_fd = os.open("assets", os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=root_fd)
+        except OSError as exc:
+            raise AcquisitionFailure(
+                "storage_failure",
+                "The approved assets staging directory could not be opened.",
+                retryable=True,
+            ) from exc
+        with os.scandir(assets_fd) as entries:
+            for entry in entries:
+                if entry.name.startswith(".") or entry.name.endswith(".part"):
+                    continue
+                metadata = entry.stat(follow_symlinks=False)
+                if not stat.S_ISREG(metadata.st_mode):
+                    continue
+                file_fd = os.open(entry.name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=assets_fd)
+                try:
+                    hasher = hashlib.sha256()
+                    while True:
+                        chunk = os.read(file_fd, 65536)
+                        if not chunk:
+                            break
+                        hasher.update(chunk)
+                    if hasher.hexdigest() == expected_sha256:
+                        return f"assets/{entry.name}"
+                finally:
+                    os.close(file_fd)
+        return None
+    except AcquisitionFailure:
+        raise
+    except OSError as exc:
+        raise AcquisitionFailure(
+            "storage_failure",
+            "Existing staged assets could not be inspected.",
+            retryable=True,
+        ) from exc
+    finally:
+        if assets_fd is not None:
+            os.close(assets_fd)
+        os.close(root_fd)
 
 
 def _persist_atomic(destination_root: Path, asset_name: str, image: ValidatedImage) -> str:
@@ -732,8 +801,8 @@ async def acquire_existing_image(
     source_url: Annotated[str, Field(min_length=10, max_length=2048, description="Direct HTTPS URL of an existing public raster image.")],
     asset_name: Annotated[str, Field(min_length=1, max_length=64, description="Safe lowercase logical name using letters, digits, and hyphens only.")],
     approved_staging_destination: Annotated[
-        Literal["scriptorium-eval"],
-        Field(description="Opaque host-approved staging destination identifier; never a filesystem path."),
+        str,
+        Field(min_length=1, max_length=128, description="Opaque host-approved staging destination identifier; never a filesystem path."),
     ],
     source_page_url: Annotated[
         str | None,
@@ -757,8 +826,30 @@ async def acquire_existing_image(
             destination_root = _load_destination(approved_staging_destination)
             if source_page_url is not None:
                 await _validate_public_url(source_page_url)
-            downloaded = await _download_image(source_url)
+            token = _RECORD_DOWNLOAD_IDENTITY.set(False)
+            try:
+                downloaded = await _download_image(source_url)
+            finally:
+                _RECORD_DOWNLOAD_IDENTITY.reset(token)
             image = await asyncio.to_thread(_validate_image, downloaded.data, expected_media_type)
+            content_hash_hex = hashlib.sha256(image.data).hexdigest()
+            existing_relative_path = await asyncio.to_thread(_find_existing_asset_by_hash, destination_root, content_hash_hex)
+            if existing_relative_path is not None:
+                return AcquisitionResult(
+                    status="success",
+                    resolved_source_url=downloaded.resolved_url,
+                    source_page_url=source_page_url,
+                    local_relative_path=existing_relative_path,
+                    actual_media_type=image.media_type,
+                    size_bytes=len(image.data),
+                    content_hash=f"sha256:{content_hash_hex}",
+                    image_width=image.width,
+                    image_height=image.height,
+                    license_metadata=None,
+                    creator_metadata=None,
+                    redirect_information=downloaded.redirects,
+                )
+            await RESOURCE_GOVERNOR.record_content_identity(downloaded.data)
             await RESOURCE_GOVERNOR.record_decoded_image(image)
             relative_path = await asyncio.to_thread(_persist_atomic, destination_root, asset_name, image)
             return AcquisitionResult(
@@ -768,7 +859,7 @@ async def acquire_existing_image(
                 local_relative_path=relative_path,
                 actual_media_type=image.media_type,
                 size_bytes=len(image.data),
-                content_hash=f"sha256:{hashlib.sha256(image.data).hexdigest()}",
+                content_hash=f"sha256:{content_hash_hex}",
                 image_width=image.width,
                 image_height=image.height,
                 license_metadata=None,

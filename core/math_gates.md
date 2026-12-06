@@ -20,11 +20,13 @@ Climb the concrete-to-abstract ladder before introducing general notation. Give 
 
 Define every symbol, unit, sign convention, and domain constraint before first use. Cross-check every symbol used anywhere in the note and give each symbol its own row in `## Notation Reference`.
 
-Derive composite shortcuts from basic laws before using them. Show every non-trivial algebraic rearrangement, log or exponent identity, sign cancellation, and calculus rule as explicit vertical `aligned` lines. Never jump from setup straight to the final expression. Keep proofs for declared learning objectives visible.
+Derive composite shortcuts from basic laws before using them. Show every non-trivial rearrangement, log or exponent identity, sign cancellation, and calculus step as explicit vertical `aligned` lines. Show a 2-to-3-line derivation for every numerical-stability identity used in code. Never jump from setup straight to the final expression, and keep objective proofs visible.
 
-### Display Math and Mobile Width
+### Boxed Single-Line Display Math
 
-Put opening and closing `$$` delimiters on separate lines. Use `aligned` inside `$$...$$` for multi-step derivations and align every row uniformly with `&=`.
+Put opening and closing `$$` delimiters on separate lines. Place strictly **one equation** inside each `$$ ... $$` block, or one step per `\\` row inside `aligned`. Never pack two formulas on one line separated by `,`, `;`, or `\qquad`.
+
+Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap the final derived equation in `\boxed{...}`.
 
 Keep each `aligned` row under 50 rendered characters in prose and under 42 characters inside callouts. Place at most two small matrices on one row. Use `\frac` instead of `\tfrac` inside display blocks.
 
@@ -38,21 +40,25 @@ Keep full precision during intermediate steps. Round final displayed numbers to 
 
 Check asymptotic terms (*linear*, *quadratic*, *logarithmic*, *exponential*) mathematically before writing them. Verify exact objective scaling (such as summed versus averaged loss) before stating any library parameter equivalence.
 
-When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example showing those mechanisms.
+When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example.
 
 If Python or a safe runtime is available, verify every calculation, summation bound, edge case, and ratio in `/tmp`. Otherwise note static review only in chat.
 
 ## Examples
 
-### Vertical Aligned Derivation
+### Boxed Standalone Formula and Vertical Derivation
 
 ```markdown
+$$
+\boxed{z = \mathbf{w}^\top \mathbf{x} + b}
+$$
+
 $$
 \begin{aligned}
 v^2 &= u^2 + 2as \\
 0 &= 10^2 + 2(-10)h \\
 20h &= 100 \\
-h &= 5\text{ m}
+\boxed{h = 5\text{ m}}
 \end{aligned}
 $$
 ```

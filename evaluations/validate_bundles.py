@@ -179,8 +179,14 @@ def inspect(target: Path, rules_path: Path = DEFAULT_RULES, complete_only: bool 
 
             if stripped == "$$":
                 math_open = not math_open
-            elif "$$" in stripped and stripped.count("$$") % 2:
-                defect(p, "display-math", n, "Display math delimiter $$ must sit on its own line")
+            elif "$$" in stripped:
+                if stripped.count("$$") % 2:
+                    defect(p, "display-math", n, "Display math delimiter $$ must sit on its own line")
+                elif r"\qquad" in stripped:
+                    defect(p, "display-math", n, "Horizontal \\qquad packing inside single-line $$ block; place one formula per line")
+            elif math_open and r"\qquad" in stripped and not stripped.lstrip().startswith("&\\qquad"):
+                if stripped.count("=") >= 2 or ("," in stripped or ";" in stripped):
+                    defect(p, "display-math", n, "Horizontal \\qquad multi-equation packing is prohibited; place one formula per line")
 
             heading_match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
             if heading_match:

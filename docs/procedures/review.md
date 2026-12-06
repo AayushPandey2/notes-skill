@@ -12,7 +12,7 @@ Inspect the draft across these ten semantic checks:
 
 1. **Interleaved flow and fulfillment:** Confirm an early Mental Model and concrete example precede heavy optimization or calculus, and upgrades follow motivating failures. Teach every Learning Objective and heading term inside its section.
 2. **Zero undefined jargon or symbols:** Define every term and symbol before first use, including in Prerequisites, tables, and Deep Dive folds. List every symbol in `## Notation Reference`.
-3. **Derivations, direction words, and scope:** Verify all `aligned` steps, asymptotic claims, and library scaling. Confirm every *"raise/lower"* or *"increase/decrease"* verb matches the numeric inequality (`new > old` means raise). Include multi-sample ($n > 1$) worked coverage where relevant.
+3. **Boxed math, direction words, and scope:** Verify one-formula-per-line `\boxed{...}` display math, all `aligned` steps, and library scaling. Confirm every *"raise/lower"* or *"increase/decrease"* verb matches the inequality (`new > old` means raise). Include multi-sample ($n > 1$) worked coverage where relevant.
 4. **Proof visibility:** Keep declared learning-objective proofs visible. Place optional >10-line derivations in `> [!example]- Deep Dive: <Title>`.
 5. **Code parity and 15 CS gates:** Confirm Non-STEM isolation, domain pillars, and all **15 CS capability gates**. Verify every promised test runs in `__main__` with printed `stdout`, and docstrings match float ranges (`[0.0, 1.0]`).
 6. **Visual scope and alignment:** Confirm 2 to 7 visuals pairing verified rasters and chronological Mermaids. Check disk paths, aligned axis notation, and zero multi-class or advanced images in binary or intro sections.

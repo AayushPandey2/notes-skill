@@ -36,6 +36,8 @@ def anyio_backend() -> str:
 @pytest.fixture(autouse=True)
 def reset_resource_governor(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(server, "RESOURCE_GOVERNOR", server.ResourceGovernor())
+    monkeypatch.setenv("SCRIPTORIUM_IMAGE_MIN_WIDTH", "0")
+    monkeypatch.setenv("SCRIPTORIUM_IMAGE_MIN_HEIGHT", "0")
 
 
 class RecordingStream(httpcore.AsyncNetworkStream):
@@ -765,3 +767,76 @@ def test_persist_atomic_final_collision_cleans_owned_temp_and_preserves_existing
     assert existing_final.read_bytes() == b"existing-final"
     assert not (root / "assets" / ".asset-11111111.part").exists()
     assert not (root / "assets" / ".asset-22222222.part").exists()
+
+
+def test_minimum_dimensions_rejected_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SCRIPTORIUM_IMAGE_MIN_WIDTH", "400")
+    monkeypatch.setenv("SCRIPTORIUM_IMAGE_MIN_HEIGHT", "250")
+    with pytest.raises(server.AcquisitionFailure) as exc_info:
+        server._validate_image(_image_bytes("PNG", (32, 24)), None)
+    assert exc_info.value.category == "invalid_image"
+
+    valid = server._validate_image(_image_bytes("PNG", (400, 250)), None)
+    assert (valid.width, valid.height) == (400, 250)
+
+
+@pytest.mark.anyio
+async def test_download_requests_identity_accept_encoding(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen_headers: list[dict[str, str]] = []
+    data = _image_bytes("PNG")
+
+    async def validate(url: str, redirect: bool = False) -> server.ValidatedDestination:
+        return server.ValidatedDestination("example.org", 443, ("1.1.1.1",))
+
+    def transport(_: server.ValidatedDestination) -> httpx.AsyncBaseTransport:
+        async def handler(request: httpx.Request) -> httpx.Response:
+            seen_headers.append(dict(request.headers))
+            return httpx.Response(200, stream=BytesBody(data), extensions={"network_stream": PeerInfo("1.1.1.1")})
+
+        return httpx.MockTransport(handler)
+
+    monkeypatch.setattr(server, "_validate_public_url", validate)
+    monkeypatch.setattr(server, "_transport_for_destination", transport)
+    await server._download_image("https://example.org/image.png")
+    assert seen_headers[0]["accept-encoding"] == "identity"
+
+
+@pytest.mark.anyio
+async def test_custom_allowlisted_destination_accepted_and_sha256_deduped(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+) -> None:
+    root = tmp_path / "custom"
+    (root / "assets").mkdir(parents=True)
+    monkeypatch.setenv(server.DESTINATIONS_ENV, json.dumps({"vault-custom": str(root)}))
+    data = _image_bytes("PNG")
+
+    async def fake_download(_: str) -> server.DownloadedBytes:
+        return server.DownloadedBytes(data=data, resolved_url="https://example.org/diagram.png", redirects=[])
+
+    monkeypatch.setattr(server, "_download_image", fake_download)
+    async with Client(server.mcp, raise_exceptions=True) as client:
+        paths = []
+        for idx in range(3):
+            res = await client.call_tool(
+                server.TOOL_NAME,
+                {
+                    "source_url": "https://example.org/diagram.png",
+                    "asset_name": f"diagram-{idx}",
+                    "approved_staging_destination": "vault-custom",
+                },
+            )
+            assert res.structured_content["status"] == "success"
+            paths.append(res.structured_content["local_relative_path"])
+        rejected = await client.call_tool(
+            server.TOOL_NAME,
+            {
+                "source_url": "https://example.org/diagram.png",
+                "asset_name": "diagram-bad",
+                "approved_staging_destination": "unapproved-dest",
+            },
+        )
+        assert rejected.structured_content["failure_category"] == "destination_not_permitted"
+
+    assert len(set(paths)) == 1
+    assert len(list((root / "assets").iterdir())) == 1
