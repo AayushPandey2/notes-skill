@@ -25,15 +25,15 @@ Use lowercase kebab-case tags without `#` prefixes: `topic/`, `subject/`, `domai
 
 ```yaml
 ---
-id: logistic-regression-01
+id: binary-search-01
 aliases:
-  - Logistic Regression
-topic: Logistic Regression
+  - Binary Search
+topic: Binary Search
 tags:
-  - topic/logistic-regression
-  - subject/machine-learning
-  - domain/artificial-intelligence
+  - topic/binary-search
+  - subject/algorithms
+  - domain/computer-science
 nexttopics:
-  - Softmax Regression
+  - Lower and Upper Bound Search
 ---
 ```

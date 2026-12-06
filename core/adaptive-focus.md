@@ -14,6 +14,8 @@ Cover core operational pillars natively. Include scaling formulas, parameter beh
 
 When an objective includes implementation, place all code in one dedicated implementation section. Never scatter fragments under unrelated headings. Build a complete runnable program with validation, edge-case guards, the core loop, output checks, and standard libraries.
 
+Put every test or edge case mentioned in prose inside `if __name__ == "__main__"`. Place the verified `stdout` block immediately below every runnable script so learners confirm local runs. When teaching a scratch implementation, include a 5-to-8-line standard-library equivalent with a preprocessing pipeline when relevant.
+
 Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Align docstrings with float ranges (`[0.0, 1.0]` vs. `(0, 1)`), and test extreme inputs in `/tmp`.
 
 ### Four Skill-Driven Archetypes

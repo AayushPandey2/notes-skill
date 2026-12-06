@@ -8,9 +8,17 @@
 
 Emit a self-contained learning chapter covering motivation, foundations, mechanisms, derivations, worked examples, edge cases, and practice. Default to a topic bundle containing the theory note, [mastery-pack.md](mastery-pack.md), and conditional [experimental-lab.md](experimental-lab.md). If the user asks for a single file or strict sources omit exercises, omit unrequested companions.
 
-Open with a motivating scenario and a plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Progress from simpler baselines to full mechanisms, placing `### Concept Checkpoint` prompts after turning points.
+Open with a motivating scenario and plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Follow this **interleaved intuition-first sequence** (never stack three or more formal math sections before the first concrete numerical example):
 
-Include a standalone `## Practice Exercises` section inside every `deep` note containing 5 to 8 graduated problems. Map those problems to every Learning Objective and give each problem a collapsed `> [!success]- Answer` solution. Close with `## Mental Model`, an optional `## Notation Reference`, and `## References`.
+1. **Prerequisites and Quick Refresh:** Teach every math, probability, or domain rule used later. Include derivative, log, and domain primitives.
+2. **The Problem — Why the Baseline Fails:** Dedicate a full section with concrete numbers and a visual. Show why the naive baseline fails.
+3. **Early Big-Picture Mental Model:** Place the plain-English analogy and where it breaks before formal equations.
+4. **Core Mechanism, Geometry, and Toy Example:** Teach the forward model and visual first. Run a tiny numerical example before calculus or optimization.
+5. **Base Optimization or Learning Mechanism:** Explain the base algorithm in plain English before differentiating or writing updates. Trace one concrete base step.
+6. **Failure Mode to Upgrade:** Show where the base method breaks first. Introduce upgrades (regularization, scaling, stabilization) as the fix, then trace a multi-sample example.
+7. **Evaluation and Practical Use:** Cover domain metrics, preprocessing formulas, convergence behavior, and decision rules.
+8. **Complete Runnable Implementation:** Place all code in one section with syntax notes and input guards. Add edge checks, expected `stdout`, and standard-library usage.
+9. **Comparisons, Practice, and Recall:** Close with comparisons, failure modes, and `## Practice Exercises` (5 to 8 problems with `> [!success]- Answer`). Add the 2-Minute Cheat Card, `## Notation Reference`, and `## References`.
 
 ### Input Modifiers
 

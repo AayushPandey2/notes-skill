@@ -32,7 +32,9 @@ Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x 
 
 ### Consistency, Coverage, and Verification
 
-Lock one convention and symbol set across prose, tables, code, and diagrams. Keep full precision during intermediate steps, round only displayed results, and mark rounded values with `\approx`.
+Lock every named sign or coordinate convention to match the exact formulas used. If a competing textbook convention is common, add one 2-line contrast warning.
+
+Keep full precision during intermediate steps. Round final displayed numbers to match the significant figures of displayed constants, or state that full-precision constants were used internally. Mark rounded displays with `\approx`.
 
 Check asymptotic terms (*linear*, *quadratic*, *logarithmic*, *exponential*) mathematically before writing them. Verify exact objective scaling (such as summed versus averaged loss) before stating any library parameter equivalence.
 

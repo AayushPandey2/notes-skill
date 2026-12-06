@@ -8,9 +8,9 @@ Enforce mechanical visual bans via [deny-rules.json](../config/deny-rules.json) 
 
 ### Multi-Visual Balance and Placement
 
-Include **2 to 7 purposeful visuals per `deep` note** when source rules permit visuals. Use 2 to 3 visuals for focused topics. Use 4 to 7 for geometric, systems, ML, physics, or engineering chapters.
+Include **2 to 7 purposeful visuals inside every single `deep` chapter** when source rules permit visuals. Never count two images across a multi-file series as sufficient. Use 2 to 3 visuals for focused topics, and 4 to 7 for geometric, systems, ML, physics, or engineering chapters.
 
-Never fill this quota with workflow Mermaids alone when the topic involves geometry, curves, or distributions. Pair Mermaids with verified raster figures (`PNG`, `JPEG`, `WebP`) for geometric and curve concepts. Place each visual beside the concept it explains across the chapter, never bunched in the intro.
+Never fill this quota with workflow Mermaids alone. Never replace ray diagrams, wavefronts, curves, circuits, energy levels, or geometric plots with text-only Mermaid boxes. Use verified raster images (`PNG`, `JPEG`, `WebP`) for physical, spatial, and curve concepts. Place each visual beside the concept it explains, never bunched in the intro.
 
 ### Open-Web Raster Selection and Axis Alignment
 
@@ -18,13 +18,17 @@ Use `image_acquisition_mcp` to search across the full open web (official docs, u
 
 Search using specific concept relationships and required labels. Compare 3 to 5 candidates by inspecting each image via `read_file`. If image viewing is unavailable, omit unverified images and log `image_inspection: unavailable_unverified`.
 
-Never embed a local image path that does not exist on disk. Reject candidates with wrong math, clutter, unreadable labels, watermarks, or invalid binary headers. Match prose axis symbols to the image's printed axis labels, or map them explicitly in the 1-line setup. Add `*Source: [Page Title](url)*`, plus creator and license if stated.
+Never embed a local image path that does not exist on disk. Match every web raster strictly to the chapter's exact scope and dimensionality. Never embed a multi-class, 3D, or advanced-variant plot inside an introductory binary or 1D section.
+
+Reject candidates with wrong math, clutter, unreadable labels, watermarks, or invalid binary headers. Match prose axis symbols to printed axis labels, or map them explicitly in the 1-line setup. Add `*Source: [Page Title](url)*`, plus creator and license if stated.
 
 ### Mermaid Diagram Rules
 
-Use `mermaid` for workflows, architectures, state transitions, and timelines. Check every flowchart chronologically against prose so preprocessing precedes training or execution, and post-hoc tuning follows fitting.
+Reserve `mermaid` strictly for workflows, states, and decision trees. Check every flowchart chronologically against prose so preprocessing precedes training or execution, and post-hoc tuning follows fitting.
 
-Default to `flowchart TD` for four or more nodes; reserve `flowchart LR` for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX. Wrap labels with punctuation in double quotes. Give `{Decision?}` diamonds at least two labeled exits. Place diagrams after defining all depicted terms.
+Default to `flowchart TD` for four or more nodes; reserve `flowchart LR` for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX. Wrap labels with punctuation in double quotes.
+
+Every threshold decision diamond (`>` or `<`) must cover the equality boundary (`=`) explicitly. Use three branches (`>`, `=`, `<`) or exact pairs (`>=` and `<`). Place diagrams after defining all depicted terms.
 
 ### Three-Part Framing and Answers
 

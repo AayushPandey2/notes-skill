@@ -10,7 +10,7 @@ Include three focused sections:
 
 1. **Reference Sheet:** Organize compact tables (`<= 3` columns for prose/mixed, `<= 5` columns for compact symbols) by learner task or domain law. Add short recognition cues (`If asked X -> use Y`) and high-yield traps.
 2. **Tiered Interview and Viva Q&A:** Map questions to essential objectives and domain families without fixed question quotas. Omit empty difficulty tiers and compute heading ranges from actual IDs. Place every answer inside a collapsed `> [!success]- Answer` fold with every interior line quoted by `>`.
-3. **Applied Practice Problems:** Present self-contained problems under `### Problem <k>: <Title>` with complete model answers inside `> [!success]- Solution`. Include givens, equations with units, full code traces, proof justifications, and independent checks matching question demand.
+3. **Applied Practice Problems:** Include at least two distinct, non-duplicated applied problems per covered chapter under `### Problem <k>: <Title>`. Never repeat a worked example already solved in a chapter or lab. Put complete model answers inside `> [!success]- Solution` with givens, units, full traces, proofs, and independent checks.
 
 ## Examples
 

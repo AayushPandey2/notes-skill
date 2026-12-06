@@ -33,8 +33,8 @@ Explain assumptions and trade-offs before comparison tables. When sources disagr
 ```markdown
 | If You Need | Pick | Fatal Caveat |
 |---|---|---|
-| Fast class probability | Logistic regression | Fails on non-linearly separable data without features |
-| Bounded scalar check | `assert` in `/tmp` | Never ship debug assertions as input validation |
+| Fast sorted lookup | Binary search | Fails silently if input array is unsorted |
+| Bounded runtime check | Input guard (`ValueError`) | Never leave assertions as user input validation |
 ```
 
 ### Reference Trap Callout

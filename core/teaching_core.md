@@ -6,7 +6,9 @@
 
 ### Depth-Preservation Guard
 
-Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section depth. Teach every concept named in `## Learning Objectives` and every heading completely inside that section. Never defer a heading's core term or leave a named concept undefined.
+Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section depth. Teach every concept named in `## Learning Objectives` and every heading completely inside that section. Solve or directly answer the opening motivating scenario inside the chapter; never leave an opening hook unresolved.
+
+If an objective asks to *"distinguish"* or *"compare"* items, include a table contrasting every named item. Never settle for a passing mention.
 
 ### Whiteboard-Mentor Voice and Story-Arc Flow
 
@@ -16,13 +18,13 @@ Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to 
 
 ### Five Zero-Tab Self-Containment Anchors
 
-Keep essential practice, worked examples, and core code inside the main `deep` note. Never link to companion files (`Experimental Lab`, `Cheatsheet & Q&A`) unless created in the same run.
+Keep essential practice, worked examples, and core code inside the main `deep` note. Never emit `[[00 - Map of Contents]]` or companion wikilinks unless those exact files are created in the same run.
 
 1. **Quick Refresh:** Add an inline 4-line prerequisite bridge before first use. Teach `Essential` items visibly, `Supporting` items inline or in `> [!note]-`, and link `Extended` items.
 2. **Three-Tier Worked Ladder:** Progress from a minimal toy case to a realistic case, then an edge case.
-3. **How to Spot It:** Add a 3-column Recognition Matrix (`Pattern | Method | Watch-Out`) after teaching the methods.
-4. **When This Breaks:** Give a counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`).
-5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card. Never introduce new terms here.
+3. **How to Spot It:** Add a 3-column Recognition Matrix (`Pattern | Method | Watch-Out`) using only taught terms.
+4. **When This Breaks:** Give a counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`) without untaught objects or methods.
+5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card. Never introduce new terms here or in summary tables.
 
 ### Pause and Predict Plus Expert Anchors
 

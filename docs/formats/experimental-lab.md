@@ -8,41 +8,50 @@ Create `<Topic> - Experimental Lab.md` alongside the main theory note. Link reci
 
 ### Discipline-Adaptive Lab Design
 
-Match activities to practical objectives: coding walkthroughs, numerical workshops, proof workshops, circuit calculations, simulations, or defensive security policy checks. Explain shared inputs and notation once in a short setup block, then focus tracks on what changes.
+Match activities to practical objectives: coding walkthroughs, numerical workshops, proof workshops, circuit calculations, simulations, or defensive policy checks. Explain shared inputs and notation once in a short setup block, then focus tracks on what changes.
 
-Restrict every construct, API, and operator to syntax taught visibly in the parent note or earlier in the lab. Never introduce untaught syntax inside collapsed folds. Whenever instructing learners to run a script, include a complete runnable `main` or `if __name__ == "__main__":` driver.
+Restrict every construct, API, and operator to syntax taught visibly in the parent note or earlier in the lab. Explain every function's assumptions and input guards explicitly. Whenever instructing learners to run a script, include a complete runnable `main` or `if __name__ == "__main__":` driver.
+
+Never end a lab with raw printed numbers alone. Add a `### What the Output Shows` domain-interpretation section after each run, plus 2 to 3 learner modification prompts with collapsed `> [!success]- Answer` blocks.
 
 ### Language Policy and Opt-In Rust
 
-Default Machine Learning labs to **Python**. Include **Rust** only when the user explicitly requests Rust. Never add Rust for performance, production, or completeness wording alone.
-
-When Rust is explicitly requested, teach ownership, slices (`&[f64]`), numeric casts, and `Result`/`Option` error handling. Verify crate APIs when permitted or mark `[UNVERIFIED]`, and compare conventions if paired with Python.
+Default ML labs to **Python**. Include **Rust** only when requested explicitly. When Rust is requested, teach ownership, `&[f64]` slices, casts, and `Result`/`Option`. Verify crate APIs or mark `[UNVERIFIED]`, and compare conventions if paired with Python.
 
 ### Experiment Integrity and Verification
 
-Distinguish three experiment attributes in prose: **Origin**, **Method**, and **Verification**. Use `user-supplied`, `published`, `synthetic`, or `author-derived` for **Origin**. Use `analytical`, `manual_arithmetic`, `simulation`, `measurement`, or `execution` for **Method**. Use `independently_checked`, `statically_reviewed`, or `unverified` for **Verification**.
+State in plain prose whether data are supplied, published, synthetic, or derived. State whether outputs are observed runs or predictions. Never emit internal `Origin:`, `Method:`, `Verification:`, or `/tmp` tags inside the saved note.
 
-When a safe runtime exists, execute standalone code in `/tmp` and record the exact toolchain and observed `stdout`/`stderr`. Otherwise close code sections with `Static review only; not executed.`. Never fabricate apparatus readings or test outputs.
+Run standalone code in `/tmp` when a safe runtime exists and report exact outputs only in chat. Otherwise mark unexecuted code `Static review only; not executed.`. Never fabricate readings or test outputs.
 
 ## Examples
 
-### Lab Header and Verified Scratch Output
+### Lab Function, Interpretation, and Modification Prompt
 
 ````markdown
-# Logistic Thresholding — Experimental Lab
+# Moving Average Filter — Experimental Lab
 
 > [!info] Companion Navigation
-> Parent: [[Logistic Thresholding]] | Mastery: [[Logistic Thresholding - Cheatsheet & Interview Q&A]]
+> Parent: [[Moving Average Filter]] | Mastery: [[Moving Average Filter - Cheatsheet & Interview Q&A]]
 
-**Scope:** Synthetic 1D threshold trace (`Origin: synthetic`, `Method: execution`, `Verification: statically_reviewed`). Verified with `python3` in `/tmp`.
+**Scope:** Synthetic sensor signal; `moving_average` requires a non-empty list and positive window size `k`.
 
 ```python
-def predict(scores, threshold=0.5):
-    return [1 if s >= threshold else 0 for s in scores]
+def moving_average(values, k):
+    if not values or k <= 0 or k > len(values):
+        raise ValueError("Invalid signal or window size.")
+    return [sum(values[i:i + k]) / k for i in range(len(values) - k + 1)]
 
 if __name__ == "__main__":
-    print(predict([0.2, 0.5, 0.8]))
+    print(moving_average([2.0, 4.0, 6.0, 8.0], 2))
 ```
 
-Observed `stdout`: `[0, 1, 1]`.
+### What the Output Shows
+
+The output `[3.0, 5.0, 7.0]` smooths adjacent pairs and shortens the series from 4 samples to 3.
+
+**Try Modifying:** What happens when `k` equals `len(values)`?
+
+> [!success]- Answer
+> The function returns one value equal to the overall signal mean, `[5.0]`.
 ````

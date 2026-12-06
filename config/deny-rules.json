@@ -36,8 +36,8 @@
     },
     {
       "id": "NO-INTERNAL-LEAK",
-      "regex": "(?i)(?:verified\\s+(?:with|in|via)\\b[^\\n]*/tmp\\b|\\bscratch\\s+(?:check|directory|verification)\\b|(?<![A-Za-z0-9_])/tmp(?:/[A-Za-z0-9_.-]+|\\b)|\\b(?:RUB|COMP|FMT|MATH|VIS)-001\\b|\\b(?:VERIFY-[1-6]|AUTHOR-[1-8])\\b)",
-      "reason": "Internal verification paths, /tmp references, and rubric IDs must not leak into student-facing notes."
+      "regex": "(?i)(?:verified\\s+(?:with|in|via)\\b[^\\n]*/tmp\\b|\\bscratch\\s+(?:check|directory|verification)\\b|(?<![A-Za-z0-9_])/tmp(?:/[A-Za-z0-9_.-]+|\\b)|\\bOrigin:\\s*synthetic\\b|\\bMethod:\\s*execution\\b|\\bVerification:\\s*(?:independently_checked|statically_reviewed)\\b|\\b(?:RUB|COMP|FMT|MATH|VIS)-001\\b|\\b(?:VERIFY-[1-6]|AUTHOR-[1-8])\\b)",
+      "reason": "Internal verification paths, metadata tags, /tmp references, and rubric IDs must not leak into student-facing notes."
     }
   ]
 }

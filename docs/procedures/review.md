@@ -10,12 +10,12 @@ Run [validate_bundles.py](../../evaluations/validate_bundles.py) with [deny-rule
 
 Inspect the draft across these ten semantic checks:
 
-1. **Objective and heading fulfillment:** Teach every Learning Objective and heading term inside its section. Allow zero forward references.
-2. **Zero undefined jargon or missing symbols:** Define every term and symbol before first use, including in Prerequisites, tables, and Deep Dive folds. List every symbol in `## Notation Reference`.
-3. **Derivations, math claims, and worked scope:** Verify all `aligned` steps, asymptotic claims, and library scaling. Include multi-sample ($n > 1$) worked coverage where relevant.
+1. **Interleaved flow and fulfillment:** Confirm an early Mental Model and concrete example precede heavy optimization or calculus, and upgrades follow motivating failures. Teach every Learning Objective and heading term inside its section.
+2. **Zero undefined jargon or symbols:** Define every term and symbol before first use, including in Prerequisites, tables, and Deep Dive folds. List every symbol in `## Notation Reference`.
+3. **Derivations, direction words, and scope:** Verify all `aligned` steps, asymptotic claims, and library scaling. Confirm every *"raise/lower"* or *"increase/decrease"* verb matches the numeric inequality (`new > old` means raise). Include multi-sample ($n > 1$) worked coverage where relevant.
 4. **Proof visibility:** Keep declared learning-objective proofs visible. Place optional >10-line derivations in `> [!example]- Deep Dive: <Title>`.
-5. **Archetypes, pillars, and code:** Confirm Non-STEM isolation, domain pillars, and all **15 CS capability gates**. Verify complete runnable edge-case-guarded code.
-6. **Visual balance and alignment:** Confirm 2 to 7 visuals pairing verified rasters and chronological Mermaids. Check disk paths and axis notation.
+5. **Code parity and 15 CS gates:** Confirm Non-STEM isolation, domain pillars, and all **15 CS capability gates**. Verify every promised test runs in `__main__` with printed `stdout`, and docstrings match float ranges (`[0.0, 1.0]`).
+6. **Visual scope and alignment:** Confirm 2 to 7 visuals pairing verified rasters and chronological Mermaids. Check disk paths, aligned axis notation, and zero multi-class or advanced images in binary or intro sections.
 7. **Universal answer coverage:** Confirm every checkpoint, *Pause & Predict*, figure prompt, and `## Practice Exercises` item has `> [!success]- Answer`.
 8. **Depth, bridges, and clean output:** Confirm full late-section depth, 4-part error blocks, smooth section bridges, and zero `/tmp` or rubric leaks.
 9. **Source, safety, and companions:** Enforce `R-S0`–`R-I` bounds and [safety.md](../overlays/safety.md) limits. Score companions under `COMP-001` (`>= 90/100`, zero dead links).
