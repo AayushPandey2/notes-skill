@@ -6,27 +6,27 @@
 
 ### Depth-Preservation Guard
 
-Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section worked depth. Never compress late sections into thin bullet summaries.
+Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section depth. Teach every concept named in `## Learning Objectives` and every heading completely inside that section. Never defer a heading's core term or leave a named concept undefined.
 
 ### Whiteboard-Mentor Voice and Story-Arc Flow
 
-Explain what each equation or code block computes in plain English before displaying it. Ban expert shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`.
+Explain what each equation or code block computes in plain English before displaying it. Define every term, symbol, and rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
 
-Introduce one new abstraction per subsection. End every major `##` section with one bridge sentence or question motivating the next section.
+Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`. Introduce one new abstraction per subsection. End each `##` section with one bridge sentence motivating the next section.
 
 ### Five Zero-Tab Self-Containment Anchors
 
-Make every main note self-contained so learners never jump to another file to follow core reasoning:
+Keep essential practice, worked examples, and core code inside the main `deep` note. Never link to companion files (`Experimental Lab`, `Cheatsheet & Q&A`) unless created in the same run.
 
 1. **Quick Refresh:** Add an inline 4-line prerequisite bridge before first use. Teach `Essential` items visibly, `Supporting` items inline or in `> [!note]-`, and link `Extended` items.
-2. **Three-Tier Worked Ladder:** Progress from a minimal toy case to a realistic case, then a twisted or edge case.
+2. **Three-Tier Worked Ladder:** Progress from a minimal toy case to a realistic case, then an edge case.
 3. **How to Spot It:** Add a 3-column Recognition Matrix (`Pattern | Method | Watch-Out`) after teaching the methods.
-4. **When This Breaks:** Give a concrete counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`).
-5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card covering key rules, cues, and traps. Never introduce new terms here.
+4. **When This Breaks:** Give a counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`).
+5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card. Never introduce new terms here.
 
 ### Pause and Predict Plus Expert Anchors
 
-Place one brief *Pause and Predict* check (visible prompt plus collapsed `> [!hint]-` and `> [!success]-`) after each major turning point.
+Follow every question—checkpoints, *Pause and Predict* prompts, and figure questions—with a collapsed `> [!success]- Answer` block. Leave zero unanswered questions.
 
 Include one real-system mapping showing concrete objects, operations, and model limits. Add a 2-sentence *Practitioner Heuristic* for each major topic.
 
@@ -37,9 +37,9 @@ Include one real-system mapping showing concrete objects, operations, and model 
 ````markdown
 Suppose a delivery router must pick the shortest stop order across five cities without testing all 120 routes. Dynamic programming stores the shortest path to each visited subset so we never solve the same subproblem twice.
 
-Think of this cache like writing mile markers on a paper map instead of driving back to the depot to re-measure every road. This analogy breaks down when edge weights change dynamically mid-trip, because cached subpaths turn stale.
+Think of this cache like writing mile markers on a paper map instead of re-measuring every road. This analogy breaks down when edge weights change mid-trip, because cached subpaths turn stale.
 
-Before updating the table, we compute the lowest cost to reach city `j` after visiting set `S` by testing every valid previous stop `i`:
+Before updating the table, compute the lowest cost to reach city `j` after visiting set `S`:
 
 $$
 \begin{aligned}
@@ -47,8 +47,8 @@ $$
 \end{aligned}
 $$
 
-Trace three cities with $w(0,1)=2$, $w(1,2)=3$, and $w(0,2)=10$. First set $\text{dp}[\{0,1\}][1] = 2$. Next test $i=1$ to set $\text{dp}[\{0,1,2\}][2] = 2 + 3 = 5$.
+Trace three cities with $w(0,1)=2$, $w(1,2)=3$, and $w(0,2)=10$. Set $\text{dp}[\{0,1\}][1] = 2$, then test $i=1$ to get $\text{dp}[\{0,1,2\}][2] = 5$.
 
 > [!example]- Deep Dive: Why Optimal Substructure Holds Here
-> Any shortest prefix path inside `S` must stay optimal for `S \ {j}`, because replacing a longer prefix strictly lowers total tour cost while keeping the final edge `w(i, j)` fixed.
+> Any shortest prefix inside `S` must stay optimal for `S \ {j}` (`\setminus` means set difference). Replacing a longer prefix lowers total cost while keeping `w(i, j)` fixed.
 ````

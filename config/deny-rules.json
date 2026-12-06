@@ -33,6 +33,11 @@
       "id": "NO-HEADING-DUNDER",
       "regex": "^#{1,6}\\s+.*(?<!\\\\)__",
       "reason": "Unescaped __ in headings triggers bold parsing and breaks Obsidian anchors."
+    },
+    {
+      "id": "NO-INTERNAL-LEAK",
+      "regex": "(?i)(?:verified\\s+(?:with|in|via)\\b[^\\n]*/tmp\\b|\\bscratch\\s+(?:check|directory|verification)\\b|(?<![A-Za-z0-9_])/tmp(?:/[A-Za-z0-9_.-]+|\\b)|\\b(?:RUB|COMP|FMT|MATH|VIS)-001\\b|\\b(?:VERIFY-[1-6]|AUTHOR-[1-8])\\b)",
+      "reason": "Internal verification paths, /tmp references, and rubric IDs must not leak into student-facing notes."
     }
   ]
 }

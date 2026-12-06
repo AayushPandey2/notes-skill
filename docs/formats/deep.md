@@ -8,7 +8,9 @@
 
 Emit a self-contained learning chapter covering motivation, foundations, mechanisms, derivations, worked examples, edge cases, and practice. Default to a topic bundle containing the theory note, [mastery-pack.md](mastery-pack.md), and conditional [experimental-lab.md](experimental-lab.md). If the user asks for a single file or strict sources omit exercises, omit unrequested companions.
 
-Open with a motivating scenario and a plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Progress from simpler baselines to full mechanisms. Place `### Concept Checkpoint` prompts after turning points. Close with `## Mental Model`, an optional `## Notation Reference`, and `## References`.
+Open with a motivating scenario and a plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Progress from simpler baselines to full mechanisms, placing `### Concept Checkpoint` prompts after turning points.
+
+Include a standalone `## Practice Exercises` section inside every `deep` note containing 5 to 8 graduated problems. Map those problems to every Learning Objective and give each problem a collapsed `> [!success]- Answer` solution. Close with `## Mental Model`, an optional `## Notation Reference`, and `## References`.
 
 ### Input Modifiers
 
@@ -34,7 +36,7 @@ The speaker writes a column projection formula on the board without reading the 
 ### Hook-First Opening
 
 ```markdown
-# Logistic Regression
+# Binary Search on Sorted Arrays
 
-Suppose you must predict whether an email is spam (`1`) or legitimate (`0`) rather than predicting a continuous price. A straight line can output `-4` or `12`, so we squash its score into a valid probability between `0` and `1`.
+Suppose you must locate one invoice number inside a sorted ledger of one million rows before a customer call ends. Checking rows one by one takes up to a million comparisons, while splitting the remaining range in half finds the entry in twenty steps.
 ```

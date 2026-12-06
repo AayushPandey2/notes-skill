@@ -16,9 +16,11 @@ Match math depth to the learning objective without forcing equations onto concep
 | `Derivation and mechanism` | Justified intermediate steps, assumptions, and limits |
 | `Formal reasoning` | Definitions, quantifiers, proofs, and counterexamples |
 
-Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small concrete example, and individual operator meanings first.
+Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small example, and operator meanings first.
 
-Define every symbol, unit, sign convention, and domain constraint before first use. Derive composite shortcuts from basic laws before using them as recipes. Keep proofs for declared learning objectives visible.
+Define every symbol, unit, sign convention, and domain constraint before first use. Cross-check every symbol used anywhere in the note and give each symbol its own row in `## Notation Reference`.
+
+Derive composite shortcuts from basic laws before using them. Show every non-trivial algebraic rearrangement, log or exponent identity, sign cancellation, and calculus rule as explicit vertical `aligned` lines. Never jump from setup straight to the final expression. Keep proofs for declared learning objectives visible.
 
 ### Display Math and Mobile Width
 
@@ -28,11 +30,15 @@ Keep each `aligned` row under 50 rendered characters in prose and under 42 chara
 
 Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x \rVert`, `\mid`, and `\det(A)`. Do not use `\color` or `==highlight==` inside math.
 
-### Consistency, Precision, and Verification
+### Consistency, Coverage, and Verification
 
-Lock one convention and symbol set across prose, tables, code, and diagrams. Keep full numerical precision during intermediate steps. Round only displayed results and mark rounded values with `\approx`.
+Lock one convention and symbol set across prose, tables, code, and diagrams. Keep full precision during intermediate steps, round only displayed results, and mark rounded values with `\approx`.
 
-If Python or a safe runtime is available, verify every calculation, summation bound, edge case, and ratio in `/tmp`. Otherwise label unexecuted code checks `Static review only; not executed.`.
+Check asymptotic terms (*linear*, *quadratic*, *logarithmic*, *exponential*) mathematically before writing them. Verify exact objective scaling (such as summed versus averaged loss) before stating any library parameter equivalence.
+
+When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example showing those mechanisms.
+
+If Python or a safe runtime is available, verify every calculation, summation bound, edge case, and ratio in `/tmp`. Otherwise note static review only in chat.
 
 ## Examples
 

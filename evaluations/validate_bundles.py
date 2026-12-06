@@ -203,7 +203,8 @@ def inspect(target: Path, rules_path: Path = DEFAULT_RULES, complete_only: bool 
 
             inline_stripped = re.sub(r"(`+).*?\1", "", line)
             for pat in denied_patterns:
-                target_line = line if pat["id"] in {"NO-HEADING-LATEX", "NO-HEADING-DUNDER", "NO-OBSIDIAN-PLUGINS"} else inline_stripped
+                raw_ids = {"NO-HEADING-LATEX", "NO-HEADING-DUNDER", "NO-OBSIDIAN-PLUGINS", "NO-INTERNAL-LEAK"}
+                target_line = line if pat["id"] in raw_ids else inline_stripped
                 if pat["regex"].search(target_line):
                     defect(p, pat["id"], n, pat["reason"])
 

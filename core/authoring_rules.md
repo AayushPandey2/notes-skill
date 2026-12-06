@@ -33,13 +33,13 @@ Present inline misconceptions in one 4-part structure:
 
 Limit prose or mixed tables to three columns (`<= 3`). Limit compact number or symbol tables to five columns (`<= 5`). Keep cells short so mobile panes do not clip columns.
 
-### Typography, Links, and Rendering Honesty
+### Typography, Internal Hygiene, and Rendering Honesty
 
 Use backticks only for code identifiers, commands, paths, and literal values. Use `$...$` for math variables and numbers. Escape parentheses in external URLs as `%28` and `%29`.
 
-State the verified runtime toolchain once in Scope. If the learner requests a reflection footer, add a plain Markdown closing section. Include key takeaways, one open question, and verified links.
+Never write internal authoring metadata (`/tmp`, `"verified with python3 in /tmp"`, `"scratch check"`, or rubric IDs) inside student-facing `.md` notes. Report verification results and honest rendering status only in chat.
 
-Report rendering checks honestly across static syntax, Markdown structure, math balance, and live Obsidian viewing.
+If the learner requests a reflection footer, add a plain Markdown closing section. Include key takeaways, one open question, and verified links.
 
 ## Examples
 
