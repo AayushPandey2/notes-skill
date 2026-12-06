@@ -1,6 +1,6 @@
 ---
 name: scriptorium
-description: Create, revise, and audit Obsidian learning notes from topics, sources, PDFs, and video transcripts; answer questions or quiz from existing vault notes; and set the target notes folder. Use for learning-note requests, vault audits, and /scribe-* commands, not ordinary code or document editing.
+description: Create or revise Obsidian learning notes from topics, supplied sources, PDFs, and video transcripts, and set the target notes folder. Use for learning-note requests, /scribe-notes, and /scribe-setfolder, not ordinary code or document editing.
 ---
 
 # scriptorium

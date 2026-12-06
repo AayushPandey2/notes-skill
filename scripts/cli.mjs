@@ -17,6 +17,7 @@ const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, "..");
 
 const MARKER_NAME = ".scriptorium-installed";
+const REMOVED_COMMANDS = ["scribe-doubt", "scribe-quiz", "scribe-audit", "scribe-ytnotes"];
 const EXCLUDED_SEGMENTS = new Set([
   ".git",
   ".github",
@@ -73,7 +74,7 @@ function readSkillMeta(repoRoot) {
   return {
     name: "scriptorium",
     version: "2.1.0-rc.1",
-    description: "Create, audit, and study Obsidian notes with six Scriptorium skills.",
+    description: "Create and organize Obsidian learning notes with Scriptorium (/scribe-notes and /scribe-setfolder).",
   };
 }
 
@@ -314,13 +315,20 @@ function installToDest(repoRoot, destDir, { force = false, dryRun = false } = {}
     );
   }
 
+  for (const oldCmd of REMOVED_COMMANDS) {
+    const oldDir = path.join(destDir, oldCmd);
+    if (fs.existsSync(oldDir) && fs.existsSync(path.join(oldDir, MARKER_NAME))) {
+      removeManagedDir(oldDir, { force: true });
+    }
+  }
+
   console.log(`Installed scriptorium (${version}) + ${commands.length} commands (${commands.join(", ")}) -> ${destDir}`);
 }
 
 function uninstallFromDest(repoRoot, destDir, { force = false, dryRun = false } = {}) {
   const commands = listCommands(repoRoot);
   let removed = 0;
-  for (const name of ["scriptorium", ...commands]) {
+  for (const name of ["scriptorium", ...commands, ...REMOVED_COMMANDS]) {
     const target = path.join(destDir, name);
     if (!fs.existsSync(target)) continue;
     if (dryRun) {
@@ -689,6 +697,12 @@ function syncAdapters(repoRoot) {
       `Read [the complete skill](../../../skills/${cmd}/SKILL.md) before starting the task. ` +
       `Follow its instructions and resolve its references from its own location.\n`;
     for (const pref of prefixes) {
+      for (const oldCmd of REMOVED_COMMANDS) {
+        const oldTarget = path.join(repoRoot, pref, oldCmd);
+        if (fs.existsSync(oldTarget)) {
+          fs.rmSync(oldTarget, { recursive: true, force: true });
+        }
+      }
       const target = path.join(repoRoot, pref, cmd, "SKILL.md");
       fs.mkdirSync(path.dirname(target), { recursive: true });
       if (!fs.existsSync(target) || fs.readFileSync(target, "utf8") !== wrapper) {

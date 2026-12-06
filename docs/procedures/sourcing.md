@@ -1,6 +1,6 @@
 # Sourcing, Research, and Claim Verification
 
-**When to load:** Load when a source is supplied, source limits apply, external claims need checks, or further-learning links are requested.
+**When to load:** Load when a source is supplied, source limits apply, external claims need checks, or study links are requested.
 
 ## Instructions
 

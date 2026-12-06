@@ -1,6 +1,6 @@
 # Obsidian Properties, Placement, and Tags
 
-**When to load:** Load for every new note or revision under `/scribe-notes` and `/scribe-ytnotes`.
+**When to load:** Load for every new note or revision under `/scribe-notes`.
 
 ## Instructions
 

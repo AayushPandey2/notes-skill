@@ -69,9 +69,9 @@ flowchart LR
     class C,D,E output
 ```
 
-| Public Commands | Learning Formats | Specialized Presets | Subject Blueprints |
+| Public Commands | Learning Formats | Domain Overlays | Core Modules |
 | :---: | :---: | :---: | :---: |
-| **6** | **8** | **12** | **21** |
+| **2** | **5** | **2** | **6** |
 
 </div>
 
@@ -91,7 +91,7 @@ npx --yes github:AayushPandey2/notes-skill install
 Works on Linux, macOS and Windows PowerShell.
 
 The installer detects supported agent directories and installs
-Scriptorium alongside its six public commands.
+Scriptorium alongside its two public commands.
 
 ### Installation options
 
@@ -478,15 +478,11 @@ Single-file output and explicitly selected artifacts are also supported.
 
 ## Command Palette
 
-Six specialized commands for every stage of learning.
+Two focused commands for note creation and vault configuration.
 
 | | Command | Description |
 | :---: | :--- | :--- |
-| <img src="https://api.iconify.design/lucide/pen-line.svg?color=%23A78BFA" width="24" alt=""/> | [`/scribe-notes`](skills/scribe-notes/SKILL.md) | Create, expand and revise educational notes |
-| <img src="https://api.iconify.design/lucide/play-circle.svg?color=%23F87171" width="24" alt=""/> | [`/scribe-ytnotes`](skills/scribe-ytnotes/SKILL.md) | Convert accessible video transcripts into timestamped notes |
-| <img src="https://api.iconify.design/lucide/message-circle-question.svg?color=%2360A5FA" width="24" alt=""/> | [`/scribe-doubt`](skills/scribe-doubt/SKILL.md) | Resolve doubts using existing vault knowledge |
-| <img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%23FBBF24" width="24" alt=""/> | [`/scribe-quiz`](skills/scribe-quiz/SKILL.md) | Evaluate understanding through interactive questions |
-| <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%2334D399" width="24" alt=""/> | [`/scribe-audit`](skills/scribe-audit/SKILL.md) | Inspect notes for educational and technical deficiencies |
+| <img src="https://api.iconify.design/lucide/pen-line.svg?color=%23A78BFA" width="24" alt=""/> | [`/scribe-notes`](skills/scribe-notes/SKILL.md) | Create, expand, and revise educational or video-transcript notes |
 | <img src="https://api.iconify.design/lucide/folder-cog.svg?color=%2394A3B8" width="24" alt=""/> | [`/scribe-setfolder`](skills/scribe-setfolder/SKILL.md) | Configure the default learning destination |
 
 ### Your first session
@@ -513,32 +509,6 @@ Six specialized commands for every stage of learning.
 ```text
 /scribe-notes Teach me gradient
 descent from first principles.
-```
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-<sub>STEP 03</sub>
-
-**Resolve your doubts**
-
-```text
-/scribe-doubt Why does learning
-rate affect convergence?
-```
-
-</td>
-<td valign="top">
-
-<sub>STEP 04</sub>
-
-**Test your understanding**
-
-```text
-/scribe-quiz Test my understanding
-of gradient descent.
 ```
 
 </td>
@@ -796,7 +766,7 @@ and expected outputs.
 <br>
 
 ```text
-/scribe-ytnotes <video URL or transcript>
+/scribe-notes <video URL or transcript>
 
 Create detailed timestamped notes.
 
@@ -804,48 +774,6 @@ Explain the underlying concepts and mathematical reasoning
 instead of simply summarizing the transcript.
 
 Identify any inaccessible source material.
-```
-
-</details>
-
-<details>
-<summary>
-<img src="https://api.iconify.design/lucide/graduation-cap.svg?color=%23FBBF24" width="18" alt=""/>
-<b>Prepare for technical interviews</b>
-</summary>
-
-<br>
-
-```text
-/scribe-quiz Conduct a technical machine learning interview.
-
-Use my existing vault notes.
-Ask one question at a time.
-Evaluate my conceptual understanding and reasoning.
-Explain my mistakes before continuing.
-```
-
-</details>
-
-<details>
-<summary>
-<img src="https://api.iconify.design/lucide/shield-check.svg?color=%2334D399" width="18" alt=""/>
-<b>Audit and improve existing knowledge</b>
-</summary>
-
-<br>
-
-```text
-/scribe-audit Review my linear algebra notes.
-
-Inspect:
-- Conceptual completeness
-- Mathematical correctness
-- Missing prerequisites
-- Quality of explanations
-- Worked examples
-- Source integrity
-- Formatting consistency
 ```
 
 </details>

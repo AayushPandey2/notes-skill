@@ -1,6 +1,6 @@
 # Practice and Assessment Format
 
-**When to load:** Load for `M4` worked solutions and `M6` static assessments, flashcards, or mock exams. Never load for interactive `/scribe-quiz` chat sessions.
+**When to load:** Load for `M4` worked solutions and `M6` static assessments, flashcards, or mock exams.
 
 ## Instructions
 

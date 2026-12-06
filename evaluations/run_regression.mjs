@@ -184,6 +184,17 @@ try {
         assert.equal(dupes.length,0,`${path.relative(root,f)}: duplicate YAML keys ${dupes.join(', ')}`);
       }
     });
+    check('only scribe-notes and scribe-setfolder remain as public commands',()=>{
+      const cmds=fs.readdirSync(path.join(root,'skills'),{withFileTypes:true})
+        .filter(d=>d.isDirectory()).map(d=>d.name).sort();
+      assert.deepEqual(cmds,['scribe-notes','scribe-setfolder']);
+      const mr=read('docs/dispatch/master-registry.yaml');
+      assert.ok(mr.includes('public_commands: [scribe-notes, scribe-setfolder]'));
+      const removedRe=/scribe-(doubt|quiz|audit|ytnotes)/;
+      for(const f of ['SKILL.md','router.md','.skills.json','README.md']){
+        assert.ok(!removedRe.test(read(f)),`${f} still mentions removed command`);
+      }
+    });
     check('100% of local Markdown links resolve across repository',()=>{
       function walkMd(dir,out=[]){
         for(const e of fs.readdirSync(dir,{withFileTypes:true})){

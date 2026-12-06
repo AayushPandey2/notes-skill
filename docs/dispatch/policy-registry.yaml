@@ -24,7 +24,7 @@ policies:
     id: LIFE-001
     path: core/runtime_pipeline.md
     activation:
-      commands: [scribe-notes, scribe-ytnotes]
+      commands: [scribe-notes]
   source_policy:
     id: SRC-001
     path: docs/procedures/sourcing.md
@@ -38,7 +38,7 @@ policies:
     id: ADAPT-001
     path: core/adaptive-focus.md
     activation:
-      commands: [scribe-notes, scribe-ytnotes]
+      commands: [scribe-notes]
   teaching_core:
     id: TEACH-001
     path: core/teaching_core.md
@@ -59,12 +59,12 @@ policies:
     id: FMT-001
     path: core/authoring_rules.md
     activation:
-      commands: [scribe-notes, scribe-ytnotes]
+      commands: [scribe-notes]
   metadata_properties:
     id: META-001
     path: docs/properties/properties-policy.md
     activation:
-      commands: [scribe-notes, scribe-ytnotes]
+      commands: [scribe-notes]
   experimental_lab:
     id: LAB-001
     path: docs/formats/experimental-lab.md
@@ -84,7 +84,7 @@ policies:
     id: REV-001
     path: docs/procedures/review.md
     activation:
-      commands: [scribe-notes, scribe-ytnotes, scribe-audit]
+      commands: [scribe-notes]
   vault_linking:
     id: LINK-001
     path: docs/procedures/revision-and-linking.md

@@ -1,6 +1,6 @@
 # Deep Learning Notes Format
 
-**When to load:** Load for `M1` comprehensive notes, `M2` source-ordered study notes, `M5` implementation guides, or `/scribe-ytnotes`.
+**When to load:** Load for `M1` comprehensive notes, `M2` source-ordered study notes, `M5` implementation guides, or `video_notes` transcript requests.
 
 ## Instructions
 
@@ -15,7 +15,7 @@ Open with a motivating scenario and a plain-language core idea before `## Learni
 Apply the matching modifier without loading extra format files:
 
 - **`source_ordered` (`M2` / `lecture_order`):** Preserve verified source sequence and section structure. Cite locators (`page`, `section`, `timestamp`) and separate source claims from permitted additions under [sourcing.md](../procedures/sourcing.md). Disclose inaccessible sections or missing prerequisites honestly.
-- **`video_transcript` (`/scribe-ytnotes`):** Emit one note per video (`one_note_per_video`), or one note per processed playlist video with previous/next links. Never play, watch, or capture video frames. Record `access_state` (`transcript_verified`, `transcript_partial`, or `metadata_only`). Anchor explanations to `[MM:SS]` links and mark unseen board diagrams as `[VISUAL CONTENT UNAVAILABLE IN TRANSCRIPT]`. Save permitted supplementary web rasters under `assets/scriptorium/<video-id>/`.
+- **`video_transcript` (`video_notes`):** Emit one note per video (`one_note_per_video`), or one note per processed playlist video with previous/next links. Never play, watch, or capture video frames. Record `access_state` (`transcript_verified`, `transcript_partial`, or `metadata_only`). Anchor explanations to `[MM:SS]` links and mark unseen board diagrams as `[VISUAL CONTENT UNAVAILABLE IN TRANSCRIPT]`. Save permitted supplementary web rasters under `assets/scriptorium/<video-id>/`.
 - **`implementation` (`M5`):** Pick the progression matching the build goal: Algorithm, Library/API, System, Application, Infrastructure, or Debugging. Default ML code to Python and include Rust only when explicitly requested. Never duplicate an `M5` guide into an identical companion lab.
 
 ## Examples

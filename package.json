@@ -1,7 +1,7 @@
 {
   "name": "scriptorium",
   "version": "2.1.0-rc.1",
-  "description": "Create, audit, and study Obsidian notes with six Scriptorium skills.",
+  "description": "Create and organize Obsidian learning notes with Scriptorium (/scribe-notes and /scribe-setfolder).",
   "type": "module",
   "license": "MIT",
   "engines": {

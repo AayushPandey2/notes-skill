@@ -1,6 +1,6 @@
 # Authoring and Formatting Rules
 
-**When to load:** Load for every note written or revised under `/scribe-notes` and `/scribe-ytnotes`.
+**When to load:** Load for every note written or revised under `/scribe-notes`.
 
 ## Instructions
 
@@ -10,17 +10,19 @@ Use one `# Title` heading per note. Use `H2` to `H4` in strict order without ski
 
 For long notes, add a clickable Table of Contents below `## Learning Objectives`. Check every `[[#Heading]]` anchor against final saved headings.
 
-### Prose, Spacing, and Hygiene
+### Visual Rhythm, Spacing, and Hygiene
 
-Keep each paragraph under six sentences and focused on one idea. Write active, direct textbook prose. Remove filler openers such as `"Notice how"` or `"Recall that"`.
+Keep explanatory paragraphs to 3–5 lines and under six sentences. Never place two heavy blocks (equations, tables, or callouts) back-to-back without a 1–2 sentence bridge. Remove filler openers such as `"Notice how"` or `"Recall that"`.
 
 Encode files in UTF-8 with LF line endings and one trailing newline. Place one blank line before and after headings, lists, equations, tables, code fences, and callouts. Quote every interior blank line inside callouts with `>`.
 
 Do not nest callouts three levels deep. Replace nested hint-and-answer boxes with flat `### Concept Checkpoint` sections.
 
-### Unified Collapsibles, Error Blocks, and Tables
+### Unified Callouts, Error Blocks, and Tables
 
 Keep intuition, core results, and declared learning-objective proofs visible. Place optional derivations over 10 lines, secondary proofs, and deep internals inside `> [!example]- Deep Dive: <Title>`.
+
+Use the callout hierarchy consistently. Reserve `[!info]` for definitions, `[!warning]` for traps, `[!example]- Deep Dive:` for optional depth, `[!hint]-` for nudges, and `[!success]-` for solutions.
 
 Present inline misconceptions in one 4-part structure:
 
@@ -35,11 +37,9 @@ Limit prose or mixed tables to three columns (`<= 3`). Limit compact number or s
 
 Use backticks only for code identifiers, commands, paths, and literal values. Use `$...$` for math variables and numbers. Escape parentheses in external URLs as `%28` and `%29`.
 
-State the verified runtime toolchain once in Scope. Never stamp runtime badges on every code block.
+State the verified runtime toolchain once in Scope. If the learner requests a reflection footer, add a plain Markdown closing section. Include key takeaways, one open question, and verified links.
 
-If the learner requests a reflection footer, add a plain Markdown section at the end. Include key takeaways, one open question, and verified links to existing notes.
-
-Report rendering checks honestly across static syntax, Markdown structure, math balance, and live Obsidian viewing. Do not claim live Obsidian or mobile rendering without inspecting it.
+Report rendering checks honestly across static syntax, Markdown structure, math balance, and live Obsidian viewing.
 
 ## Examples
 

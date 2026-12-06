@@ -1,6 +1,6 @@
 # Companion Experimental Lab Format
 
-**When to load:** Load only when `experimental-lab` is eligible and included in the bundle plan. Omit labs automatically for conceptual humanities, `M3`, `M4`, `M6`, `M7`, `/scribe-ytnotes`, single-file requests, and `M5` guides. Omit labs under strict sources without practical tasks.
+**When to load:** Load only when `experimental-lab` is eligible and included in the bundle plan. Omit labs automatically for conceptual humanities, `M3`, `M4`, `M6`, `M7`, `video_notes`, single-file requests, and `M5` guides. Omit labs under strict sources without practical tasks.
 
 ## Instructions
 

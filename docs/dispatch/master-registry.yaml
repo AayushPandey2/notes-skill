@@ -1,7 +1,6 @@
 # Declarative routing aid. Instructions only; not an executable resolver.
 registry_version: 3
-public_commands: [scribe-notes, scribe-ytnotes, scribe-doubt, scribe-quiz, scribe-audit, scribe-setfolder]
-video_intent_aliases: [scribe-ytnotes]
+public_commands: [scribe-notes, scribe-setfolder]
 
 masters:
   M1: {intent: comprehensive_learning, path: docs/formats/deep.md, modifier: none}

@@ -6,6 +6,12 @@
 
 Classify each topic or subtopic by the skill the learner must perform, not by broad labels. Combine archetypes when a single chapter spans mixed subtopics.
 
+### Multi-Regime and Side-by-Side Rules
+
+Include one worked example for each distinct regime (such as positive vs. negative, convergent vs. divergent, or best vs. worst case) instead of repeating one easy case.
+
+When teaching code alongside formulas, map math terms directly to lines of code. When upgrading a naive method, compare the baseline and upgraded method on the same concrete input.
+
 ### Four Skill-Driven Archetypes
 
 1. **Math:** Build a method-selection matrix unlocked only after teaching each constituent method. Progress through direct, varied, disguised, and mixed worked tiers. Teach valid shortcuts paired with explicit failure bounds. Keep derivations, quantifiers, hypotheses, and counterexamples visible when proof is an objective. Verify answers with independent checks.
@@ -19,13 +25,13 @@ Classify each topic or subtopic by the skill the learner must perform, not by br
 
 ### Companion Lab Eligibility and Overlays
 
-Include [experimental-lab.md](../docs/formats/experimental-lab.md) only when the topic has genuine practical objectives (coding, calculation workshops, proof construction, circuits, simulations, or experiments). Automatically omit labs on conceptual humanities topics and keep analytical exercises in [mastery-pack.md](../docs/formats/mastery-pack.md).
+Include [experimental-lab.md](../docs/formats/experimental-lab.md) only when the topic has genuine practical objectives (coding, calculation workshops, proof construction, circuits, simulations, or experiments). Omit labs automatically on conceptual humanities topics and keep analytical exercises in [mastery-pack.md](../docs/formats/mastery-pack.md).
 
 Load [ece-circuits.md](../docs/overlays/ece-circuits.md) for circuits or electronics. Load [safety.md](../docs/overlays/safety.md) for cybersecurity, chemistry, biology, or physical apparatus topics.
 
 ## Examples
 
-### Archetype Routing Table
+### Archetype Routing and Side-by-Side Mapping
 
 | Topic | Archetype | Lab Eligible | Overlay |
 |---|---|---|---|
@@ -34,10 +40,7 @@ Load [ece-circuits.md](../docs/overlays/ece-circuits.md) for circuits or electro
 | Op-amp amplifier | Science / Empirical | Yes (circuit lab) | [ece-circuits.md](../docs/overlays/ece-circuits.md) |
 | Constitutional law | Humanities / Conceptual | No (omit lab) | None |
 
-### CS Syntax-First Template
-
-```c
-// General template: type *pointer_name = &target_variable;
-int count = 5;
-int *ptr = &count;  // ptr holds the address of count
+```python
+# Equation: z = w^T x + b  ->  Code maps each term explicitly
+z = sum(wi * xi for wi, xi in zip(w, x)) + b  # dot product plus bias b
 ```

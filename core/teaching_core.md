@@ -1,66 +1,54 @@
 # Teaching Core and Theory Quality
 
-**When to load:** Load for substantive learning notes (`M1`, `M2`, `M4`, `M5`, `M7`, and video notes). Skip for compact `M3` cheat sheets unless deep theory is requested.
+**When to load:** Load for substantive notes (`M1`, `M2`, `M4`, `M5`, `M7`, and video notes). Skip for compact `M3` sheets unless deep theory is requested.
 
 ## Instructions
 
-### Self-Contained Scope and Prerequisites
+### Depth-Preservation Guard
 
-Make every main theory note self-contained for its declared baseline. Never hide essential concepts, syntax, or prerequisites inside companion labs, cheat sheets, or collapsed folds.
+Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section worked depth. Never compress late sections into thin bullet summaries.
 
-Apply this three-tier prerequisite policy:
+### Whiteboard-Mentor Voice and Story-Arc Flow
 
-| Tier | Rule |
-|---|---|
-| **Essential** | Teach visibly with intuition and a small example before use |
-| **Supporting** | Give a brief inline bridge or `> [!note]- Prerequisite` block |
-| **Extended** | Link to another note or omit from the main flow |
+Explain what each equation or code block computes in plain English before displaying it. Ban expert shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`.
 
-Never bypass an untaught rule with `"Recall that..."`.
+Introduce one new abstraction per subsection. End every major `##` section with one bridge sentence or question motivating the next section.
 
-### Progressive Explanation and Maturity
+### Five Zero-Tab Self-Containment Anchors
 
-Introduce the concept before naming the technical term. Teach simpler baselines before upgrades, showing the exact failure that motivates the upgrade.
+Make every main note self-contained so learners never jump to another file to follow core reasoning:
 
-Develop core ideas to the target level on the 0–5 maturity scale:
+1. **Quick Refresh:** Add an inline 4-line prerequisite bridge before first use. Teach `Essential` items visibly, `Supporting` items inline or in `> [!note]-`, and link `Extended` items.
+2. **Three-Tier Worked Ladder:** Progress from a minimal toy case to a realistic case, then a twisted or edge case.
+3. **How to Spot It:** Add a 3-column Recognition Matrix (`Pattern | Method | Watch-Out`) after teaching the methods.
+4. **When This Breaks:** Give a concrete counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`).
+5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card covering key rules, cues, and traps. Never introduce new terms here.
 
-1. **Recognition (`1`):** Names and situates the idea.
-2. **Explanation (`2`):** Gives definition, plain meaning, example, and boundary.
-3. **Mechanism (`3`):** Explains how and why each step changes state.
-4. **Analytical (`4`):** States invariants, assumptions, ideal-to-real limits, and failures.
-5. **Transfer (`5`):** Applies to unseen cases and diagnoses failures in reverse.
+### Pause and Predict Plus Expert Anchors
 
-When teaching an idealized model, state the ideal assumptions, relax them explicitly, and note the added complexity. Distinguish definitions, theorems, empirical laws, approximations, conventions, and interpretations cleanly.
+Place one brief *Pause and Predict* check (visible prompt plus collapsed `> [!hint]-` and `> [!success]-`) after each major turning point.
 
-### Active Recall and Mental Model Closing
-
-Place `### Concept Checkpoint` prompts right after major turning points. Pair each visible prompt with separate `> [!hint]- Hint` and `> [!success]- Solution` callouts.
-
-Include brief recognition cues (`If you see X -> use Y`) to support spaced and interleaved recall. End substantive notes with a concise `## Mental Model` section built as a workflow diagram or compact table. Never introduce new concepts in the closing summary.
+Include one real-system mapping showing concrete objects, operations, and model limits. Add a 2-sentence *Practitioner Heuristic* for each major topic.
 
 ## Examples
 
-### Distributed Checkpoint
+### Golden Excerpt (Target Rhythm)
 
-```markdown
-### Concept Checkpoint — Threshold Boundary
+````markdown
+Suppose a delivery router must pick the shortest stop order across five cities without testing all 120 routes. Dynamic programming stores the shortest path to each visited subset so we never solve the same subproblem twice.
 
-Predict the perceptron output when $\mathbf{w}^\top \mathbf{x} + b = 0$ under the convention $\hat{y} = \operatorname{sgn}(z)$ with update on $y_i z \le 0$.
+Think of this cache like writing mile markers on a paper map instead of driving back to the depot to re-measure every road. This analogy breaks down when edge weights change dynamically mid-trip, because cached subpaths turn stale.
 
-> [!hint]- Hint
-> Check whether zero triggers the update condition.
+Before updating the table, we compute the lowest cost to reach city `j` after visiting set `S` by testing every valid previous stop `i`:
 
-> [!success]- Solution
-> At $z = 0$, the condition $y_i z \le 0$ holds for any $y_i$, so the rule triggers a weight update.
-```
+$$
+\begin{aligned}
+\text{dp}[S][j] &= \min_{i \in S,\; i \neq j} \bigl(\text{dp}[S \setminus \{j\}][i] + w(i, j)\bigr)
+\end{aligned}
+$$
 
-### Compact Mental Model Table
+Trace three cities with $w(0,1)=2$, $w(1,2)=3$, and $w(0,2)=10$. First set $\text{dp}[\{0,1\}][1] = 2$. Next test $i=1$ to set $\text{dp}[\{0,1,2\}][2] = 2 + 3 = 5$.
 
-```markdown
-## Mental Model
-
-| Question | Decision Rule | Key Boundary |
-|---|---|---|
-| Binary probability | Logistic regression | Assumes log-odds linearity |
-| Hard class margin | Linear SVM | Sensitive to margin outliers |
-```
+> [!example]- Deep Dive: Why Optimal Substructure Holds Here
+> Any shortest prefix path inside `S` must stay optimal for `S \ {j}`, because replacing a longer prefix strictly lowers total tour cost while keeping the final edge `w(i, j)` fixed.
+````
