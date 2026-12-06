@@ -18,7 +18,7 @@ Match math depth to the learning objective without forcing equations onto concep
 
 Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small example, and operator meanings first.
 
-Define every symbol, unit, sign convention, and domain constraint before first use. Cross-check every symbol used anywhere in the note and give each symbol its own row in `## Notation Reference`.
+Define every symbol, unit, sign convention, and domain constraint before first use. Never preview derived symbols or equations inside early intuition blocks or prerequisites before defining them. Extract every symbol from all equations, tables, and exercises into `## Notation Reference` without overloading letters.
 
 Derive composite shortcuts from basic laws before using them. Show every non-trivial rearrangement, log or exponent identity, sign cancellation, and calculus step as explicit vertical `aligned` lines. Show a 2-to-3-line derivation for every numerical-stability identity used in code. Never jump from setup straight to the final expression, and keep objective proofs visible.
 
@@ -34,7 +34,7 @@ Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x 
 
 ### Consistency, Coverage, and Verification
 
-Lock every named sign or coordinate convention to match the exact formulas used. If a competing textbook convention is common, add one 2-line contrast warning.
+Lock every named sign, coordinate, or counting convention across prose, tables, code, and companions. Never mix payload-only comparisons with container-access probes inside one table or across sibling files. If a competing textbook convention is common, add one 2-line contrast warning.
 
 Keep full precision during intermediate steps. Round final displayed numbers to match the significant figures of displayed constants, or state that full-precision constants were used internally. Mark rounded displays with `\approx`.
 

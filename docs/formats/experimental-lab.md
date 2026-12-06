@@ -1,32 +1,31 @@
 # Companion Experimental Lab Format
 
-**When to load:** Load only when `experimental-lab` is eligible and included in the bundle plan. Omit labs automatically for conceptual humanities, `M3`, `M4`, `M6`, `M7`, `video_notes`, single-file requests, and `M5` guides. Omit labs under strict sources without practical tasks.
+**When to load:** Load only when `experimental-lab` is eligible and included in the bundle plan. Omit labs automatically for conceptual humanities, history, philosophy, `M3`, `M4`, `M6`, `M7`, `video_notes`, single-file requests, and `M5` guides.
 
 ## Instructions
 
-Create `<Topic> - Experimental Lab.md` alongside the main theory note. Link reciprocally to existing companions only. Follow [visuals.md](../../core/visuals.md) and [math_gates.md](../../core/math_gates.md).
+Generate `<Topic> - Experimental Lab.md` **only** when the topic requires practical coding, numerical solving, simulation, circuit or physical modeling, or proof construction. Emit zero links to omitted labs. Follow [visuals.md](../../core/visuals.md) and [math_gates.md](../../core/math_gates.md).
 
-### Discipline-Adaptive Lab Design
+### Required High-Value Lab Structure
 
-Match activities to practical objectives: coding walkthroughs, numerical workshops, proof workshops, circuit calculations, simulations, or defensive policy checks. Explain shared inputs and notation once in a short setup block, then focus tracks on what changes.
+Include these six sections in order when a lab is eligible:
 
-Restrict every construct, API, and operator to syntax taught visibly in the parent note or earlier in the lab. Explain every function's assumptions and input guards explicitly. Whenever instructing learners to run a script, include a complete runnable `main` or `if __name__ == "__main__":` driver.
+1. **Setup and Prerequisite Lock:** State exact language, tool versions, and dependencies. Restrict every construct and API to syntax taught visibly earlier.
+2. **Predict-Before-Run Hypothesis:** Ask the learner to predict the behavior or output before running the experiment.
+3. **Complete Runnable Implementation:** Explain every function's assumptions and input guards. Include input validation, float or edge guards, a `main` driver, and verified `stdout`.
+4. **Controlled Parameter or Ablation Table:** Vary one parameter or condition at a time while holding others fixed. Record exact numerical changes in a compact table.
+5. **Break It on Purpose:** Show one realistic buggy variant and its wrong output. Explain the root cause and show the fixed code.
+6. **What the Output Shows and Challenges:** Interpret domain meaning after each run. Close with 2 to 3 learner modification challenges, each with collapsed `> [!hint]-` and `> [!success]-` folds.
 
-Never end a lab with raw printed numbers alone. Add a `### What the Output Shows` domain-interpretation section after each run, plus 2 to 3 learner modification prompts with collapsed `> [!success]- Answer` blocks.
+### Language Policy and Integrity
 
-### Language Policy and Opt-In Rust
+Default ML labs to **Python**. Include **Rust** only when requested explicitly, teaching ownership, `&[f64]` slices, casts, and `Result`/`Option`.
 
-Default ML labs to **Python**. Include **Rust** only when requested explicitly. When Rust is requested, teach ownership, `&[f64]` slices, casts, and `Result`/`Option`. Verify crate APIs or mark `[UNVERIFIED]`, and compare conventions if paired with Python.
-
-### Experiment Integrity and Verification
-
-State in plain prose whether data are supplied, published, synthetic, or derived. State whether outputs are observed runs or predictions. Never emit internal `Origin:`, `Method:`, `Verification:`, or `/tmp` tags inside the saved note.
-
-Run standalone code in `/tmp` when a safe runtime exists and report exact outputs only in chat. Otherwise mark unexecuted code `Static review only; not executed.`. Never fabricate readings or test outputs.
+State in plain prose whether data are supplied, published, synthetic, or derived. Never emit `Origin:`, `Method:`, `Verification:`, or `/tmp` tags inside the saved note. Execute standalone code in `/tmp` when safe runtimes exist and report exact outputs only in chat; otherwise label code `Static review only; not executed.`.
 
 ## Examples
 
-### Lab Function, Interpretation, and Modification Prompt
+### Lab Debugging, Interpretation, and Challenge
 
 ````markdown
 # Moving Average Filter — Experimental Lab
@@ -34,7 +33,9 @@ Run standalone code in `/tmp` when a safe runtime exists and report exact output
 > [!info] Companion Navigation
 > Parent: [[Moving Average Filter]] | Mastery: [[Moving Average Filter - Cheatsheet & Interview Q&A]]
 
-**Scope:** Synthetic sensor signal; `moving_average` requires a non-empty list and positive window size `k`.
+**Setup:** Python 3.12 (`moving_average` requires a non-empty float list and integer `1 <= k <= len(values)`).
+
+**Predict First:** Will increasing `k` widen or shrink the output list for `[2.0, 4.0, 6.0, 8.0]`?
 
 ```python
 def moving_average(values, k):
@@ -46,12 +47,17 @@ if __name__ == "__main__":
     print(moving_average([2.0, 4.0, 6.0, 8.0], 2))
 ```
 
+Expected `stdout`: `[3.0, 5.0, 7.0]`.
+
 ### What the Output Shows
 
-The output `[3.0, 5.0, 7.0]` smooths adjacent pairs and shortens the series from 4 samples to 3.
+Averaging adjacent pairs smooths step jumps and shortens the 4-sample input to 3 windows.
 
-**Try Modifying:** What happens when `k` equals `len(values)`?
+**Challenge 1:** What does `moving_average([2.0, 4.0, 6.0, 8.0], 4)` return?
+
+> [!hint]- Hint
+> Count how many windows fit when `k` equals `len(values)`.
 
 > [!success]- Answer
-> The function returns one value equal to the overall signal mean, `[5.0]`.
+> It returns `[5.0]`, a single value equal to the signal mean.
 ````

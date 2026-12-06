@@ -13,12 +13,12 @@ Open with a motivating scenario and plain-language core idea before `## Learning
 1. **Prerequisites and Quick Refresh:** Teach every math, probability, derivative, log rule, and domain primitive used later.
 2. **The Problem — Why the Baseline Fails:** Dedicate a full section (never one sentence) with numbers and a visual showing the naive failure.
 3. **Early Big-Picture Mental Model:** Place the plain-English analogy and where it breaks before formal equations—never only at the bottom.
-4. **Core Mechanism, Geometry, and Toy Example:** Teach the forward model and visual, then run a tiny concrete example before calculus or optimization.
+4. **Core Mechanism, Geometry, and Toy Example:** Teach the forward model and visual. Evaluate each core formula on tiny numbers before calculus or optimization.
 5. **Base Optimization or Learning Mechanism:** Explain the unmodified base algorithm in plain English before differentiating or writing updates. Trace one base step.
 6. **Failure Mode to Upgrade:** Show where the base method fails first. Introduce upgrades (regularization, scaling, stabilization) as the fix, then trace a multi-sample example.
 7. **Evaluation, Calibration, and Practical Use:** Cover domain metrics, preprocessing formulas, hyperparameter or convergence behavior, and decision rules.
 8. **Complete Runnable Implementation:** Keep all code in one section with syntax notes, validation, edge checks, expected `stdout`, and a 5-to-8-line standard-library equivalent.
-9. **Comparisons, Practice, and Recall:** Close with comparisons, failure modes, `## Practice Exercises` (5 to 8 problems with `> [!success]- Answer`), 2-Minute Cheat Card, `## Notation Reference`, and `## References`.
+9. **Comparisons, Practice, and Recall:** Close with comparisons, failure modes, and `## Practice Exercises`. Map every Learning Objective 1-to-1 across 5 to 8 problems with `> [!success]- Answer`, then add the Cheat Card, `## Notation Reference`, and `## References`.
 
 ### Input Modifiers
 

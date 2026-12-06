@@ -16,7 +16,7 @@ When an objective includes implementation, place all code in one dedicated imple
 
 Put every test or edge case mentioned in prose inside `if __name__ == "__main__"`. Place the verified `stdout` block immediately below every runnable script so learners confirm local runs. When teaching a scratch implementation, include a 5-to-8-line standard-library equivalent with a preprocessing pipeline when relevant.
 
-Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Align docstrings with float ranges (`[0.0, 1.0]` vs. `(0, 1)`), and test extreme inputs in `/tmp`.
+Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Apply cycle and boundary guards to every algorithm phase (never guard search without guarding follow-up mutations). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Document exact parameter float or domain bounds inside function docstrings, and test extreme inputs in `/tmp`.
 
 ### Four Skill-Driven Archetypes
 

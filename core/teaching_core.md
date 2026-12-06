@@ -12,7 +12,7 @@ If an objective asks to *"distinguish"* or *"compare"* items, include a table co
 
 ### Whiteboard-Mentor Voice and Story-Arc Flow
 
-Explain what each equation or code block computes in plain English before displaying it. Define every term, symbol, and rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
+Explain what each equation or code block computes in plain English before displaying it. Define every term, symbol, and rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. Match every `> [!example]- Deep Dive:` title to the exact principle proved inside its body. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
 
 Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`. Introduce one new abstraction per subsection. End each `##` section with one bridge sentence motivating the next section.
 

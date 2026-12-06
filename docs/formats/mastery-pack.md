@@ -4,23 +4,36 @@
 
 ## Instructions
 
-Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions (`[[<Topic>]]` and `[[<Topic> - Experimental Lab]]` if emitted). Keep definitions and symbols identical to the parent note. Never duplicate long prose explanations or introduce untaught syntax.
+Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions. Keep definitions and symbols identical to the parent note. Never duplicate worked examples from the main chapter or lab. Never introduce untaught syntax.
 
 Include three focused sections:
 
-1. **Reference Sheet:** Organize compact tables (`<= 3` columns for prose/mixed, `<= 5` columns for compact symbols) by learner task or domain law. Add short recognition cues (`If asked X -> use Y`) and high-yield traps.
-2. **Tiered Interview and Viva Q&A:** Map questions to essential objectives and domain families without fixed question quotas. Omit empty difficulty tiers and compute heading ranges from actual IDs. Place every answer inside a collapsed `> [!success]- Answer` fold with every interior line quoted by `>`.
-3. **Applied Practice Problems:** Include at least two distinct, non-duplicated applied problems per covered chapter under `### Problem <k>: <Title>`. Never repeat a worked example already solved in a chapter or lab. Put complete model answers inside `> [!success]- Solution` with givens, units, full traces, proofs, and independent checks.
+1. **Reference Sheet:** Build compact tables (`<= 3` columns for prose, `<= 5` columns for compact symbols) by learner task or domain law. Add short recognition cues (`If asked X -> use Y`) and high-yield traps.
+2. **Minimum 15 Adaptive Q&A and Applied Items:** Write **at least 15 distinct questions** split across theory and practice. Match the theory-to-practice ratio to the subject. Use ~30% theory / 70% practice for Math or CS, ~50/50 for Physics or ECE, and ~70/30 for Humanities. Include at least two distinct applied problems per covered chapter. Omit empty difficulty tiers and compute ranges from actual IDs.
+3. **Full Exam-Style Model Answers:** Put every answer inside a collapsed `> [!success]- Answer` fold with every interior line prefixed by `>`. Match depth to question type:
+   - *Numerical / Math:* Givens -> Formula & conditions -> Vertical `aligned` steps -> `\boxed{...}` final value with units -> Sanity check.
+   - *Code / CS:* Approach -> Complete runnable code -> Execution trace & `stdout` -> Complexity & edge cases.
+   - *Theory / Humanities:* Clear thesis -> Causal mechanism or primary evidence -> Concrete example or counterexample -> Scope limit or objection.
 
 ## Examples
 
-### Collapsed Interview Q&A Item
+### Collapsed Exam-Style Answer
 
 ```markdown
-**Q1. Why does the array maximum loop start `best = a[0]` instead of `0`?**
+**Q1. Find every real $k$ so $x^2 - kx + 9 = 0$ has one distinct real root.**
 
 > [!success]- Answer
-> Initializing `best = 0` fails when every array element is negative, because `0` stays larger than all elements and returns a value absent from the input.
+> **Givens:** Quadratic $x^2 - kx + 9 = 0$ with $a = 1$, $b = -k$, and $c = 9$.
 >
-> Initializing `best = a[0]` establishes the invariant that `best` equals the maximum of the scanned prefix `a[0..i]`.
+> **Formula:** One repeated real root occurs when discriminant $\Delta = b^2 - 4ac = 0$.
+>
+> $$
+> \begin{aligned}
+> (-k)^2 - 4(1)(9) &= 0 \\
+> k^2 &= 36 \\
+> \boxed{k = \pm 6}
+> \end{aligned}
+> $$
+>
+> **Check:** Substituting $k = 6$ gives $(x - 3)^2 = 0$, and $k = -6$ gives $(x + 3)^2 = 0$.
 ```
