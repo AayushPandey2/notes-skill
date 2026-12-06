@@ -16,7 +16,7 @@ When an objective includes implementation, place all code in one dedicated imple
 
 Put every test or edge case mentioned in prose inside `if __name__ == "__main__"`. Place the verified `stdout` block immediately below every runnable script so learners confirm local runs. When teaching a scratch implementation, include a 5-to-8-line standard-library equivalent with a preprocessing pipeline when relevant.
 
-Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Apply cycle and boundary guards to every algorithm phase (never guard search without guarding follow-up mutations). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Document exact parameter float or domain bounds inside function docstrings, and test extreme inputs in `/tmp`.
+Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Enforce every docstring type, `isfinite`, and domain guard in all helper functions, not only the entry point. Apply cycle and boundary guards to every algorithm phase (never guard search without guarding follow-up mutations). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Verify physical output invariants (such as non-negative magnitudes via `abs`) and step-size stability bounds in iterative solvers. Document exact parameter float or domain bounds inside function docstrings, and test extreme inputs in `/tmp`.
 
 ### Four Skill-Driven Archetypes
 
@@ -27,7 +27,7 @@ Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueE
    - `9–12`: problem recognition, method selection, trade-offs, edge-case guards.
    - `13–15`: graded practice, cross-document consistency, full operations with language-semantic isolation.
 3. **Science / Empirical / Theory:** Start with the phenomenon and plain intuition. State the formal model with SI units, reference frames, and sign conventions. Derive relations from basic laws, state regime limits, name controls, and report `SD`, `SE`, or `CI` uncertainty honestly.
-4. **Humanities / Historical / Conceptual:** Enforce strict **Non-STEM Isolation**. Never inject STEM equations, code, or ML templates unless the topic uses quantitative methods. Teach chronology, primary vs. secondary provenance, competing interpretations, and valid vs. sound arguments.
+4. **Humanities / Historical / Conceptual:** Enforce strict **Non-STEM Isolation**. Never inject STEM equations, code, or ML templates unless the topic uses quantitative methods. Teach chronology, primary vs. secondary provenance, competing interpretations, and valid vs. sound arguments. Verify biographical dates and roles against chapter chronology. Label invented practice cases `"Hypothetical Scenario"`—never fabricate surviving archival sources.
 
 ### Companion Lab Eligibility and Overlays
 

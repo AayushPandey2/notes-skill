@@ -31,7 +31,7 @@ Present inline misconceptions in one 4-part structure:
 3. **Why it fails:** Give a concrete counterexample.
 4. **Corrected version:** Show the valid rule or code.
 
-Limit prose or mixed tables to three columns (`<= 3`). Limit compact number or symbol tables to five columns (`<= 5`). Keep cells short so mobile panes do not clip columns.
+Limit all comparison, summary, and prose-plus-formula tables to three columns (`<= 3`). Reserve five columns (`<= 5`) strictly for pure numeric traces or ablation logs. Keep cells short so mobile panes do not clip columns.
 
 ### Typography, Internal Hygiene, and Rendering Honesty
 

@@ -4,7 +4,7 @@
 
 ## Instructions
 
-Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions. Keep definitions and symbols identical to the parent note. Never duplicate worked examples from the main chapter or lab. Never introduce untaught syntax.
+Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions. Keep definitions, model families, and symbols inside parent-chapter scope. Never test untaught architectures unless the parent chapter teaches them first. Explain any secondary deferred term in one sentence inline. Use fresh inputs, cases, and scenarios in every problem. Never copy worked examples or end-of-chapter exercise theses from the chapter or lab. Never introduce untaught syntax.
 
 Include three focused sections:
 

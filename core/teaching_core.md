@@ -12,7 +12,7 @@ If an objective asks to *"distinguish"* or *"compare"* items, include a table co
 
 ### Whiteboard-Mentor Voice and Story-Arc Flow
 
-Explain what each equation or code block computes in plain English before displaying it. Define every term, symbol, and rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. Match every `> [!example]- Deep Dive:` title to the exact principle proved inside its body. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
+Explain what each equation or code block computes in plain English before displaying it. Expand every acronym and define every term, signal, symbol, and numeral-base rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. Match every `> [!example]- Deep Dive:` title to the exact principle proved inside its body. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
 
 Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`. Introduce one new abstraction per subsection. End each `##` section with one bridge sentence motivating the next section.
 
@@ -24,7 +24,7 @@ Keep essential practice, worked examples, and core code inside the main `deep` n
 2. **Three-Tier Worked Ladder:** Progress from a minimal toy case to a realistic case, then an edge case.
 3. **How to Spot It:** Add a 3-column Recognition Matrix (`Pattern | Method | Watch-Out`) using only taught terms.
 4. **When This Breaks:** Give a counterexample and a 3-column table (`Wrong Belief | Why It Fails | Exact Truth`) without untaught objects or methods.
-5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card. Never introduce new terms here or in summary tables.
+5. **2-Minute Spaced-Recall Cheat Card:** End substantive notes with a compact recall card. Never introduce untaught terms in Cheat Cards or summary tables. Teach every table property and scope-limit heuristic in main prose first. Define any regime-limit term inline when deferred to later chapters.
 
 ### Pause and Predict Plus Expert Anchors
 

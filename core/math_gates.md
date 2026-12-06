@@ -16,9 +16,9 @@ Match math depth to the learning objective without forcing equations onto concep
 | `Derivation and mechanism` | Justified intermediate steps, assumptions, and limits |
 | `Formal reasoning` | Definitions, quantifiers, proofs, and counterexamples |
 
-Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small example, and operator meanings first.
+Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small example, and operator meanings first. Never stack more than two consecutive display equations without an intervening numerical check.
 
-Define every symbol, unit, sign convention, and domain constraint before first use. Never preview derived symbols or equations inside early intuition blocks or prerequisites before defining them. Extract every symbol from all equations, tables, and exercises into `## Notation Reference` without overloading letters.
+Define every symbol, unit, sign convention, and domain constraint before first use. Never preview derived symbols or equations inside early intuition blocks or prerequisites before defining them. Extract every symbol—including subscripted widths and derived constants—from all equations, prose, tables, and exercises into `## Notation Reference` without overloading letters.
 
 Derive composite shortcuts from basic laws before using them. Show every non-trivial rearrangement, log or exponent identity, sign cancellation, and calculus step as explicit vertical `aligned` lines. Show a 2-to-3-line derivation for every numerical-stability identity used in code. Never jump from setup straight to the final expression, and keep objective proofs visible.
 
@@ -26,7 +26,7 @@ Derive composite shortcuts from basic laws before using them. Show every non-tri
 
 Put opening and closing `$$` delimiters on separate lines. Place strictly **one equation** inside each `$$ ... $$` block, or one step per `\\` row inside `aligned`. Never pack two formulas on one line separated by `,`, `;`, or `\qquad`.
 
-Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap the final derived equation in `\boxed{...}`.
+Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap only the final RHS result in `\boxed{...}`. Keep `=`, `\approx`, and inequality operators outside the box.
 
 Keep each `aligned` row under 50 rendered characters in prose and under 42 characters inside callouts. Place at most two small matrices on one row. Use `\frac` instead of `\tfrac` inside display blocks.
 
@@ -34,15 +34,15 @@ Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x 
 
 ### Consistency, Coverage, and Verification
 
-Lock every named sign, coordinate, or counting convention across prose, tables, code, and companions. Never mix payload-only comparisons with container-access probes inside one table or across sibling files. If a competing textbook convention is common, add one 2-line contrast warning.
+Lock every named sign, coordinate, or counting convention across prose, tables, code, and companions. Never mix payload-only comparisons with container-access probes inside one table or across sibling files. In sign arguments and contradiction proofs, verify paired directional labels independently. Confirm that vector orientation and qualitative polarity agree under the assumed hypothesis. If a competing textbook convention is common, add one 2-line contrast warning.
 
-Keep full precision during intermediate steps. Round final displayed numbers to match the significant figures of displayed constants, or state that full-precision constants were used internally. Mark rounded displays with `\approx`.
+Keep full intermediate precision and mark rounded displays with `\approx`. Match final significant figures to displayed constants or state internal precision. State the exact baseline for relative gains or losses rather than absolute efficiency fractions.
 
-Check asymptotic terms (*linear*, *quadratic*, *logarithmic*, *exponential*) mathematically before writing them. Verify exact objective scaling (such as summed versus averaged loss) before stating any library parameter equivalence.
+Verify every asymptotic term (*linear*, *quadratic*, *exponential*) and $O(\cdot)$ scaling claim mathematically across scales. Distinguish constant-factor widening from slower asymptotic decay. Check integrand limits before calling any finite-interval integral improper or conditional. Verify exact objective scaling (such as summed versus averaged loss) before stating any library parameter equivalence.
 
 When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example.
 
-If Python or a safe runtime is available, verify every calculation, summation bound, edge case, and ratio in `/tmp`. Otherwise note static review only in chat.
+If Python runs safely, verify every prose number, callout answer, bound, and intermediate derivation step at asymmetric inputs. Test differential sensitivity formulas with small perturbations (`<= 5%`), or contrast them with exact finite differences. Otherwise note static review only in chat.
 
 ## Examples
 
