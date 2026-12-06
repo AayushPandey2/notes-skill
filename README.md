@@ -947,10 +947,11 @@ flowchart TB
 | <img src="https://api.iconify.design/lucide/route.svg?color=%2360A5FA" width="18" alt=""/> [`router.md`](router.md) | Learning intent resolution |
 | <img src="https://api.iconify.design/lucide/brain.svg?color=%23A78BFA" width="18" alt=""/> [`core/`](core/) | Educational intelligence and quality contracts |
 | <img src="https://api.iconify.design/lucide/terminal.svg?color=%2334D399" width="18" alt=""/> [`skills/`](skills/) | Independent public command entrypoints |
-| <img src="https://api.iconify.design/lucide/library-big.svg?color=%23FBBF24" width="18" alt=""/> [`docs/blueprints/`](docs/blueprints/) | Subject, format and preset intelligence |
+| <img src="https://api.iconify.design/lucide/library-big.svg?color=%23FBBF24" width="18" alt=""/> [`docs/formats/`](docs/formats/) | Modular learning format specifications |
 | <img src="https://api.iconify.design/lucide/git-branch.svg?color=%2360A5FA" width="18" alt=""/> [`docs/dispatch/`](docs/dispatch/) | Routing registries and policy ownership |
-| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%2334D399" width="18" alt=""/> [`docs/procedures/`](docs/procedures/) | Authoring, verification and safety policies |
+| <img src="https://api.iconify.design/lucide/shield-check.svg?color=%2334D399" width="18" alt=""/> [`docs/procedures/`](docs/procedures/) | Sourcing, review, destination, and linking policies |
 | <img src="https://api.iconify.design/lucide/tags.svg?color=%23A78BFA" width="18" alt=""/> [`docs/properties/`](docs/properties/) | Obsidian metadata and taxonomy |
+| <img src="https://api.iconify.design/lucide/ban.svg?color=%23F87171" width="18" alt=""/> [`config/deny-rules.json`](config/deny-rules.json) | Deterministic visual and plugin bans |
 | <img src="https://api.iconify.design/lucide/package.svg?color=%23F59E0B" width="18" alt=""/> [`scripts/`](scripts/) | Installation and distribution |
 | <img src="https://api.iconify.design/lucide/server.svg?color=%2394A3B8" width="18" alt=""/> [`host_infrastructure/`](host_infrastructure/) | Optional host capabilities |
 
@@ -1064,9 +1065,9 @@ flowchart TD
 
 - [Skill specification](SKILL.md)
 - [Documentation index](docs/README.md)
-- [System overview](docs/design/system-overview.md)
 - [Runtime pipeline](core/runtime_pipeline.md)
 - [Teaching core](core/teaching_core.md)
+- [Adaptive focus](core/adaptive-focus.md)
 
 </td>
 <td width="50%" valign="top">
@@ -1075,9 +1076,9 @@ flowchart TD
 
 - [Authoring rules](core/authoring_rules.md)
 - [Mathematical gates](core/math_gates.md)
-- [Theory quality contract](core/theory_quality_contract.md)
-- [Visual guidance](docs/procedures/authoring/representations.md)
-- [Editorial audit](docs/specs/theory-editorial-audit.md)
+- [Visuals policy](core/visuals.md)
+- [Review and audit contract](docs/procedures/review.md)
+- [Deny rules](config/deny-rules.json)
 
 </td>
 </tr>
@@ -1086,10 +1087,10 @@ flowchart TD
 
 ### <img src="https://api.iconify.design/lucide/layers.svg?color=%2360A5FA" width="22" alt=""/> Learning Intelligence
 
-- [Subject blueprints](docs/blueprints/subjects/)
-- [Learning formats](docs/blueprints/formats/)
-- [Specialized presets](docs/blueprints/presets/)
-- [Authoring procedures](docs/procedures/authoring/)
+- [Learning formats](docs/formats/)
+- [Domain overlays](docs/overlays/)
+- [Procedures](docs/procedures/)
+- [Properties policy](docs/properties/properties-policy.md)
 
 </td>
 <td valign="top">
@@ -1098,7 +1099,7 @@ flowchart TD
 
 - [Policy registry](docs/dispatch/policy-registry.yaml)
 - [Master registry](docs/dispatch/master-registry.yaml)
-- [Subject registry](docs/dispatch/subject-registry.yaml)
+- [Bundle validator](evaluations/validate_bundles.py)
 - [Changelog](CHANGELOG.md)
 
 </td>

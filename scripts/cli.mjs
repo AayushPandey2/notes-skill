@@ -220,7 +220,7 @@ function collectRuntimeFiles(repoRoot, { includeSkillsJson = true } = {}) {
       files.push(top);
     }
   }
-  for (const dname of ["core", "skills", "docs"]) {
+  for (const dname of ["core", "skills", "docs", "config"]) {
     const fullDir = path.join(repoRoot, dname);
     if (fs.existsSync(fullDir) && fs.statSync(fullDir).isDirectory()) {
       walkFiles(fullDir, repoRoot, files);
@@ -483,6 +483,78 @@ function buildProfile(repoRoot, outputDir, profile) {
   };
 }
 
+function findDuplicateYamlKeys(yamlText) {
+  const dupes = [];
+  const stack = [{ indent: -1, keys: new Set(), isSeqItem: false }];
+  let blockScalarIndent = null;
+
+  for (const rawLine of yamlText.split(/\r?\n/)) {
+    const lineNoComment = rawLine.replace(/\s+#.*$/, "");
+    if (!lineNoComment.trim() || /^\s*#/.test(rawLine) || lineNoComment.trim() === "---" || lineNoComment.trim() === "...") {
+      continue;
+    }
+    const indent = rawLine.match(/^ */)[0].length;
+    const trimmed = lineNoComment.trim();
+
+    if (blockScalarIndent !== null) {
+      if (indent > blockScalarIndent) continue;
+      blockScalarIndent = null;
+    }
+
+    if (trimmed.startsWith("- ")) {
+      while (stack.length > 1 && stack[stack.length - 1].indent >= indent) {
+        stack.pop();
+      }
+      const afterDash = trimmed.slice(2).trim();
+      const seqScope = { indent: indent + 1, keys: new Set(), isSeqItem: true };
+      stack.push(seqScope);
+      const km = afterDash.match(/^([A-Za-z0-9_.-]+|"[^"]+"|'[^']+')\s*:(?:\s|$)/);
+      if (km) {
+        const key = km[1].replace(/^['"]|['"]$/g, "");
+        seqScope.keys.add(key);
+        const rest = afterDash.slice(km[0].length).trim();
+        if (rest === "|" || rest === ">" || rest === "|-" || rest === ">-") {
+          blockScalarIndent = indent + 2;
+        }
+      }
+      continue;
+    }
+
+    const km = trimmed.match(/^([A-Za-z0-9_.-]+|"[^"]+"|'[^']+')\s*:(?:\s|$)/);
+    if (!km) continue;
+
+    while (stack.length > 1 && stack[stack.length - 1].indent > indent) {
+      stack.pop();
+    }
+    if (stack[stack.length - 1].indent < indent) {
+      stack.push({ indent, keys: new Set(), isSeqItem: false });
+    }
+    const scope = stack[stack.length - 1];
+    const key = km[1].replace(/^['"]|['"]$/g, "");
+    if (scope.keys.has(key)) {
+      dupes.push(key);
+    } else {
+      scope.keys.add(key);
+    }
+
+    const rest = trimmed.slice(km[0].length).trim();
+    if (rest === "|" || rest === ">" || rest === "|-" || rest === ">-") {
+      blockScalarIndent = indent;
+    } else if (rest.startsWith("{") && rest.endsWith("}")) {
+      const flowKeys = new Set();
+      for (const part of rest.slice(1, -1).split(",")) {
+        const fm = part.trim().match(/^([A-Za-z0-9_.-]+|"[^"]+"|'[^']+')\s*:/);
+        if (fm) {
+          const fk = fm[1].replace(/^['"]|['"]$/g, "");
+          if (flowKeys.has(fk)) dupes.push(fk);
+          flowKeys.add(fk);
+        }
+      }
+    }
+  }
+  return dupes;
+}
+
 function stripFencesAndInlineCode(text) {
   const out = [];
   let inFence = false;
@@ -554,7 +626,18 @@ function verifyPackage(skillRoot) {
           errors.push(`personal/machine path leaked in ${rel}: ${pat.source}`);
         }
       }
+      if (/\.ya?ml$/.test(rel)) {
+        for (const dup of findDuplicateYamlKeys(txt)) {
+          errors.push(`duplicate YAML key in ${rel}: ${dup}`);
+        }
+      }
       if (rel.endsWith(".md")) {
+        const fmMatch = txt.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        if (fmMatch) {
+          for (const dup of findDuplicateYamlKeys(fmMatch[1])) {
+            errors.push(`duplicate YAML frontmatter key in ${rel}: ${dup}`);
+          }
+        }
         const lines = stripFencesAndInlineCode(txt);
         const relDir = path.dirname(fp);
         lines.forEach((line, idx) => {

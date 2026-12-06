@@ -1,14 +1,18 @@
-# Declarative routing aid. Files listed here are instructions, not programs.
-registry_version: 2
+# Declarative routing aid. Instructions only; not an executable resolver.
+registry_version: 3
+public_commands: [scribe-notes, scribe-ytnotes, scribe-doubt, scribe-quiz, scribe-audit, scribe-setfolder]
+video_intent_aliases: [scribe-ytnotes]
+
 masters:
-  M1: {intent: comprehensive_learning, path: docs/blueprints/formats/deep-notes.md}
-  M2: {intent: structured_study, path: docs/blueprints/formats/study-notes.md}
-  M3: {intent: rapid_reference, path: docs/blueprints/formats/quick-reference.md}
-  M4: {intent: worked_problem_solving, path: docs/blueprints/formats/worked-solutions.md}
-  M5: {intent: practical_implementation, path: docs/blueprints/formats/implementation-guide.md}
-  M6: {intent: knowledge_assessment, path: docs/blueprints/formats/assessment.md}
-  M7: {intent: synthesis_and_revision, path: docs/blueprints/formats/synthesis-revision.md}
-  video_notes: {intent: video_study_notes, path: docs/blueprints/formats/video-notes.md}
+  M1: {intent: comprehensive_learning, path: docs/formats/deep.md, modifier: none}
+  M2: {intent: structured_study, path: docs/formats/deep.md, modifier: source_ordered}
+  M3: {intent: rapid_reference, path: docs/formats/reference.md, modifier: quick_reference}
+  M4: {intent: worked_problem_solving, path: docs/formats/practice.md, modifier: worked_solutions}
+  M5: {intent: practical_implementation, path: docs/formats/deep.md, modifier: implementation}
+  M6: {intent: knowledge_assessment, path: docs/formats/practice.md, modifier: assessment}
+  M7: {intent: synthesis_and_revision, path: docs/formats/reference.md, modifier: synthesis_revision}
+  video_notes: {intent: video_study_notes, path: docs/formats/deep.md, modifier: video_transcript}
+
 artifact_policy:
   M1:
     default: theory_bundle
@@ -20,69 +24,46 @@ artifact_policy:
     bundle_members: [theory, mastery_pack]
     conditional_members: {experimental_lab: topic_practical_eligibility}
     multi_branch: moc_plus_bundle_per_subtopic
-  M3:
-    default: single_artifact
-  M4:
-    default: single_artifact
+  M3: {default: single_artifact}
+  M4: {default: single_artifact}
   M5:
     default: implementation_guide
     optional: [theory, experimental_lab, assessment]
     note: Do not duplicate an M5 implementation guide into an identical experimental_lab.
-  M6:
-    default: single_artifact
-  M7:
-    default: single_artifact
-  video_notes:
-    default: one_note_per_video
-  lab_eligibility: docs/procedures/authoring/adaptive-engine.md#1b-companion-planning
+  M6: {default: single_artifact}
+  M7: {default: single_artifact}
+  video_notes: {default: one_note_per_video}
+  lab_eligibility: core/adaptive-focus.md#companion-lab-eligibility-and-overlays
   companion_blueprints:
-    experimental_lab: docs/procedures/authoring/experimental-lab.md
-    mastery_pack: docs/procedures/authoring/cheatsheet-interview.md
-  companion_loading_rule: M1/M2 companions use their dedicated blueprint above and do not speculatively load M3 (quick-reference.md) or M4 (worked-solutions.md).
+    experimental_lab: docs/formats/experimental-lab.md
+    mastery_pack: docs/formats/mastery-pack.md
+  companion_loading_rule: M1/M2 companions use docs/formats/experimental-lab.md and docs/formats/mastery-pack.md directly.
   overrides:
     explicit_single_file: true
     explicit_artifact_selection: true
     existing_layout_preservation: true
-    source_constraints: Respect source_fidelity permissions—omit unsupported companion artifacts when strict source mode forbids outside additions and supplies no exercises/experiments.
+    source_constraints: Omit unsupported companion artifacts when strict source mode forbids additions.
+
 variants:
-  lecture_order: {master: M2, path: docs/blueprints/presets/lecture-order.md}
-  formula_sheet: {master: M3, path: docs/blueprints/presets/formula-sheet.md}
-  syntax_reference: {master: M3, path: docs/blueprints/presets/syntax-reference.md}
-  command_reference: {master: M3, path: docs/blueprints/presets/command-reference.md}
-  atomic_card: {master: M3, path: docs/blueprints/presets/atomic-card.md}
-  flashcards: {master: M6, path: docs/blueprints/presets/flashcards.md}
-  mock_exam: {master: M6, path: docs/blueprints/presets/mock-exam.md}
-  comparison_guide: {master: M7, path: docs/blueprints/presets/comparison-guide.md}
-  paper_breakdown: {master: M7, path: docs/blueprints/presets/paper-breakdown.md}
-  quick_summary: {master: M7, path: docs/blueprints/presets/quick-summary.md}
-  revision_pack: {master: M7, path: docs/blueprints/presets/revision-pack.md}
-  concept_map: {master: M7, path: docs/blueprints/presets/concept-map.md}
-  video_notes: {master: video_notes, path: docs/blueprints/formats/video-notes.md}
-subtemplates:
-  conceptual: docs/blueprints/domains/conceptual.md
-  mathematical: docs/blueprints/domains/mathematical.md
-  computational: docs/blueprints/domains/computational.md
-  scientific: docs/blueprints/domains/scientific.md
-  historical: docs/blueprints/domains/historical.md
-  empirical: docs/blueprints/domains/empirical.md
-granular_knowledge_types:
-  # Canonical 10-type classification owned by adaptive-engine.md §0, mapped to domain subtemplates:
-  conceptual: conceptual
-  syntax_based: computational
-  computational: computational
-  procedural: computational # or mathematical when math-procedure dominant
-  proof_based: mathematical
-  algorithmic: computational
-  experimental: empirical # paired with scientific/subject blueprint
-  architectural: computational
-  diagnostic: computational # or subject-native diagnostic pattern
-  analytical: conceptual # paired with mathematical/empirical/historical as warranted
-knowledge_type_aliases:
-  comparative: conceptual
-  programming: computational
-  algorithmic: computational
-  architectural: computational
-  procedural: computational
-  research: empirical
-public_commands: [scribe-notes, scribe-ytnotes, scribe-doubt, scribe-quiz, scribe-audit, scribe-setfolder]
-video_intent_aliases: [scribe-ytnotes]
+  lecture_order: {master: M2, path: docs/formats/deep.md}
+  formula_sheet: {master: M3, path: docs/formats/reference.md}
+  syntax_reference: {master: M3, path: docs/formats/reference.md}
+  command_reference: {master: M3, path: docs/formats/reference.md}
+  atomic_card: {master: M3, path: docs/formats/reference.md}
+  flashcards: {master: M6, path: docs/formats/practice.md}
+  mock_exam: {master: M6, path: docs/formats/practice.md}
+  comparison_guide: {master: M7, path: docs/formats/reference.md}
+  paper_breakdown: {master: M7, path: docs/formats/reference.md}
+  quick_summary: {master: M7, path: docs/formats/reference.md}
+  revision_pack: {master: M7, path: docs/formats/reference.md}
+  concept_map: {master: M7, path: docs/formats/reference.md}
+  video_notes: {master: video_notes, path: docs/formats/deep.md}
+
+archetypes:
+  math: core/adaptive-focus.md
+  cs_systems: core/adaptive-focus.md
+  science_empirical: core/adaptive-focus.md
+  humanities_conceptual: core/adaptive-focus.md
+overlays:
+  ece_circuits: docs/overlays/ece-circuits.md
+  safety: docs/overlays/safety.md

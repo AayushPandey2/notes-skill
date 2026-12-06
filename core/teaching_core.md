@@ -1,60 +1,66 @@
-# Shared Canonical Teaching Core
+# Teaching Core and Theory Quality
 
-## Purpose
+**When to load:** Load for substantive learning notes (`M1`, `M2`, `M4`, `M5`, `M7`, and video notes). Skip for compact `M3` cheat sheets unless deep theory is requested.
 
-Establish one domain-independent theory-authoring architecture across substantive Scriptorium outputs (`M1`, `M2`, `M4`, `M5`, `M7`, and video notes) so explanations develop understanding **gradually** rather than compressing dense technical material into a polished outline. Pair this flow with [theory_quality_contract.md](theory_quality_contract.md) for progressive abstraction, multi-perspective explanations, forward/reverse reasoning, ideal-to-real model progression, claim classification, and question-specific reasoning patterns. Compact `M3` cheat sheets and question-only `M6` assessments follow their own density contracts while preserving symbol accuracy and assumptions.
+## Instructions
 
-## Self-Contained Knowledge Contract & Prerequisite Policy
+### Self-Contained Scope and Prerequisites
 
-A comprehensive note must be self-contained within its declared scope and learner starting point: a learner must never need another note or companion file to understand essential terminology, key symbols, central mechanisms, core mathematical operations, governing assumptions, consequential derivation steps, method-selection reasoning, worked examples, or essential limitations. Related-note links offer further exploration, practical companions deepen implementation, and mastery companions strengthen retrieval—they **never compensate for missing foundational theory or essential mathematics**.
+Make every main theory note self-contained for its declared baseline. Never hide essential concepts, syntax, or prerequisites inside companion labs, cheat sheets, or collapsed folds.
 
-Before drafting each major concept, diagnose the gap and manage cognitive load deliberately: identify (1) conceptual dependencies before writing, (2) what the reader currently understands, (3) what the next paragraph assumes, and (4) the missing explanation connecting them. Distinguish clearly between concepts that have merely been *mentioned*, *defined*, *explained*, *demonstrated*, and *sufficiently developed for independent application*—a definition alone never establishes understanding, so repair essential gaps before relying on dependent knowledge. Avoid introducing multiple unfamiliar dependent abstractions simultaneously, maintain consistent terminology and notation, progress through manageable connected steps, and **never confuse simpler vocabulary with genuine beginner accessibility**. Add the missing reasoning—never another generic introduction or more jargon.
+Apply this three-tier prerequisite policy:
 
-Apply the **three-tier prerequisite policy** across all substantive notes (keeping prerequisite importance distinct from learner mastery so mastered foundations are not redundantly retaught, while never hiding essential prerequisites inside collapsed blocks or external links):
+| Tier | Rule |
+|---|---|
+| **Essential** | Teach visibly with intuition and a small example before use |
+| **Supporting** | Give a brief inline bridge or `> [!note]- Prerequisite` block |
+| **Extended** | Link to another note or omit from the main flow |
 
-| Prerequisite Tier | Treatment When Learner Status Is Unknown / Uncertain | Treatment When Learner Status Is Self-Reported | Treatment When Learner Status Is Demonstrated |
-|---|---|---|---|
-| **Essential prerequisite** *(needed to follow central explanation)* | Teach visibly with plain-language intuition and a concrete example/calculation before first consequential use (listing under `Prerequisites`, linking, or writing *"Recall that..."* never substitutes, and never collapse into a fold) | Provide concise visible bridge and quick verification cue where consequential | Concise 1-line anchor or omit repetitive derivation |
-| **Supporting prerequisite** *(improves understanding, optional for main explanation)* | Concise inline explanation or optional collapsed `[!note]- Prerequisite: ...` refresher | Brief bridge if helpful for the immediate step | Brief reference only |
-| **Extended prerequisite** *(relevant only to advanced extensions or specialized domains)* | Introduce only where justified; keep optional or recommend further study without reproducing an entire unrelated course | Link briefly if helpful; do not interrupt core flow | Omit or link only if requested |
+Never bypass an untaught rule with `"Recall that..."`.
 
-Learner knowledge status levels ([learner-model.md](../docs/procedures/authoring/learner-model.md)): `Demonstrated` · `Self-reported` · `Uncertain` · `Not established`.
+### Progressive Explanation and Maturity
 
-- **Local mathematical & domain vocabulary (strict prerequisite honesty & ban on `"Recall that..."` shortcuts):** Never claim a note assumes only elementary background and then drop unpacked advanced symbols, properties, domain terms, relation/notation operators ($\subseteq$, $\ll$, $\propto$, comma joint notation), or unfamiliar figure-axis modifiers as if already known, and **never bypass teaching an essential sub-technique by writing *"Recall that..."* or *"From earlier physics/calculus..."*** when that technique lies outside the explicitly declared starting baseline (including indefinite `= const` integration steps, inverse `e^{\ln X} = X`, or log change-of-base identities). Whenever any prose paragraph, table, or figure introduces a technical term, qualifier (*homogeneous*, *linear*, *short/open circuit*), or symbol, unpack what it means in one plain-English sentence *at or before* first appearance, or isolate optional advanced extensions cleanly inside collapsed `> [!note]-` / `> [!example]-` blocks. If two sections or figures reuse the same letter for distinct quantities, announce that notation scope explicitly on the spot!
-- **Zero forward-reference dependencies across prose, `[!failure]` error callouts, AND diagrams:** Audit every opening, subsection, worked step, inline `[!failure]` error block (including its `Correct code` fix!), `mermaid` node, and future-topic teaser to guarantee **zero** symbols, regularization weights, shifts, syntax constructs (e.g., `class` inside a `None` subsection before `class` is taught), or undefined bounds/teasers (`T_C, T_H`) appear before earlier prose defines them! Before presenting an iterative optimization/numerical update rule, give a 1-sentence intuitive picture of what the update does (`stepping downhill` and what the step size controls). Isolate hardware/library specs or specialized extensions into focused collapsible blocks or late optional notes after the core intuition is solid.
-- **Prerequisite stopping condition & content efficiency:** Stop expanding a prerequisite once the learner has enough understanding to follow the dependent concept and perform the required reasoning—do not stop merely after naming the prerequisite, and do not expand indefinitely just because deeper background exists. Prune non-essential theory, tangential historical trivia, and decorative elaborations that do not sharpen intuition, solve problems, or prevent bugs/mistakes, while strictly preserving essential prerequisites, causal explanations, and worked reasoning steps. Under `strict` source restrictions, disclose missing essential prerequisites honestly rather than pretending an incomplete unit is self-contained.
+Introduce the concept before naming the technical term. Teach simpler baselines before upgrades, showing the exact failure that motivates the upgrade.
 
-- **Beginner accessibility throughout the chapter (concept before terminology):** Never restrict beginner-friendly teaching to the opening paragraph. Do **not** open with an everyday analogy and then drop unexplained formal symbols, sets, or technical labels right at the start of Section 1. Across every major section, **introduce the idea and establish its meaning before naming the technical term** (for instance, explain how memory addresses locate stored bytes before introducing pointer-dereference notation, or how an equation relates a rate of change to an unknown function before calling it a *differential equation*). Keep rigorous theory, mathematics, assumptions, and limitations intact—the goal is **accessible rigor**, never reduced rigor.
-- **Teach the simpler baseline before the upgrade (Proportional Procedure):** Whenever a topic meaningfully extends an earlier method, model, or baseline (e.g., XGBoost over ordinary gradient boosting, attention over recurrence, air drag over frictionless kinematics, indexed lookup over linear scan):
-  1. Explain the problem addressed by the simpler baseline.
-  2. Establish its central mechanism in plain terms.
-  3. Demonstrate the mechanism with a representative concrete example.
-  4. Identify the specific limitation that motivates the upgrade.
-  5. Introduce the advanced modification.
-  6. Show how the modification changes the original mechanism.
-  *(Apply proportionally: do not force irrelevant historical predecessors onto standalone concepts, group multi-concept historical context into concise subsections with compact truth/input-output tables rather than prose lists, and let compact `M3` references summarize the relationship in one line rather than expanding into a full chapter.)*
+Develop core ideas to the target level on the 0–5 maturity scale:
 
-<example type="contrastive" topic="baseline-before-upgrade">
-- **Insufficient:** Mentions ordinary gradient boosting in one bullet (*"classic boosting fits residuals sequentially"*) and jumps directly to second-order Taylor approximations and regularized leaf weights.
-- **Preferred:** First shows on 3–4 concrete values how ordinary gradient boosting initializes at a constant prediction, computes current residuals $r_i = y_i - \hat{y}_i$ (or negative gradients $-g_i$), fits a simple model to reduce them, and reaches a concrete limit (e.g., uniform step scaling without curvature sensitivity or split-time complexity penalties)—then introduces second-order curvature $h_i$ and tree regularization directly as solutions to those limits.
-- **Non-ML equivalent:** In classical mechanics or algorithms, demonstrate zero-drag parabolic motion (or unsorted linear scanning) on concrete values and show where it deviates from real falling objects (or $O(n)$ query latency) before introducing velocity-dependent drag differential equations (or balanced search trees).
-*(Transferable pedagogical pattern: ground the baseline behavior before upgrading it; never force boosting or physics scenarios onto unrelated subjects.)*
-</example>
-- **One conceptual burden at a time:** Introduce one consequential concept or mathematical operation before layering the next. Never stuff advanced claims or dense "Core Characteristics" boxes into the opening (move dense characteristics summaries to revision material).
-- **Clean metadata & hierarchy:** Follow [authoring_rules.md](authoring_rules.md) (`FMT-001`) for document hierarchy, consistent heading capitalization, clickable TOCs, semantic paragraph boundaries, and clean YAML (never dump YAML `difficulty` verbatim in the body, avoid deep `5.2.1` heading nesting, and never stack parallel formula catalogues before completing one concrete worked example).
-- **Definition teaching structure:** Selectively fulfill five responsibilities in natural prose (not five compulsory headings): establish the need → state a short, accurate definition → translate it into ordinary language → demonstrate with one concrete example beside it → establish the nearest boundary. Apply the typography and callout-restraint rules in [authoring_rules.md](authoring_rules.md) so the note reads as connected explanation rather than a stack of boxes, separating definition, consequence, assumption, and optional advanced property into distinct semantic paragraphs.
-- **Prepare teaching comparisons & meaningful limitations:** When a comparison depends on a mechanism the learner has yet to see, trace one representative calculation or case first. Keep each table focused on one question. Never merely list limitations: for each consequential limitation, explain **(1) the assumption being made, (2) why the method depends on it, (3) what fails when it breaks, (4) how to recognize the failure, (5) whether a mitigation exists, and (6) what new trade-offs the mitigation introduces**—never claiming a mitigation always solves the problem. Present major multi-part limitations as dedicated `H3` subsections, weaving those points into natural, varied prose/lists/compact mitigation tables rather than repeating identical copy-pasted bold sublabels (`**Assumption being made:**`, `**Why the method depends on it:**`) across every limitation subsection. Preserve source sequence and compact lookup layouts where applicable.
+1. **Recognition (`1`):** Names and situates the idea.
+2. **Explanation (`2`):** Gives definition, plain meaning, example, and boundary.
+3. **Mechanism (`3`):** Explains how and why each step changes state.
+4. **Analytical (`4`):** States invariants, assumptions, ideal-to-real limits, and failures.
+5. **Transfer (`5`):** Applies to unseen cases and diagnoses failures in reverse.
 
-## Concept-Teaching Flow, Anticipated Questions & Closing
+When teaching an idealized model, state the ideal assumptions, relax them explicitly, and note the added complexity. Distinguish definitions, theorems, empirical laws, approximations, conventions, and interpretations cleanly.
 
-Develop substantive concepts to the target maturity required by the learning objective (unified `0–5` scale and nine capabilities in [theory_quality_contract.md](theory_quality_contract.md) and [adaptive-engine.md](../docs/procedures/authoring/adaptive-engine.md)), selecting from this teaching vocabulary organically without turning items into compulsory headings: **Motivation · Initial intuition · Formal definition** *(after intuition)* · **Component explanation · Mechanism** *(causal transitions)* · **Causal justification** *(why outcomes follow, e.g., tracing why larger-range features dominate distance rather than asserting `"scaling helps"`)* · **Mathematical representation · Demonstration · Interpretation · Conditions & limitations · Transfer**.
+### Active Recall and Mental Model Closing
 
-Anticipate what a beginner naturally asks (*what it means, why it exists, how and why it works, what symbols mean, where formulas come from, what happens if a parameter changes, when it fails, how it compares*) without turning sections into mechanical FAQs. Connect dependent concepts explicitly, address misconceptions inline beside the concept with counterexamples and contrasts, and write as a connected lesson—putting ordinary-language meaning beside first technical uses and pairing processes with state traces, trade-offs with controlled contrasts, and generalizations with counterexamples (never dropping unedited self-correction transcripts or dense multi-jump shorthand). Follow [authoring_rules.md](authoring_rules.md) (`Cohesion`, `Rendering`) and [math_gates.md](math_gates.md) for prose voice, visual typography, callout layers, TOC, and anti-leakage.
+Place `### Concept Checkpoint` prompts right after major turning points. Pair each visible prompt with separate `> [!hint]- Hint` and `> [!success]- Solution` callouts.
 
-## Progressive Explanation & Consolidated Scope
+Include brief recognition cues (`If you see X -> use Y`) to support spaced and interleaved recall. End substantive notes with a concise `## Mental Model` section built as a workflow diagram or compact table. Never introduce new concepts in the closing summary.
 
-1. **Motivate representations & step-by-step objectives:** Explain what any transformation or composite rule expresses, why transform, what changes, and what stays invariant before tables; build multi-step formalisms from guiding questions on a tiny concrete example before general notation.
-2. **Separate phases & declare toy simplifications:** Separate distinct phases (fitting vs. inference, compile vs. run time, equilibrium vs. kinetics) and state miniature-example simplifications honestly.
-3. **Separate theory, library defaults & empirical trends:** Distinguish asymptotic/idealized theory from finite/real behavior, definitions from library defaults, and conditional trade-offs from blanket `"always"` guarantees; in traces, explain *why* starting values, signs, and state carryovers occur.
-4. **Decision-framed parameters, concrete-before-abstract ordering & distributed active recall:** Teach tunable parameters by what they control, directional effects, trade-offs, and evaluation criteria. Always ground abstract formalism—such as vector spaces, differential operators, dual problems, or formal convergence theorems—with concrete low-dimensional numbers and geometric intuition *before* stating advanced mathematics, keeping beginner essentials visible and isolating optional formal proofs cleanly inside collapsed `[!example]- Proof: ...` blocks (unless required visibly by declared objectives). **Distribute active-recall prompts organically right after major conceptual turning points** (geometry, update rule, syntax rule, failure boundary) rather than clustering every checkpoint only at the end of long sections.
-5. **Consolidation & closing:** Connect major units cleanly without compulsory per-heading recaps, closing via [theory_quality_contract.md](theory_quality_contract.md) (§9) with rationale-rich next-topic links and verified `artifact_plan` companions ([master-registry.yaml](../docs/dispatch/master-registry.yaml)).
+## Examples
+
+### Distributed Checkpoint
+
+```markdown
+### Concept Checkpoint — Threshold Boundary
+
+Predict the perceptron output when $\mathbf{w}^\top \mathbf{x} + b = 0$ under the convention $\hat{y} = \operatorname{sgn}(z)$ with update on $y_i z \le 0$.
+
+> [!hint]- Hint
+> Check whether zero triggers the update condition.
+
+> [!success]- Solution
+> At $z = 0$, the condition $y_i z \le 0$ holds for any $y_i$, so the rule triggers a weight update.
+```
+
+### Compact Mental Model Table
+
+```markdown
+## Mental Model
+
+| Question | Decision Rule | Key Boundary |
+|---|---|---|
+| Binary probability | Logistic regression | Assumes log-odds linearity |
+| Hard class margin | Linear SVM | Sensitive to margin outliers |
+```

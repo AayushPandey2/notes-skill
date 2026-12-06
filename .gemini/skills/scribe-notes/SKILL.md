@@ -1,6 +1,6 @@
 ---
 name: scribe-notes
-description: Create or revise Obsidian learning notes from a topic, PDF, article, video, source material, or existing notes. Use for comprehensive notes, study guides, worked solutions, implementation explanations, quick references, assessments, and comparisons.
+description: Create or revise Obsidian learning notes from a topic, PDF, article, source material, or existing notes. Use for comprehensive notes, study guides, worked solutions, implementation guides, quick references, assessments, and comparisons.
 ---
 
 # scribe-notes

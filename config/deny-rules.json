@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "denied_file_extensions": [
+    ".svg",
+    ".svgz"
+  ],
+  "denied_tools": [
+    "generate_image",
+    "image_generation"
+  ],
+  "denied_note_patterns": [
+    {
+      "id": "NO-SVG-TAG",
+      "regex": "(?i)<svg\\b|data:image/svg",
+      "reason": "Inline SVG tags and SVG data URIs are prohibited outside inert code blocks."
+    },
+    {
+      "id": "NO-SVG-EMBED",
+      "regex": "(?i)(?:!\\[[^\\]]*\\]\\([^)\\n]*\\.svgz?(?:[?#][^)\\n]*)?\\)|!\\[\\[[^\\]\\n]*\\.svgz?(?:\\|[^\\]\\n]*)?\\]\\])",
+      "reason": "Markdown and wikilink embeds of .svg or .svgz files are prohibited."
+    },
+    {
+      "id": "NO-OBSIDIAN-PLUGINS",
+      "regex": "(?i)(?:^`{3,}\\s*dataviewjs\\b|^~{3,}\\s*dataviewjs\\b|<%\\s*tp\\.)",
+      "reason": "Dataview JS fences and Templater tags break native Obsidian compatibility."
+    },
+    {
+      "id": "NO-HEADING-LATEX",
+      "regex": "^#{1,6}\\s+.*\\$",
+      "reason": "Raw LaTeX $ delimiters inside headings break Obsidian anchors."
+    },
+    {
+      "id": "NO-HEADING-DUNDER",
+      "regex": "^#{1,6}\\s+.*(?<!\\\\)__",
+      "reason": "Unescaped __ in headings triggers bold parsing and breaks Obsidian anchors."
+    }
+  ]
+}

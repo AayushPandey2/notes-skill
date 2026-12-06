@@ -127,25 +127,94 @@ try {
       assert.equal((r.match(/conditional_members: \{experimental_lab: topic_practical_eligibility\}/g)||[]).length,2);
       assert.ok(!r.includes('bundle_members: [theory, experimental_lab,'));
     });
-    check('quota conflicts removed and companion rubrics reachable',()=>{
-      const a=read('docs/procedures/authoring/cheatsheet-interview.md');
-      assert.ok(!/30 high-yield|4–6 domain-appropriate/.test(a));
-      assert.ok(read('core/runtime_pipeline.md').includes('companion-rubrics.md'));
+    check('refactored format paths, deny rules, and companion rubrics resolve cleanly',()=>{
+      const m=read('docs/formats/mastery-pack.md');
+      assert.ok(!/30 high-yield|4–6 domain-appropriate/.test(m));
+      assert.ok(read('docs/procedures/review.md').includes('COMP-001'));
       assert.ok(read('docs/dispatch/policy-registry.yaml').includes('id: COMP-001'));
+      assert.ok(fs.existsSync(path.join(root,'config/deny-rules.json')));
+      for(const req of [
+        'core/runtime_pipeline.md','core/authoring_rules.md','core/teaching_core.md',
+        'core/math_gates.md','core/visuals.md','core/adaptive-focus.md',
+        'docs/formats/deep.md','docs/formats/reference.md','docs/formats/practice.md',
+        'docs/formats/experimental-lab.md','docs/formats/mastery-pack.md',
+        'docs/overlays/ece-circuits.md','docs/overlays/safety.md',
+        'docs/procedures/sourcing.md','docs/procedures/review.md',
+        'docs/procedures/pre-gen-gate.md','docs/procedures/revision-and-linking.md',
+        'docs/properties/properties-policy.md','docs/README.md',
+      ]) assert.ok(fs.existsSync(path.join(root,req)),`missing ${req}`);
     });
-    check('changed policy Markdown links resolve',()=>{
-      const paths=['core/runtime_pipeline.md',
-        'docs/procedures/authoring/adaptive-engine.md',
-        'docs/procedures/authoring/experimental-lab.md',
-        'docs/procedures/authoring/cheatsheet-interview.md',
-        'docs/procedures/review/verification-checklist.md',
-        'docs/procedures/review/companion-rubrics.md',
-        ...fs.readdirSync(path.join(root,'docs/blueprints/investigations'))
-          .filter(p=>p.endsWith('.md')).map(p=>'docs/blueprints/investigations/'+p)];
-      for(const p of paths) for(const m of read(p).matchAll(/\[[^\]]*\]\(([^)]+)\)/g)) {
-        const target=m[1].split('#')[0];
-        if(!target || /^(https?:|mailto:)/.test(target)) continue;
-        assert.ok(fs.existsSync(path.resolve(root,path.dirname(p),target)),`${p}: ${target}`);
+    check('zero duplicate YAML keys in all .yaml/.yml files',()=>{
+      function walkYaml(dir,out=[]){
+        for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+          if(['.git','node_modules','.venv','dist'].includes(e.name)) continue;
+          const full=path.join(dir,e.name);
+          if(e.isDirectory()) walkYaml(full,out);
+          else if(/\.ya?ml$/.test(e.name)) out.push(full);
+        }
+        return out;
+      }
+      function dupKeys(yamlText){
+        const dupes=[],stack=[{indent:-1,keys:new Set()}];
+        let blockScalar=null;
+        for(const raw of yamlText.split(/\r?\n/)){
+          const clean=raw.replace(/\s+#.*$/,'');
+          if(!clean.trim()||/^\s*#/.test(raw)||['---','...'].includes(clean.trim())) continue;
+          const indent=raw.match(/^ */)[0].length,trimmed=clean.trim();
+          if(blockScalar!==null){ if(indent>blockScalar) continue; blockScalar=null; }
+          if(trimmed.startsWith('- ')){
+            while(stack.length>1&&stack[stack.length-1].indent>=indent) stack.pop();
+            const seq={indent:indent+1,keys:new Set()}; stack.push(seq);
+            const km=trimmed.slice(2).trim().match(/^([A-Za-z0-9_.-]+|"[^"]+"|'[^']+')\s*:(?:\s|$)/);
+            if(km) seq.keys.add(km[1].replace(/^['"]|['"]$/g,''));
+            continue;
+          }
+          const km=trimmed.match(/^([A-Za-z0-9_.-]+|"[^"]+"|'[^']+')\s*:(?:\s|$)/);
+          if(!km) continue;
+          while(stack.length>1&&stack[stack.length-1].indent>indent) stack.pop();
+          if(stack[stack.length-1].indent<indent) stack.push({indent,keys:new Set()});
+          const key=km[1].replace(/^['"]|['"]$/g,'');
+          if(stack[stack.length-1].keys.has(key)) dupes.push(key);
+          else stack[stack.length-1].keys.add(key);
+        }
+        return dupes;
+      }
+      for(const f of walkYaml(root)){
+        const dupes=dupKeys(fs.readFileSync(f,'utf8'));
+        assert.equal(dupes.length,0,`${path.relative(root,f)}: duplicate YAML keys ${dupes.join(', ')}`);
+      }
+    });
+    check('100% of local Markdown links resolve across repository',()=>{
+      function walkMd(dir,out=[]){
+        for(const e of fs.readdirSync(dir,{withFileTypes:true})){
+          if(['.git','node_modules','.venv','dist'].includes(e.name)) continue;
+          const full=path.join(dir,e.name);
+          if(e.isDirectory()) walkMd(full,out);
+          else if(e.name.endsWith('.md')) out.push(full);
+        }
+        return out;
+      }
+      for(const f of walkMd(root)){
+        const rel=path.relative(root,f);
+        let inFence=false,fenceChar='';
+        for(const rawLine of fs.readFileSync(f,'utf8').split(/\r?\n/)){
+          const fm=rawLine.trimStart().match(/^(`{3,}|~{3,})/);
+          if(fm){
+            if(!inFence){inFence=true;fenceChar=fm[1][0];}
+            else if(fm[1][0]===fenceChar) inFence=false;
+            continue;
+          }
+          if(inFence) continue;
+          const line=rawLine.replace(/(`+)(?:(?!\1).)+?\1/g,'');
+          for(const m of line.matchAll(/(?<!\\)!?\[[^\]]*\]\(([^)\n]+?)(?:\s+"[^"]*")?\)/g)){
+            const rawTarget=m[1].trim();
+            if(!rawTarget||/^(https?:|mailto:|#)/.test(rawTarget)||rawTarget.includes('<')) continue;
+            const target=decodeURIComponent(rawTarget.split('#')[0]);
+            if(!target) continue;
+            const resolved=target.startsWith('/')?path.resolve(root,target.slice(1)):path.resolve(path.dirname(f),target);
+            assert.ok(fs.existsSync(resolved),`${rel}: broken link ${rawTarget}`);
+          }
+        }
       }
     });
   }

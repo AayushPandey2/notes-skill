@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Write(**/*.svg)",
+      "Write(**/*.svgz)",
+      "Edit(**/*.svg)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 evaluations/validate_bundles.py --rules config/deny-rules.json \"$CLAUDE_FILE_PATH\""
+          }
+        ]
+      }
+    ]
+  }
+}

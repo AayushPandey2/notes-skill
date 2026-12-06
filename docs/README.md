@@ -1,26 +1,35 @@
-# Reference index
+# Reference Index
 
-Navigation aid only (canonical policy ownership and dependency activation live in [policy-registry.yaml](dispatch/policy-registry.yaml) and [runtime_pipeline.md](../core/runtime_pipeline.md)). Load only **Required** and applicable **Conditional** guidance for the current stage and objective (do **not** auto-read **Informational** files during normal authoring). Start with [router.md](../router.md) for a note route and the selected master under `blueprints/formats/`.
+**When to load:** Load when locating a Scriptorium format, overlay, procedure, or registry file.
 
-| Need | Read | Classification |
+## Instructions
+
+Load only the modules required by the resolved command and topic archetype. Read [master-registry.yaml](dispatch/master-registry.yaml) and [policy-registry.yaml](dispatch/policy-registry.yaml) when resolving ambiguous routes.
+
+| Category | Path | Purpose |
 |---|---|---|
-| Direct-authoring execution pipeline, stage dependencies & bounded repair | [runtime pipeline](../core/runtime_pipeline.md) | Required (`scribe-notes` / `scribe-ytnotes`) |
-| Canonical editorial, formatting, adaptive structure, callout, table & rendering contract (`FMT-001`) | [authoring rules](../core/authoring_rules.md) | Required (`scribe-notes` / `scribe-ytnotes`) |
-| Mathematical inclusion, vertical `aligned` derivations, numerical precision & adaptive worked examples (`MATH-001`) | [math gates](../core/math_gates.md) | Conditional (consequential math) |
-| Ambiguous or combined output | [routing policy](dispatch/routing-policy.md), [master registry](dispatch/master-registry.yaml), [subject registry](dispatch/subject-registry.yaml) | Required (routing) / Conditional (`subject-registry`) |
-| Existing notes, paths, YAML, and tags | [destination gate](procedures/authoring/pre-gen-gate.md), [properties](properties/properties-policy.md), [tags](properties/tag-taxonomy.md) | Required (`scribe-notes` / `ytnotes`; lookup-only for read-only cmds) |
-| Broad topic collection or unfamiliar discipline | [adaptive planning](procedures/authoring/adaptive-engine.md) *(3-axis classifier, 8D depth, Dynamic Skeleton)*, [concept reasoning](procedures/authoring/concept-reasoning.md) *(9 micro-skeletons, Method Selection)*, [learner model](procedures/authoring/learner-model.md), [curriculum discovery](procedures/authoring/curriculum-discovery.md), [knowledge consistency](procedures/authoring/knowledge-consistency.md), [composition](procedures/authoring/composition-contract.md) | Conditional (`M1`/`M2`/`M5`/`M7` / bundles) |
-| Subject-specific theory, labs & misconceptions | [subject theory profiles & non-STEM isolation](blueprints/components/subject-theory-profiles.md), [example engineering](blueprints/components/example-engineering.md), `blueprints/subjects/`, `blueprints/investigations/` | Conditional (by subject, `artifact_plan`, worked trace) |
-| Security or physical/wet-lab safety boundaries | [security education](procedures/safety/security-education.md), [physical lab safety](procedures/safety/physical-lab-safety.md) | Conditional (mandatory when triggered by topic/subject) |
-| Supplied source or disputed claim | [research](procedures/sourcing/research-engine.md), [claim verification](procedures/sourcing/claim-verification.md), [source fidelity](procedures/sourcing/source-fidelity.md) | Conditional (source supplied / restricted / research) |
-| Supplemental command or authoring branch | [command playbooks](procedures/authoring/command-playbooks.md) | Conditional (read only the matching branch; canonical command entrypoints and the runtime pipeline remain authoritative) |
-| Pedagogical visual contracts, intuition-first web raster (`PNG`/`JPEG`/`WebP`) & `mermaid` rules (`VIS-001`) | [visual guidance](procedures/authoring/representations.md) | Conditional (visuals planned or figure supplied) |
-| New content note's companion investigation & Q&A bundle | [experimental lab contract](procedures/authoring/experimental-lab.md), [cheatsheet and interview Q&A pack](procedures/authoring/cheatsheet-interview.md), [mastery design](procedures/authoring/mastery-design.md) | Conditional (`artifact_plan`) |
-| Independent lab and assessment quality | [companion rubrics](procedures/review/companion-rubrics.md) | Conditional (included lab, mastery pack or assessment; ≥90 with zero critical defects) |
-| Existing note revision & retention | [revision and linking](procedures/updating/revision-and-linking.md), [retention strategy](procedures/learning/revision-strategy.md) | Conditional (revisions, wikilinks, retention) |
-| Read-only existing-note quality audit (`/scribe-audit`) | [scribe-audit skill](../skills/scribe-audit/SKILL.md), [canonical theory rubric](procedures/review/theory-rubric.md), [adversarial theory review](procedures/review/adversarial-theory-review.md) | Required (`/scribe-audit`) |
-| Before saving notes (`F01`–`F23`, `V01`–`V14`, `E01`–`E28`, 8-layer honesty & unified rubric) | [manual verification](procedures/review/verification-checklist.md), [canonical theory rubric](procedures/review/theory-rubric.md), [educational editor](procedures/review/educational-editor.md), [adversarial theory review](procedures/review/adversarial-theory-review.md) | Required (`verification-checklist`, `theory-rubric` for `M1`) / Conditional (`editor`, `adversarial`) |
+| Core | [runtime_pipeline.md](../core/runtime_pipeline.md) | Authoring lifecycle and fallbacks |
+| Core | [authoring_rules.md](../core/authoring_rules.md) | Headings, callouts, tables, and hygiene |
+| Core | [teaching_core.md](../core/teaching_core.md) | Prerequisites, depth, and checkpoints |
+| Core | [math_gates.md](../core/math_gates.md) | Equations, derivations, and checks |
+| Core | [visuals.md](../core/visuals.md) | Web rasters, Mermaid, and framing |
+| Core | [adaptive-focus.md](../core/adaptive-focus.md) | Four archetypes and 15 CS gates |
+| Format | [deep.md](formats/deep.md) | Deep notes, source-ordered, video, implementation |
+| Format | [reference.md](formats/reference.md) | Quick reference and synthesis notes |
+| Format | [practice.md](formats/practice.md) | Worked solutions and static assessments |
+| Format | [experimental-lab.md](formats/experimental-lab.md) | Practical lab companion contract |
+| Format | [mastery-pack.md](formats/mastery-pack.md) | Cheatsheet and interview Q&A pack |
+| Overlay | [ece-circuits.md](overlays/ece-circuits.md) | Passive sign convention and op-amps |
+| Overlay | [safety.md](overlays/safety.md) | Defensive security and lab safety |
+| Procedure | [sourcing.md](procedures/sourcing.md) | Source modes `R-S0`–`R-R` and claims |
+| Procedure | [review.md](procedures/review.md) | Semantic checks, `COMP-001`, and audits |
+| Procedure | [pre-gen-gate.md](procedures/pre-gen-gate.md) | Vault resolution and fallback delivery |
+| Procedure | [revision-and-linking.md](procedures/revision-and-linking.md) | Safe updates and wikilink hygiene |
+| Metadata | [properties-policy.md](properties/properties-policy.md) | YAML profiles, filenames, and tags |
+| Rules | [deny-rules.json](../config/deny-rules.json) | Mechanical SVG and plugin bans |
 
-The [template catalog](design/template-module-catalog.md) maps masters, variants, and subtemplates; [module catalog](blueprints/components/module-catalog.md) gives conditional teaching moves. Read one selected variant or subtemplate, not the full directories.
+## Examples
 
-**Informational (do not auto-load or execute during authoring):** [Repository architecture](design/system-overview.md), [migration history](specs/migration-notes.md), and the optional host infrastructure described in the architecture overview. The image-acquisition MCP is not connected to the installed skill and is restricted to its evaluation staging destination.
+```markdown
+Load path for a math comprehensive request: `SKILL.md` -> `router.md` -> `docs/formats/deep.md` -> `core/runtime_pipeline.md` -> `core/math_gates.md`.
+```

@@ -1,6 +1,6 @@
 ---
 name: scribe-audit
-description: Inspect existing Obsidian vault notes read-only across factual, pedagogical, presentation, Scriptorium-conformance, bundle-consistency, and currency profiles, proposing actionable targeted repairs without rewriting the vault. Use for /scribe-audit or explicit quality-review requests on existing notes.
+description: Inspect existing Obsidian vault notes read-only across factual, pedagogical, presentation, Scriptorium-conformance, bundle, and currency profiles, proposing targeted repairs without rewriting the vault. Use for /scribe-audit or quality reviews of existing notes.
 ---
 
 # scribe-audit

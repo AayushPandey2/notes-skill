@@ -1,6 +1,6 @@
 ---
 name: scribe-setfolder
-description: Set or inspect the default Obsidian vault and notes folder used by Scriptorium. Use for /scribe-setfolder or a request to change where Scriptorium writes notes.
+description: Set or inspect the default Obsidian vault and notes folder used by Scriptorium. Use for /scribe-setfolder or any request to view or change where Scriptorium saves notes.
 ---
 
 # scribe-setfolder

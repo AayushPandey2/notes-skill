@@ -1,3 +1,8 @@
+---
+title: Companion regression examples
+type: evaluation-corpus
+---
+
 # Companion regression examples
 
 These are author-created, narrowly scoped probes of the instructional contracts, not complete chapter bundles or independently generated model trials. Baseline evidence comes from the pre-change contracts in git, not invented historical outputs. No experimental measurements or live security outcomes are claimed. Plan fixtures accompany this corpus in `companion-cases.json`. The numerical checks and verbatim C/Python executions are in `run_regression.mjs`.

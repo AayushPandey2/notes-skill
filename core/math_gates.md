@@ -1,144 +1,59 @@
-# Mathematical Inclusion, Derivation & Presentation Policy
+# Mathematics Inclusion and Presentation Gates
 
-## Purpose
+**When to load:** Load when a note contains equations, derivations, proofs, numerical traces, units, or quantitative bounds.
 
-Govern **whether, how deeply, and how** mathematics appears across Scriptorium outputs (`M1`–`M7`, video notes, and companion labs/cheatsheets) in one coherent, instruction-only policy. Use one shared standard with focused domain guidance—never append competing rules or force irrelevant equations onto non-quantitative topics.
+## Instructions
 
-## 1. Objective-Driven Inclusion & Concept-Level Profiles
+### Inclusion Profiles and Ordering
 
-Before drafting each concept, decide whether mathematics serves the learning objective: what the learner must understand or accomplish, whether a mathematical representation reveals something essential, whether math is required to calculate, derive, implement, compare, or verify, and what prerequisite bridge makes it accessible.
+Match math depth to the learning objective without forcing equations onto conceptual topics:
 
-- **Use math when it improves precision or enables the intended reasoning.** Never add equations merely because a subject is technical, and never omit necessary math merely because the audience is a beginner (supply the missing bridge instead of replacing the mechanism with an analogy).
-- **Select depth per concept** using these internal planning profiles (planning decisions, **not** mandatory visible labels; different sections of one note may use different profiles):
-
-| Profile | Appropriate treatment |
+| Profile | Treatment |
 |---|---|
-| **Conceptual** | No equations unless essential; teach through language, examples, and visuals. |
-| **Quantitative intuition** | Small calculations, proportions, counts, units, or numerical comparisons. |
-| **Working formulation** | Main equations, defined notation, interpretation, and a complete worked example. |
-| **Derivation and mechanism** | Justified transformations, intermediate steps, assumptions, and implementation mapping where relevant. |
-| **Formal reasoning** | Precise definitions, proofs, conditions, counterexamples, and generalization when required. |
+| `Conceptual` | Words, examples, and visuals without formulas |
+| `Quantitative intuition` | Counts, ratios, units, and small numerical checks |
+| `Working formulation` | Main equations, symbol meanings, and worked examples |
+| `Derivation and mechanism` | Justified intermediate steps, assumptions, and limits |
+| `Formal reasoning` | Definitions, quantifiers, proofs, and counterexamples |
 
-- **Apply proportional rigor.** In comprehensive quantitative theory (including substantive M1, M2, M5, M7 and video notes), provide complete derivations under the locality rules below. In M4, show every consequential step in the solution itself. Apply the same rigor to worked M6 answers and companion labs where the exercise or implementation depends on it. Compact M3 references may give conditions, units and a canonical link.
-- **Honor source permissions first.** Follow [source-fidelity.md](../docs/procedures/sourcing/source-fidelity.md). Reconstruct source-supported steps within the allowed scope. If a derivation needs unprovided premises, identities or instruction and additions are prohibited, disclose the gap. Permission to verify a claim does not authorize adding a derivation or browsing under strict policy.
+Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small concrete example, and individual operator meanings first.
 
-## 2. Continuous Mathematical Reasoning & Complete Formula Derivations
+Define every symbol, unit, sign convention, and domain constraint before first use. Derive composite shortcuts from basic laws before using them as recipes. Keep proofs for declared learning objectives visible.
 
-### Concrete-to-Abstract Ladder, Formula Origin & Visible Reasoning Units
+### Display Math and Mobile Width
 
-Never dump a consequential formula before establishing the problem it solves, what quantity is calculated, why it is needed, which quantities participate, what operations are involved, and what the result represents (compact `M3` references may assume prior understanding when appropriate). When teaching unfamiliar mathematical machinery, climb the **concrete-to-abstract mathematical ladder** where applicable:
-1. Ordinary-language intuition
-2. Concrete numerical example
-3. Visual or geometric interpretation
-4. Simple mathematical expression
-5. Generalized notation
-6. Advanced mathematical representation
-7. Formal derivation or proof
+Put opening and closing `$$` delimiters on separate lines. Use `aligned` inside `$$...$$` for multi-step derivations and align every row uniformly with `&=`.
 
-*Never begin with the most generalized expression merely because it algebraically subsumes special cases* (for distance geometry, develop ordinary distance between two numbers/points and Pythagorean Euclidean distance before Manhattan/alternatives, multi-dimensional vectors, generalized Minkowski $L_p$ notation, or metric-equivalence proofs). Explicitly teach each **individual operator before combining composite expressions** (for instance, before writing a composite rule like $\arg\max_{c}\sum_{i}\mathbb{I}(y_i=c)$, establish ordinary counting, then the indicator test, then summation, then argmax selection—applying the same decomposition to nested matrix products, probabilistic objectives, or chained constraints). Prioritize **deriving foundational formulas before proving advanced extensions**—never leave basic formulas asserted while proving secondary asymptotics or norm limits. Distinguish formula origins honestly (**definition, derived identity, theorem, axiom, empirical law, physical law, approximation, optimization result, convention**) and never fabricate a derivation for a definition or empirical relation.
+Keep each `aligned` row under 50 rendered characters in prose and under 42 characters inside callouts. Place at most two small matrices on one row. Use `\frac` instead of `\tfrac` inside display blocks.
 
-A reasoning unit uses prose and connected equations to establish one mathematical result with deliberate **mathematical pacing**: introduce what is calculated, display the equation, compute/interpret intermediate quantities visibly rather than chaining five transformations into one dense line or table row, explain why each transformation helps, and interpret what the final expression means and unlocks next.
+Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x \rVert`, `\mid`, and `\det(A)`. Do not use `\color` or `==highlight==` inside math.
 
-- **Teach the mathematical tool before applying it (No `"Recall that..."` Shortcuts):** Declare every required prerequisite sub-technique upfront, and never assume unintroduced integration/differentiation/algebra/notation tools (`\sum_{i=1}^N` indexed summation, differential elements `dA`/`dq`, one-sided limit superscripts `R^+`/`R^-`, `[F(u)]_a^b` definite-integral bracket notation, indefinite integration `+ C` / `= const` when only definite integrals were assumed, inverse-function steps like `e^{\ln X} = X`, improper `t \to \infty` limits, chain/product/quotient rules, power-rule antiderivative, `d/du \ln\lvert u \rvert`, log change-of-base `\log_b x`, or difference-to-quotient log law `\ln a - \ln b = \ln(a/b)`—never mislabeling this algebraic identity as the *"quotient rule"*), relation/comparison/asymptotic operators ($\subseteq$, $\ll$, $\gg$, $\propto$, $\sim$, multi-variable/quadratic `$O(n+m)$` or `$O(n^2)$`, comma joint notation, dummy index substitutions), or inverse/equivalence rearrangements (`P(A) = O/(1+O)`) without building them cleanly from the declared beginner baseline first. When citing an external approximation result (such as expected probe counts or series estimates), unpack every denominator factor, zero-boundary check, and idealization locally rather than leaving it naked. Before invoking an approximation, optimization technique, or calculus identity on a multi-sample, multidimensional, or multi-regime target, introduce it first on a simple one-variable or single-sample case, explain each term intuitively, and map the simple symbols onto the target problem. Never skip non-obvious intermediate algebraic steps (such as conjugate rationalization, trig sum-to-angle shifts, or $2\times 2$ linear solves into prose).
-- **Bottom-Up Composite Reductions & Multi-Regime Solution Origins:** Whenever deriving or applying a composite reduction recipe (such as voltage dividers, parallel resistor combinations, Thévenin equivalence, or sequential updating under conditional independence) or whenever one governing equation splits into multiple solution regimes across a threshold, **derive the reduction or unifying substitution visibly from fundamental conservation/constitutive/probability laws first** before using it as a working shortcut. When extending a positive-gap derivation (`V_0 > 0`) to signed or negative gaps, justify `|\Delta v|` / absolute-value sign preservation explicitly.
-- **Explain equation anatomy & mathematical behavior near introduction:** Explain every consequential symbol, index, summation limit, denominator, sign, power, root, logarithm, normalization term, dimension, unit, and constraint *locally where first used* rather than deferring to a trailing notation table. Never cite a derived expression inside visible `Where:` bullets or prose when its derivation sits only inside a collapsed `-` fold, never tease a future-chapter formula or inequality bound without defining every symbol and strictness condition (`<` vs `\le`) locally first, and verify sign/absolute-value correctness across negative initial or boundary inputs (`|x_0|` vs. `x_0`). Explain **mathematical behavior** rather than leaving static equations inert: what makes the output increase/decrease, what happens at zero-parameter or boundary values, when assumptions change, whether a trend is **monotonic vs. a general tendency**, whether values are bounded, and what transformations leave the result invariant.
-- **Model-to-example equation consistency (Operational Procedure):** Follow these six steps whenever connecting a governing mathematical formulation to a worked numerical trace across any quantitative discipline (machine learning, physics, statistics, engineering):
-  1. Identify the governing model or physical equation in general form.
-  2. Identify every parameter, initial state, constant, sign, and convention used in the worked example.
-  3. Match each parameter and operation explicitly back to the governing equation.
-  4. If a parameter (e.g., an intercept, baseline $F_0$, step/learning rate $\eta$, damping constant, or unit conversion) is absorbed into a term or uses an alternative sign convention, declare that equivalence explicitly upfront before computing.
-  5. Execute the numerical trace strictly under that same formulation.
-  6. Inspect the whole artifact—including governing equations, prose, tables, decision rules, traps, captions, questions/answers, examples, and companions where present—for contradictory applicability claims, dropped prefactors (e.g., $\frac{1}{2}$), sign/ratio mismatches, or hidden parameters. Check each consequential claim on its own terms; a correct worked example does not validate a separate usage rule.
-  7. **Executed Numerical, Boundary, Summation-Endpoint, Prose-Ratio & Visual-Landmark Verification:** Whenever a safe runtime (`python3`, etc.) is available, execute a verification script in an external scratch directory reproducing **every** numerical example, table cell, **boundary edge case on inequalities** ($E = 0$, $n = 0$, $V = 1$, empty/single states), **finite summation endpoint bound** (`\sum` upper-limit exactness), **qualitative comparison ratio stated in prose**, **described curve sign/zero-crossing landmark**, and every sub-question of every practice-problem answer before finalizing—never estimating comparative magnitudes, series sums, or boundary inequalities by eye. Also unpack rounding/floor/ceiling symbols ($\lfloor x \rfloor$, $\lceil x \rceil$) visibly at first use.
-  8. **Convention Lock Contract:** For classifiers, iterative learners, and threshold rules (e.g., Perceptrons, SVMs, piecewise functions), lock **one** label convention (`y_i in {-1, +1}` vs `{0, 1}`), **one** explicit $z = 0$ boundary tie policy (e.g., $\hat{y} = \operatorname{sgn}(z)$ with mistake condition $y_i(\mathbf{w}^\top\mathbf{x}_i + b) \le 0$ triggering an update whenever $z = 0$), **one** loss formula, and **one** symbol set across every equation, table, code snippet, and Mermaid diagram.
-  - *Completion condition:* The worked example can be reconstructed directly from the governing model without introducing unexplained parameters or conventions.
+### Consistency, Precision, and Verification
 
-<example type="contrastive" topic="model-to-example-consistency">
-- **Insufficient:** States an additive update $\hat{y}_i = \sum_{k=1}^{K} f_k(x_i)$, then runs a numerical trace starting from baseline $\hat{y}^{(0)} = F_0$ and scaling trees by $\eta$ without showing $F_0$ or $\eta$ in the governing equation (or in physics/statistics, writes $E = mc^2$ or $\mathcal{L}(\theta)$ while evaluating with an unintroduced shift or penalty weight).
-- **Preferred:** Writes the governing equation matching the trace—such as $\hat{y}_i^{(t)} = F_0 + \sum_{k=1}^{t} \eta\, f_k(x_i)$ with $\hat{y}_i^{(0)} = F_0$—or explicitly states an absorption convention (e.g., absorbed intercept $F_0 = f_0$, step scale $\eta = 1$) before the worked example begins.
-*(Transferable principle: align governing symbols with numerical steps cleanly across every quantitative subject without forcing boosting notation onto unrelated topics.)*
-</example>
-- **Keep essential reasoning, domain-shift proofs, visible constant bridges, & objective-required proofs visible (Derived-Formula Parity):** Read the main theory with all formula, derivation, and prerequisite folds closed. Every open paragraph, open (`+`) worked example, checkpoint, and answer fold must stand cleanly without depending on a symbol, sign convention, identity, underived earlier numerical preview, or prerequisite hidden inside a collapsed (`-`) fold or deferred to a later section: establish sign conventions and define every symbol visibly before running any signed calculation or composite formula, show symbolic constant expressions visibly before numeric substitution, briefly explain the intuitive origin of every derived constant whenever a bound is shown visibly above a collapsed fold, derive any periodic/domain-shift extension (`[-L, L]` $\to$ `[c, c+2L]`) before testing shifted domains in tables or problems, keep any inside-fold proof restricted to already-taught identities, verify inside-fold checks against the **exact** derived formula (no un-derived numeric offsets), and use aligned multi-line equations rather than compressed chains or formula-stuffed tables. **Never collapse or omit any general case of a proof/derivation when proving or deriving it is part of the declared Learning Objectives**—keep `Theorem` $\to$ `Proof Strategy` $\to$ complete general `Proof` $\to$ `Interpretation` visible rather than proving only a single concrete pair (`m=1, n=2`) or hiding the general proof in a `-` fold. In `M4` worked solutions or when the derivation itself is the principal objective, keep the full derivation directly visible.
+Lock one convention and symbol set across prose, tables, code, and diagrams. Keep full numerical precision during intermediate steps. Round only displayed results and mark rounded values with `\approx`.
 
-Use a natural structure for the material (hypotheses and proof for a theorem, model and criterion for an estimator, governing relationship and state trace for an algorithm), mapping concrete calculations onto general terms and referring back to interpret outcomes or boundaries (or leading directly with formal definitions when warranted).
+If Python or a safe runtime is available, verify every calculation, summation bound, edge case, and ratio in `/tmp`. Otherwise label unexecuted code checks `Static review only; not executed.`.
 
-### Required Coverage and Derivation Ownership
+## Examples
 
-Every distinct consequential derivable relationship in comprehensive theory needs a complete derivation, subject to the source permissions above. For the [primary computational mathematics route](../docs/blueprints/subjects/mathematics.md) where calculation is the objective, cover the origin, conditions, and application of central tools at the depth needed for correct use and reconstruction. Reserve complete derivations for results whose justification is an objective or is needed to select, reconstruct, or validate the method. A familiar supporting identity can receive a concise anchor with its conditions. Keep requested derivations and proofs complete and visible. Derive the topic's central results locally, in visible prose or a formula fold—**never smuggle un-derived formulas (like $\sin x$ or $\cos x$ series) or unproven convergence sets (like `"All x"`) inside a Standard Reference Table without first deriving them and establishing convergence (e.g., Ratio Test or $\lim_{n\to\infty} R_n(x)=0$)**. For a result already derived in the chapter, point back to its section. If an essential prerequisite is unfamiliar, explain locally the part required for the next step. A brief anchor or accessible canonical link can support an established prerequisite or an optional extension. Verify that any cited derivation is accessible and uses compatible assumptions and notation. Disclose source-prohibited derivations as gaps.
+### Vertical Aligned Derivation
 
-### Complete Expandable Derivations *(Separated by Purpose)*
+```markdown
+$$
+\begin{aligned}
+v^2 &= u^2 + 2as \\
+0 &= 10^2 + 2(-10)h \\
+20h &= 100 \\
+h &= 5\text{ m}
+\end{aligned}
+$$
+```
 
-When a reasoning unit needs a local expandable derivation (and is **not** a proof required visibly by a declared Learning Objective), attach one concise callout after its principal result with a specific title (`> [!example]- Derivation: <Concise focus>` or `> [!example]- Proof: <Concise focus>`—never combine unrelated proofs or emit generic titles like *"Understand this formula step by step"*). Keep visible prose focused on motivation, turning points, and consequences, placing full step-by-step algebra inside the fold without duplicating visible steps. Give distinct local results separate folds, keep derivations already inside worked solutions or visible requests in place, and cover objective, premises, assumptions, applicable identities, notation/units, permitted intermediate steps with rationale, interpretation, and an independent check (limiting case, numerical test, or counterexample—never mere substitution or paraphrase).
+### Table-Safe Math Notation
 
-### Mathematical Understanding Test *(Apply to Key Formulas & Objectives)*
-
-Before marking a mathematical unit complete, verify that a thoughtful learner can answer every applicable question from the text (plus its closed/open derivation):
-- **Why each transform or operator?** (e.g., *why a logarithm, negative sign, square, norm, or inner product is used instead of a simpler alternative*)
-- **Why this term structure?** (e.g., *why terms sum, average, normalize, or cancel in this exact form*)
-- **Why is each intermediate step valid?** (*what theorem, algebraic identity, linearity/independence condition, or domain restriction permits the transition*)
-- **What assumptions, sensitivity, and limits govern it?** (*where the formula holds, how outputs respond when inputs or parameters shift, and what breaks at boundaries or edge cases*)
-
-### Classify the Relationship Before Explaining It
-
-| Relationship | Treatment |
-|---|---|
-| Derived formula or identity | Justified steps from established results |
-| Definition, axiom or convention | Meaning, motivation and applicability |
-| Modeling assumption or empirical law | Rationale or evidence, alternatives and validity conditions |
-| Theorem | Hypotheses, valid proof and implications |
-| Approximation | Starting relation, simplifying assumptions and error or validity regime |
-| Algorithm update | Mathematical justification, role of each term and a trace where helpful |
-| Evaluation metric | Construction from error, count, ranking or probability quantities |
-| Intermediate or reused formula | Explain locally in its parent unit or reference its canonical derivation |
-
-## 3. Mathematical Dependencies & Depth
-
-Establish unfamiliar identities before their first dependent use, giving familiar prerequisites a short anchor where sufficient. Climb the abstraction ladder proportionally to the learner's preparation without repeating elementary math unnecessarily. When component-to-matrix reasoning clarifies a vectorization, derive a representative component, show the indexed sum, and assemble the matrix form; for a naturally matrix-defined object, start at matrix level and unpack relevant rows, columns, or operator actions. Justify shapes, transposes, and reductions wherever they matter.
-
-Distinguish scalar quantities from general multidimensional ones (for example, a scalar second derivative for single-output objectives versus a Hessian matrix in general multidimensional optimization). Distinguish exact optima of an *approximated* surrogate objective from optima of the true underlying objective, and state exact validity conditions (such as smoothness, convexity, additivity across observations, positive curvature, or omitted penalty terms like $L_1 = 0$) instead of making overbroad claims about arbitrary functions.
-
-Choose a derivation strategy that exposes the relevant structure: an indexed expansion for shapes, a geometric argument for invariance, or a Taylor model for a local update. After a consequential result, interpret a useful implication such as a stationarity condition, changed assumption, or limiting case. Where parameter behavior matters, provide static mathematical exploration—showing how changing a quantity affects outcomes via static curves, comparison tables, numerical examples, limiting cases, and prediction exercises without introducing executable interactive components, custom scripts, or plugin dependencies. When it serves the objective, translate between a formula and its geometry, computation, or numerical realization. A short inverse problem can check whether the reader can reconstruct an input or assumption from an outcome.
-
-Retain consequential assumptions, algebra, examples and limitations. Give longer arguments room or split broad topics into coherent chapters. Keep advanced alternative proofs and generalizations optional unless they are part of the requested scope.
-
-## 4. Mathematical Typesetting, Vertical Alignment, Equation Width & Worked Examples
-
-### Inline vs. Display Math, Delimiters & Promoted Definitions
-- **Inline vs. display selection & promoted primary definitions:** Reserve `$...$` inline math strictly for single symbols, short expressions, small numbers, and brief conditions embedded naturally in prose. Never pack multi-step numerical arithmetic, chained algebraic substitutions, or iterative update steps inline inside prose paragraphs; promote all substantial calculations, primary model equations, major definitions, loss/objective functions, theorems, update rules, probability distributions, derivations, proofs, matrix expressions, and complex fractions into dedicated, spaced `$$...$$` display blocks surrounded by blank lines.
-- **Standardize display-math delimiters:** Place opening and closing `$$` on dedicated delimiter lines flush left in body prose for all substantial and multiline display equations (avoid attaching `$$` directly to `\begin{aligned}` or `\end{aligned}`; never 4-space indent equations into code blocks and never wrap ordinary LaTeX in code fences). Short single-line display equations may remain valid only where consistent and unambiguous; preserve `>` quoting inside callouts and list indentation, and never apply blind global regex replacements across mathematical environments.
-- **Mandatory vertical alignment, column uniformity & rendered width control:** Organize multi-step derivations and inequality chains vertically inside `aligned` (aligning at `=`, `\approx`, `\le`, `\ge`, or `\implies`), preserving step order and validity conditions. Crucially: (1) keep `&=` alignment uniform across rows inside the same `aligned` block—never mix `LHS &= RHS` with `LHS \\ &\quad = RHS` in sibling equations, never leave row 1 without `&=` if continuation lines use `&=`, place `\boxed{...}` outside `aligned` (or around a clean single-row equation), and indent continuation products (`&\qquad \cdot`, `&\qquad \times`) clearly past `=`; (2) optimize primarily for **clean rendered readability without horizontal overflow on `360–390px` mobile panes** (`mobileAudit.clippedScrollBlocks == 0`)—apply a **static fallback width heuristic** keeping each logical `\\`-separated `aligned` row and every single-line `$$` block under **`~45–50` rendered characters** (`~38–42` inside callouts), splitting 3-part chained equalities (`\int P\,dV = [G(V)]_{V_i}^{V_f} = G(V_f) - G(V_i)`), **`\text{...}` verbal inequalities**, and **`\implies` / `\iff` implications** across vertical `aligned` lines (`&=`, `&\implies`), keeping mixed math+code table cells under **`~35` chars**, and enforcing the **Matrix-per-Row Mobile Cap**: place **at most two $2\times 2$ matrices on any `aligned` row in prose** (and **at most one matrix product per row inside callouts**, e.g., splitting `A^2 = [...] [...]` and `= [...]` onto separate `&=` lines when needed); (3) **never chain two independent equations onto one horizontal line with `\qquad`** (stack them cleanly inside `aligned` or `gathered`); (4) standardize on `\frac` inside `$$ ... $$` display blocks (never mixing `\tfrac` inside `aligned`); and (5) keep all symbols in LaTeX rather than code backticks and never omit intermediate algebraic steps.
-- **Explain non-obvious steps, consistent subscripts, & micro-examples in prose:** Never skip intermediate algebraic transformations, identity rearrangements, substitutions, or unit conversions; **never** link two independent identities with a false causal `"Because A, B"` connector; **never** reuse the same letter or reserved subscript (`I_3` for `3I` vs $3\times 3$ identity) for distinct quantities in nearby prose/tables without an explicit scope guard or distinct notation; and reuse identical subscripts across body sections and closing summaries. Accompany abstract laws or normalizations with one crisp **numeric micro-example**, note explicit rounding precision whenever displayed rounded totals differ slightly from exact sums, and include core governing derivatives/updates in closing quantitative summaries where applicable.
-- **Split oversized composite formulas vs. vertically group coupled updates:** Never pack multi-part definitions or long regularized/constrained objectives onto one wide horizontal line—define composite expressions incrementally or across clean `aligned` lines, and move side conditions to adjacent prose or a second row. Conversely, group genuinely coupled compact equations vertically without overflowing narrow screens.
-
-### Equation Width Analysis, Overflow Prevention & Supported Environments
-Source character count is an imperfect proxy for rendered width (a long command name may render narrowly, while a compact matrix or chained inequality overflows). Measure or inspect rendered width whenever supported and watch for **ten width review signals**: (1) numerous chained equalities, (2) multiple chained inequalities, (3) several independent formulas on one line, (4) repeated `\qquad` horizontal spacing, (5) wide matrix environments, (6) large nested fractions, (7) long subscript expressions, (8) oversized `\boxed{...}` blocks, (9) wide equations inside nested containers or callouts, and (10) expanded polynomial or product-sum identities with several parenthesized factors.
-- **Smallest-meaningful-correction ladder:** Apply the lightest fix that restores readability without dropping mathematical meaning: (1) align a derivation vertically, (2) split independent mathematical objects, (3) introduce intermediate notation, (4) separate explanation from mathematics, (5) move math out of a table, (6) move math out of a narrow callout, (7) choose a cleaner environment, or (8) allow intentional horizontal scrolling for genuinely wide matrices without clipping or shrinking text unreadably.
-- **Literal TeX escaping:** Verify the saved Markdown rather than the string literal used to write it. A spacing command such as `\,` has one backslash; doubling it into a row break changes the displayed equation. Use `\\` only for intended mathematical row breaks in a suitable environment, and inspect integral differentials and punctuation in the rendered result; balanced delimiters alone do not establish correct mathematical presentation.
-- **Renderer-safe environments & selective `\boxed{...}`:** Stick to KaTeX/MathJax-supported environments (`aligned`, `gathered`, `cases`, `split`, `matrix`, `pmatrix`, `bmatrix`, `vmatrix`). Never emit unsupported custom macros, `==highlight==`, `\color{...}`, or raw HTML spans inside math. Reserve `\boxed{...}` strictly for primary governing formulas, final derivation results, major theorems, and compact vertically grouped update rules—never box intermediate steps or oversized wide blocks.
-
-### Callouts, Table Math, Local Notation & Consistency
-- **Callout & list math:** Inside Obsidian callouts, quote every interior line—including display-math lines and interior blank lines—with `>`, and leave an unquoted blank line after exiting the callout. Inside lists, indent equations consistently with the enclosing list item so list containment stays intact.
-- **Table delimiters:** Keep table math short and single-line (no derivations, wide matrices, or multiline equations in cells). Inside Markdown tables, avoid raw vertical pipes splitting cells by using unambiguous LaTeX commands instead of `\|`: `\lvert x \rvert` (or `\left\lvert \dots \right\rvert`) for absolute value/cardinality, `\lVert \mathbf{x} \rVert_2` for norms, `P(A \mid B)` for conditional probability, `\{x \mid x > 0\}` for set-builder notation, and `\det(A)` (or display `vmatrix` outside tables) for determinants.
-- **Local notation (`Where:`) & global Notation Reference tables:** Define newly introduced symbols at or before first meaningful use. Follow primary equations with a compact `Where:` table when helpful without bloating trivial one-line expressions. In comprehensive trailing **Notation Reference** tables (`| Symbol | Meaning | Domain / Shape |` or `Units`), give each independently meaningful variable its own dedicated row rather than merging unrelated variables together. Respect domain conventions (scalars, vectors `\mathbf{x}`, matrices `X`, indices, derivatives, logs, units) and never switch notation across sections or visuals without an explicit note.
-
-### Adaptive Worked-Example Structure & Zero-Duplication Policy
-Present substantial worked examples under descriptive ordinary headings (`### Worked Example — <Concise Focus>`) rather than giant callouts, **selecting the structure that fits the example's complexity and educational purpose** instead of mechanically emitting every label (`Problem statement`, `Given`, `Find`, `Relevant formula`, `Final result`, `Interpretation`) on every example:
-
-| Example Type | Preferred Adaptive Structure |
-|---|---|
-| **Simple substitution** | Context, calculation, result |
-| **Numerical problem** | Given, find, solution (with interpretation) |
-| **Multistep computation** | Data, governing formula, numbered bold block labels (`**Step 1 — ...**` or example-scoped `#### Example 2, Step 1 — ...` with vertically `aligned` arithmetic—never repeating identical `#### Step N` headings across examples), result & check |
-| **Iterative algorithm** | Initialization, detailed first representative transitions, compact iteration state-trace tables, **final iteration summary table**, and **separate unseen-observation inference subsection** |
-| **Formal proof** | Assumptions, theorem statement, proof strategy, structured argument, interpretation |
-| **Conceptual explanation** | Scenario, causal reasoning, interpretation |
-| **Code example** | Purpose, code snippet (scratch-verified when safe compiler/interpreter available; otherwise labeled static review only), explanation, expected output |
-| **Comparison** | Comparable criteria and regime implications |
-
-- **Zero-duplication rule, complete final loss & separate unseen inference:** State each parameter, dataset, and target quantity **once** in its clearest location (e.g., a compact **Model Parameters** display block or structured input table)—never duplicate the same numbers across the heading, problem statement, `Given` list, and calculation introduction. For iterative optimization traces, always compute and display the **post-update objective/loss value on the final iteration** inside the Final Iteration Summary Table (and distinguish continuous loss reduction from threshold-dependent discrete predictions when predictions stay unchanged at a fixed threshold). When an iterative example concludes with inference on a new test point, separate it cleanly into its own `#### Prediction on an Unseen Observation` subsection (`Input` $\to$ `Score` $\to$ `Output` $\to$ `Decision`) rather than burying unseen inference inside a closing paragraph.
-- **Consistent label punctuation:** Match [authoring_rules.md](authoring_rules.md)—use `**Label:** ...` for inline labels and bare `**Standalone Label**` for block headers consistently throughout each note.
-
-### Numerical Precision, Bounds Verification & Code Alignment
-- **Numerical precision & rounding consistency:** (1) Compute using full internal precision; (2) preserve full-precision intermediate values across multi-step traces; (3) round **only** displayed results; (4) use a consistent number of decimal places within an example; (5) distinguish exact equalities (`=`) from rounded values (`\approx`, e.g., $\hat p_{\text{new}} \approx 0.5158$); (6) never feed previously rounded display values back into downstream calculations unless explicitly teaching manual approximation; and (7) independently verify consequential numerical results rather than copying unverified numbers.
-- **Arithmetic, bounds & tie-policy verification:** Manually verify arithmetic, algebra, derivations, signs, dimensions, units, domains, derived table columns/ratios (e.g., $k_{\text{cat}}/K_M$, gains, probabilities), parameter bounds (upper and lower bounds on discrete counts/sizes), zero-denominator cases, index consistency, quantifier conditions, and exact equality/inequality & tie-policy assumptions behind bounds or pruning rules (explicitly stating whether strict `>` vs. non-strict `>=` depends on retaining ties, whether a bound is universal or conditional, and separating verified mathematical invariants/monotonicity from empirical tendencies). For consequential numerical results and derived table entries, perform an independent static cross-check proportional to quantitative scope—such as re-substitution, order-of-magnitude/exponent check, dimensional check, or limiting-case check—rather than trusting copied values.
-- **Framework operator alignment:** Verify NumPy/framework operators (`@` vs. `*`, `**` vs. `^`, reduction axes, integer vs. float division, broadcasting, gradient sign, finite-precision cancellation/overflow guards).
+```markdown
+| Quantity | Expression | Condition |
+|---|---|---|
+| Norm | $\lVert \mathbf{w} \rVert_2$ | Real vector |
+| Conditional | $P(A \mid B)$ | $P(B) > 0$ |
+```

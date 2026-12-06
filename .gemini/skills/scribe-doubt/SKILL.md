@@ -1,6 +1,6 @@
 ---
 name: scribe-doubt
-description: Answer a learner's question strictly from existing Obsidian vault notes with exact wikilink citations. Use for read-only questions about notes already in the user's vault.
+description: Answer a learner's question strictly from existing Obsidian vault notes with exact wikilink citations. Use for /scribe-doubt or read-only questions about notes already in the user's vault.
 ---
 
 # scribe-doubt
