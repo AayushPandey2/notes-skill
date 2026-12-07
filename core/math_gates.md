@@ -26,7 +26,7 @@ Derive composite shortcuts from basic laws before using them. Show every non-tri
 
 Put opening and closing `$$` delimiters on separate lines. Place strictly **one equation** inside each `$$ ... $$` block, or one step per `\\` row inside `aligned`. Never pack two formulas on one line separated by `,`, `;`, or `\qquad`.
 
-Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap only the final RHS result in `\boxed{...}`. Keep `=`, `\approx`, and inequality operators outside the box.
+Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap the complete final RHS result in `\boxed{...}`—never box only one addend or factor. Keep `=`, `\approx`, and inequality operators outside the box.
 
 Keep each `aligned` row under 50 rendered characters in prose and under 42 characters inside callouts. Place at most two small matrices on one row. Use `\frac` instead of `\tfrac` inside display blocks.
 
@@ -34,7 +34,7 @@ Inside Markdown tables, avoid raw pipes by writing `\lvert x \rvert`, `\lVert x 
 
 ### Consistency, Coverage, and Verification
 
-Lock every named sign, coordinate, or counting convention across prose, tables, code, and companions. Never mix payload-only comparisons with container-access probes inside one table or across sibling files. In sign arguments and contradiction proofs, verify paired directional labels independently. Confirm that vector orientation and qualitative polarity agree under the assumed hypothesis. If a competing textbook convention is common, add one 2-line contrast warning.
+Lock every named sign, unit, operation label (such as MACs versus FLOPs), coordinate, or counting convention across prose, tables, code, and companions. Never mix payload-only comparisons with container-access probes across files. Verify paired vector and polarity directions independently in sign arguments. Add a 2-line warning if competing textbook conventions exist.
 
 Keep full intermediate precision and mark rounded displays with `\approx`. Match final significant figures to displayed constants or state internal precision. State the exact baseline for relative gains or losses rather than absolute efficiency fractions.
 
@@ -42,7 +42,7 @@ Verify every asymptotic term (*linear*, *quadratic*, *exponential*) and $O(\cdot
 
 When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example.
 
-If Python runs safely, verify every prose number, callout answer, bound, and intermediate derivation step at asymmetric inputs. Test differential sensitivity formulas with small perturbations (`<= 5%`), or contrast them with exact finite differences. Otherwise note static review only in chat.
+If Python runs safely, verify every literal printed number, inline arithmetic difference, binary/decimal unit divisor (`1024` versus `1000`), bound, and intermediate derivation step at asymmetric inputs. Test iterative bound solvers against closed-form formulas at boundary thresholds, and test sensitivity formulas at `<= 5%` perturbations. Otherwise note static review only in chat.
 
 ## Examples
 

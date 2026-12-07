@@ -24,7 +24,7 @@ Source limits override default bundle plans. If `R-S0` omits exercises or labs, 
 
 ### Claim Verification and Contradictions
 
-Search snippets never verify a claim. Inspect the actual supporting passage and cite exact locators (`page`, `section`, `timestamp`, or deep URL without bare root domains).
+Search snippets never verify a claim. Inspect the actual supporting passage and cite exact locators (`page`, `section`, `timestamp`, or deep URL without bare root domains). Verify exact installment, essay, or opinion numbers when attributing quotes from multi-part primary series.
 
 Check source independence so derivative summaries do not inflate corroboration. Label preprints explicitly as preprints.
 

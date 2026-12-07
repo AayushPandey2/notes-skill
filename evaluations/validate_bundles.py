@@ -187,6 +187,10 @@ def inspect(target: Path, rules_path: Path = DEFAULT_RULES, complete_only: bool 
             elif math_open and r"\qquad" in stripped and not stripped.lstrip().startswith("&\\qquad"):
                 if stripped.count("=") >= 2 or ("," in stripped or ";" in stripped):
                     defect(p, "display-math", n, "Horizontal \\qquad multi-equation packing is prohibited; place one formula per line")
+            if math_open and re.search(r"\\boxed\{[^{}]*&", stripped):
+                defect(p, "display-math", n, "Alignment tab '&' inside \\boxed{...} breaks KaTeX; wrap only RHS in \\boxed{}")
+            if math_open and re.search(r"\\boxed\{\s*(?:=|\\approx|\\le|\\ge|<|>)", stripped):
+                defect(p, "display-math", n, "Relational operator inside \\boxed{...}; place operator outside the box")
 
             heading_match = re.match(r"^(#{1,6})\s+(.+?)\s*$", line)
             if heading_match:
@@ -208,12 +212,20 @@ def inspect(target: Path, rules_path: Path = DEFAULT_RULES, complete_only: bool 
                 seen_headings.add(key)
 
             inline_stripped = re.sub(r"(`+).*?\1", "", line)
+            if r"\$" in inline_stripped:
+                defect(p, "currency-math", n, "Escaped currency '\\$' collides with LaTeX math delimiters; use ISO codes like 'USD 100' or words")
+            if not math_open:
+                for span in re.finditer(r"(?<!\\)\$([^\n$]+?)(?<!\\)\$", inline_stripped):
+                    if re.search(r"(?:\b[a-z]{2,}\s+){4,}[a-z]{2,}", re.sub(r"\\[a-zA-Z]+\{[^}]*\}", "", span[1])):
+                        defect(p, "currency-math", n, "Inline math span contains 5+ prose words (probable unescaped currency '$' collision)")
             for pat in denied_patterns:
                 raw_ids = {"NO-HEADING-LATEX", "NO-HEADING-DUNDER", "NO-OBSIDIAN-PLUGINS", "NO-INTERNAL-LEAK"}
                 target_line = line if pat["id"] in raw_ids else inline_stripped
                 if pat["regex"].search(target_line):
                     defect(p, pat["id"], n, pat["reason"])
 
+            if re.match(r"^\s*>\s*>\s*\[!", line):
+                defect(p, "callout-nesting", n, "Nested callout syntax (> > [!) breaks rendering; place [!success]- Answer as a top-level sibling")
             if re.search(r"\[!success\]-", line):
                 answers += 1
             if re.match(r"^(?:\*\*)?Q\d+[.:]", stripped):

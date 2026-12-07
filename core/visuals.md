@@ -20,15 +20,15 @@ Use `image_acquisition_mcp` across richly labeled sources (OpenStax, d2l.ai, Sta
 
 Compare 3 to 5 candidate URLs and inspect top candidates via `read_file` before saving. If viewing is unavailable, omit unverified images and log `image_inspection: unavailable_unverified`.
 
-Never embed a missing local path. Reject wrong-scope, unlabeled, blurry, or watermarked candidates. Inspect every saved image via `read_file` before writing alt text, captions, or prompts. Verify arrow orientations (into/out of, left/right), sub-panel exceptions, and printed labels. Reconcile differing panel indices, caption dates, or parameter dimensions in the setup, and target the prompt to the cited panel. Add `*Source: [Page Title](url)*`, plus creator and license if stated.
+Never embed a missing local path. Reject wrong-scope, unlabeled, blurry, or watermarked candidates, plus figures showing terminal cases that hide the active mechanism or retain unexplained labels. Inspect every saved image via `read_file` before writing alt text, captions, or prompts. Verify each edge color, region intersection, arrow direction, profiler span, sub-panel exception, and printed label individually—never assume diagram symmetry. Reconcile differing panel indices, caption dates, parameter dimensions, or notation variants inline, and target prompts to cited landmarks. Add `*Source: [Page Title](url)*`, plus creator and license if stated.
 
 ### Mermaid Diagram Rules
 
-Reserve `mermaid` strictly for workflows, states, and decision trees. Check flowcharts chronologically so preprocessing precedes execution, and tuning follows fitting. Match every diagram branch order and edge condition verbatim against implemented control flow.
+Reserve `mermaid` strictly for workflows, states, and decision trees. Check flowcharts chronologically so preprocessing precedes execution, and tuning follows fitting. Match every diagram branch order, tolerance/config guard, and edge condition verbatim against implemented control flow.
 
-Default to `flowchart TD` for four or more nodes; use `flowchart LR` for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX. Wrap labels with punctuation in double quotes.
+Default to `flowchart TD` for four or more nodes; use `flowchart LR` for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX, and limit lateral fan-out so mobile diagrams stay legible (`<= 700px` wide). Wrap labels with punctuation in double quotes.
 
-Every threshold diamond (`>` or `<`) must cover equality (`=`) explicitly. Use three branches (`>`, `=`, `<`) or `>=` and `<`. Match adjacent prose counts and labels to exact diagram nodes. Place diagrams after defining all depicted terms.
+Every threshold diamond (`>` or `<`) must cover equality (`=`) explicitly. Use three branches (`>`, `=`, `<`) or `>=` and `<`. Keep compound (`and`/`or`) decision conditions mutually exclusive using explicit disqualifiers. In diagnostic decision trees, branch on normalized ratios or state regime preconditions before specialized fixes. Match adjacent prose counts and labels to exact diagram nodes. Place diagrams after defining all depicted terms.
 
 ### Three-Part Framing and Answers
 

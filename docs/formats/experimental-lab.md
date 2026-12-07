@@ -10,12 +10,12 @@ Generate `<Topic> - Experimental Lab.md` **only** when the topic requires practi
 
 Include these six sections in order when a lab is eligible:
 
-1. **Setup and Prerequisite Lock:** State exact language, tool versions, and dependencies. Restrict every construct and API to syntax taught visibly earlier.
+1. **Setup and Prerequisite Lock:** State exact language, tool versions, and dependencies. Restrict every construct to taught syntax and keep deferred-guard claims synced with code.
 2. **Predict-Before-Run Hypothesis:** Ask the learner to predict the output before running. Verify every number in the prediction answer by executing the formula.
-3. **Complete Runnable Implementation:** Explain every function's assumptions and input guards, qualifying any check deferred to challenges. Include input validation, float or edge guards, a `main` driver, and verified `stdout`.
+3. **Complete Runnable Implementation:** Document parameter bounds on every Lab class and helper, qualifying checks deferred to challenges. Include validation, edge guards, a `main` driver, and verified `stdout`.
 4. **Controlled Parameter or Ablation Table:** Vary one parameter or condition at a time while holding others fixed. Record exact numerical changes in a compact table.
-5. **Break It on Purpose:** Show one self-contained buggy variant and its wrong output. Explain the root cause and show the fixed code.
-6. **What the Output Shows and Challenges:** Interpret domain meaning after each run. Close with 2 to 3 learner modification challenges, each with collapsed `> [!hint]-` and `> [!success]-` folds.
+5. **Break It on Purpose:** Show one standalone buggy snippet and one standalone fixed snippet (runnable individually without `NameError`), with observed `stdout` below both.
+6. **What the Output Shows and Challenges:** Interpret domain meaning after each run. Close with 2 to 3 challenges (`> [!hint]-` and `> [!success]-`), verifying each edit inside the full Section 3 script with its RNG state.
 
 ### Language Policy and Integrity
 

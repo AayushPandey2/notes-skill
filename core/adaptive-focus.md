@@ -14,9 +14,9 @@ Cover core operational pillars natively. Include scaling formulas, parameter beh
 
 When an objective includes implementation, place all code in one dedicated implementation section. Never scatter fragments under unrelated headings. Build a complete runnable program with validation, edge-case guards, the core loop, output checks, and standard libraries.
 
-Put every test or edge case mentioned in prose inside `if __name__ == "__main__"`. Place the verified `stdout` block immediately below every runnable script so learners confirm local runs. When teaching a scratch implementation, include a 5-to-8-line standard-library equivalent with a preprocessing pipeline when relevant.
+Run exact deterministic inputs, flags, and worked prose cases inside `if __name__ == "__main__"` so printed `stdout` matches text verbatim. Confirm every print label matches its exact function call arguments, and execute each fenced script standalone without `NameError`. Include a 5-to-8-line library snippet when relevant, initializing minimal placeholder variables.
 
-Explain unfamiliar syntax before use. Validate input lengths and shapes (`ValueError` on mismatch instead of silent truncation). Enforce every docstring type, `isfinite`, and domain guard in all helper functions, not only the entry point. Apply cycle and boundary guards to every algorithm phase (never guard search without guarding follow-up mutations). Guard float saturation and domain crashes (such as `0.0` or `1.0` entering `log(0)`). Verify physical output invariants (such as non-negative magnitudes via `abs`) and step-size stability bounds in iterative solvers. Document exact parameter float or domain bounds inside function docstrings, and test extreme inputs in `/tmp`.
+Explain unfamiliar syntax before use. Validate lengths and shapes (`ValueError` on mismatch). Exclude `bool` on numeric inputs, verify `isinstance(..., bool)` on flags, and enforce vector invariants (such as probability sums equal to `1.0`) in all helpers. Apply termination guards to every loop phase, guard float saturation, verify non-negative magnitudes via `abs`, and verify solver step stability. Document parameter and output bounds in docstrings, and test extremes in `/tmp`.
 
 ### Four Skill-Driven Archetypes
 

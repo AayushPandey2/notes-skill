@@ -8,7 +8,7 @@
 
 Use one `# Title` heading per note. Use `H2` to `H4` in strict order without skipping levels. Keep headings unique, in Title Case, and free of raw `$` math or `__dunder__` tokens.
 
-For long notes, add a clickable Table of Contents below `## Learning Objectives`. Check every `[[#Heading]]` anchor against final saved headings.
+For long notes, add a clickable Table of Contents below `## Learning Objectives`. Use `[[#Heading]]` wikilinks instead of numbered prose section pointers, and check anchors against final headings.
 
 ### Visual Rhythm, Spacing, and Hygiene
 
@@ -16,7 +16,7 @@ Keep explanatory paragraphs to 3–5 lines and under six sentences. Never place 
 
 Encode files in UTF-8 with LF line endings and one trailing newline. Place one blank line before and after headings, lists, equations, tables, code fences, and callouts. Quote every interior blank line inside callouts with `>`.
 
-Do not nest callouts three levels deep. Replace nested hint-and-answer boxes with flat `### Concept Checkpoint` sections.
+Never nest callouts inside another callout (`> > [!`). Keep prompts visibly open in prose or top-level blocks, followed by a sibling `> [!success]- Answer`.
 
 ### Unified Callouts, Error Blocks, and Tables
 
@@ -35,7 +35,7 @@ Limit all comparison, summary, and prose-plus-formula tables to three columns (`
 
 ### Typography, Internal Hygiene, and Rendering Honesty
 
-Use backticks only for code identifiers, commands, paths, and literal values. Use `$...$` for math variables and numbers. Escape parentheses in external URLs as `%28` and `%29`.
+Use backticks only for code identifiers, commands, paths, and literal values. Use `$...$` for math variables and numbers. Write currency with ISO codes (`USD 100,000`) or words (`50 billion dollars`)—never use `$` or `\$` for money. Escape parentheses in external URLs as `%28` and `%29`.
 
 Never write internal authoring metadata (`/tmp`, `"verified with python3 in /tmp"`, `"scratch check"`, or rubric IDs) inside student-facing `.md` notes. Report verification results and honest rendering status only in chat.
 

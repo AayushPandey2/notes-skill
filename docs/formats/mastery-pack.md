@@ -4,7 +4,7 @@
 
 ## Instructions
 
-Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions. Keep definitions, model families, and symbols inside parent-chapter scope. Never test untaught architectures unless the parent chapter teaches them first. Explain any secondary deferred term in one sentence inline. Use fresh inputs, cases, and scenarios in every problem. Never copy worked examples or end-of-chapter exercise theses from the chapter or lab. Never introduce untaught syntax.
+Open with matching YAML frontmatter, `# <Topic> — Cheatsheet & Interview Q&A`, and a navigation callout linking only verified companions. Keep every method, derivative, historical fact, causal mechanism, comparison, and symbol strictly inside parent-chapter scope. Cross-check every Q&A, scope limit, and challenge term against the parent chapter so zero untaught mechanisms appear. Use fresh inputs, cases, and scenarios in every problem. Never copy worked examples or end-of-chapter exercise theses from the chapter or lab. Never introduce untaught syntax.
 
 Include three focused sections:
 
@@ -12,7 +12,7 @@ Include three focused sections:
 2. **Minimum 15 Adaptive Q&A and Applied Items:** Write **at least 15 distinct questions** split across theory and practice. Match the theory-to-practice ratio to the subject. Use ~30% theory / 70% practice for Math or CS, ~50/50 for Physics or ECE, and ~70/30 for Humanities. Include at least two distinct applied problems per covered chapter. Omit empty difficulty tiers and compute ranges from actual IDs.
 3. **Full Exam-Style Model Answers:** Put every answer inside a collapsed `> [!success]- Answer` fold with every interior line prefixed by `>`. Match depth to question type:
    - *Numerical / Math:* Givens -> Formula & conditions -> Vertical `aligned` steps -> `\boxed{...}` final value with units -> Sanity check.
-   - *Code / CS:* Approach -> Complete runnable code -> Execution trace & `stdout` -> Complexity & edge cases.
+   - *Code / CS:* Approach -> Complete guarded code (`bool`, `isfinite`, bounds) -> Execution trace & `stdout` -> Complexity & edge cases.
    - *Theory / Humanities:* Clear thesis -> Causal mechanism or primary evidence -> Concrete example or counterexample -> Scope limit or objection.
 
 ## Examples
