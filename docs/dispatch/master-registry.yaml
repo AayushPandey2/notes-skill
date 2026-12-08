@@ -16,12 +16,12 @@ artifact_policy:
   M1:
     default: theory_bundle
     bundle_members: [theory, mastery_pack]
-    conditional_members: {experimental_lab: topic_practical_eligibility}
+    conditional_members: {experimental_lab: explicit_request_only}
     multi_branch: moc_plus_bundle_per_subtopic
   M2:
     default: theory_bundle
     bundle_members: [theory, mastery_pack]
-    conditional_members: {experimental_lab: topic_practical_eligibility}
+    conditional_members: {experimental_lab: explicit_request_only}
     multi_branch: moc_plus_bundle_per_subtopic
   M3: {default: single_artifact}
   M4: {default: single_artifact}

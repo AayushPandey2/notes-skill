@@ -20,7 +20,7 @@ Verify standalone code and math in `/tmp` when safe runtimes exist. Otherwise la
 3. Teach plain-English intuition before formal symbols or notation.
 4. Allow zero forward references to untaught symbols, terms, or code tokens.
 5. Keep core intuition and objective proofs visible; fold >10-line extras inside `> [!example]- Deep Dive: <Title>`.
-6. Add 2 to 7 purposeful visuals per `deep` note using open-web rasters or `mermaid`.
+6. Scale purposeful visuals to topic need (7 to 12+ in visually rich notes; skip pure symbolic math) using open-web rasters or `mermaid`.
 7. Format spotless `$$` and `aligned` math and verify values in `/tmp`.
 8. Adapt strictly to the 4 domain archetypes and enforce non-STEM isolation.
 9. Make notes self-contained with prerequisite bridges, a 3-tier ladder, a Recognition Matrix, and a Recall Card.

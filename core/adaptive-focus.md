@@ -31,7 +31,7 @@ Explain unfamiliar syntax before use. Validate lengths and shapes (`ValueError` 
 
 ### Companion Lab Eligibility and Overlays
 
-Include [experimental-lab.md](../docs/formats/experimental-lab.md) only when practical objectives exist. Omit labs automatically on conceptual humanities and keep analytical exercises in [mastery-pack.md](../docs/formats/mastery-pack.md).
+Generate [experimental-lab.md](../docs/formats/experimental-lab.md) ONLY when explicitly requested (`explicit_request_only`), emitting zero links when omitted. When requested, use Blueprint A (single stack) for coding topics and Blueprint B (zero-code analytical solving) for Math, Physics, or analytical ECE. Keep analytical exercises in [mastery-pack.md](../docs/formats/mastery-pack.md) by default.
 
 Load [ece-circuits.md](../docs/overlays/ece-circuits.md) for circuits or electronics. Load [safety.md](../docs/overlays/safety.md) for security, chemistry, biology, or physical apparatus topics.
 
@@ -39,12 +39,12 @@ Load [ece-circuits.md](../docs/overlays/ece-circuits.md) for circuits or electro
 
 ### Archetype Routing and Side-by-Side Mapping
 
-| Topic | Archetype | Lab Eligible | Overlay |
+| Topic | Archetype | Explicit Lab Blueprint | Overlay |
 |---|---|---|---|
-| Integration by parts | Math | Yes (workshop) | None |
-| C pointers | CS / Systems | Yes (code lab) | None |
-| Op-amp amplifier | Science / Empirical | Yes (circuit lab) | [ece-circuits.md](../docs/overlays/ece-circuits.md) |
-| Constitutional law | Humanities / Conceptual | No (omit lab) | None |
+| Integration by parts | Math | Blueprint B (zero-code) | None |
+| C pointers | CS / Systems | Blueprint A (`C11`) | None |
+| Op-amp amplifier | Science / Empirical | Blueprint B (zero-code) | [ece-circuits.md](../docs/overlays/ece-circuits.md) |
+| Constitutional law | Humanities / Conceptual | Omit lab | None |
 
 ```python
 # Equation: z = w^T x + b -> Validate lengths before computing dot product

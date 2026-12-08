@@ -22,6 +22,17 @@ Resolve the active mode first and never cross its boundaries:
 
 Source limits override default bundle plans. If `R-S0` omits exercises or labs, omit unsupported companion files and disclose the limit. Under `R-S2`, label added prerequisites as `[Educational Addition — Prerequisite Bridge]`.
 
+### Discipline Research Flow
+
+Follow the matching research flow by subject (under `R-S1`–`R-I`):
+
+1. **CS, Coding, ML, and Frameworks (3-Stage Flow):**
+   - **Stage 1 — Official Documentation First:** Consult the official documentation or user guide first (`scikit-learn`, PyTorch, MDN, React, C++ Reference, FastAPI, PostgreSQL). Extract idiomatic code, API behavior, and workflows directly from official docs.
+   - **Stage 2 — Key Research Papers:** Check whether a foundational paper exists that learners should know, and cite its core insight.
+   - **Stage 3 — General Web Search:** Supplement intuition, comparisons, and annotated diagrams from trusted open-web pages.
+2. **ECE / EEE:** Check official datasheets and application notes first ONLY when hardware or component limits apply. Otherwise use authoritative textbooks and web sources.
+3. **Mathematics and All Other Subjects:** Research directly from authoritative textbooks and web sources (OpenStax, MIT OCW, HyperPhysics, SEP, primary texts) without forced doc steps.
+
 ### Claim Verification and Contradictions
 
 Search snippets never verify a claim. Inspect the actual supporting passage and cite exact locators (`page`, `section`, `timestamp`, or deep URL without bare root domains). Verify exact installment, essay, or opinion numbers when attributing quotes from multi-part primary series.

@@ -6,7 +6,7 @@
 
 ### Headings and Navigation
 
-Use one `# Title` heading per note. Use `H2` to `H4` in strict order without skipping levels. Keep headings unique, in Title Case, and free of raw `$` math or `__dunder__` tokens.
+Use one `# Title` heading per note. Use `H2` to `H4` in strict order without skipping levels. Keep headings and callout title lines (`> [!type] Title`) unique, in Title Case, and free of raw `$` math or `__dunder__` tokens.
 
 For long notes, add a clickable Table of Contents below `## Learning Objectives`. Use `[[#Heading]]` wikilinks instead of numbered prose section pointers, and check anchors against final headings.
 
@@ -24,6 +24,8 @@ Keep intuition, core results, and declared learning-objective proofs visible. Pl
 
 Use the callout hierarchy consistently. Reserve `[!info]` for definitions, `[!warning]` for traps, `[!example]- Deep Dive:` for optional depth, `[!hint]-` for nudges, and `[!success]-` for solutions.
 
+Place a collapsed `> [!example]- Code Breakdown: <Concise Title>` callout immediately beneath every unfolded programming code block (excluding `mermaid`, `stdout`, and `text` blocks). Explain each key line, parameter, and function, why it exists, and why alternatives were not chosen. Quote every interior line (including blank lines) with `>`. Inside a collapsed `> [!success]- Answer` or `> [!success]- Solution` fold, keep the code block, its verified `stdout`, and a bold `**Code Breakdown:**` bulleted list inside that parent `>` fold so zero answers or spoiler titles leak outside. Follow every unfolded runnable script with its exact verified `stdout` block (verified in `/tmp` without leaking `/tmp` inside notes).
+
 Present inline misconceptions in one 4-part structure:
 
 1. **Wrong belief:** State the common error clearly.
@@ -37,7 +39,7 @@ Limit all comparison, summary, and prose-plus-formula tables to three columns (`
 
 Use backticks only for code identifiers, commands, paths, and literal values. Use `$...$` for math variables and numbers. Write currency with ISO codes (`USD 100,000`) or words (`50 billion dollars`)—never use `$` or `\$` for money. Escape parentheses in external URLs as `%28` and `%29`.
 
-Never write internal authoring metadata (`/tmp`, `"verified with python3 in /tmp"`, `"scratch check"`, or rubric IDs) inside student-facing `.md` notes. Report verification results and honest rendering status only in chat.
+Never write internal authoring metadata (`/tmp`, `"verified with python3 in /tmp"`, `"scratch check"`, or rubric IDs) inside student-facing `.md` notes. Scrub all draft trial arithmetic and self-correction markers (`Wait:`, inline `?` guesses) from hints, derivations, and solutions before saving. For iterative clamp-and-redistribute algorithms, label any closed-form ratio strictly for unfrozen items or write the multi-pass rule explicitly. Report verification results and honest rendering status only in chat.
 
 If the learner requests a reflection footer, add a plain Markdown closing section. Include key takeaways, one open question, and verified links.
 

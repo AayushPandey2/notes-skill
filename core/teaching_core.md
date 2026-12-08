@@ -6,7 +6,7 @@
 
 ### Depth-Preservation Guard
 
-Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section depth. Teach every concept named in `## Learning Objectives` and every heading completely inside that section. Close every learning derivation at the trainable target parameters, and fulfill every forward promise. Solve or directly answer the opening motivating scenario inside the chapter; never leave an opening hook unresolved.
+Keep full chapter length, complete derivations, and unhurried explanations in every `deep` note. Match late-section worked depth to early-section depth. Teach every concept named in `## Learning Objectives` and every heading completely inside that section, and either work an example or state an explicit scope limit for every taxonomy case listed in tables. Close every learning derivation at the trainable target parameters, and fulfill every forward promise. Solve or directly answer the opening motivating scenario inside the chapter; never leave an opening hook unresolved.
 
 If an objective asks to *"distinguish"* or *"compare"* items, include a table contrasting every named item. Never settle for a passing mention.
 
@@ -14,7 +14,7 @@ If an objective asks to *"distinguish"* or *"compare"* items, include a table co
 
 Explain what each equation or code block computes in plain English before displaying it. Expand every acronym and define every term, signal, symbol, and numeral-base rule at or before first use, including inside Prerequisites, tables, and `> [!example]- Deep Dive:` folds. Bridge explicitly from scalar examples to matrix or spectral notation before writing operator bounds. Match every `> [!example]- Deep Dive:` title to the exact principle proved inside its body. If a deep-dive term exceeds the learner's level, gloss it in plain English or use a beginner proof.
 
-Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"it is easy to see"`, or `"recall that..."`. Introduce one new abstraction per subsection. End each `##` section with one bridge sentence motivating the next section.
+Ban shortcuts such as `"obviously"`, `"trivially"`, `"simply"`, `"naturally"`, `"it is easy to see"`, or `"recall that..."`. Introduce one new abstraction per subsection. End each `##` section with one bridge sentence motivating the next section.
 
 ### Five Zero-Tab Self-Containment Anchors
 
@@ -28,7 +28,7 @@ Keep essential practice, worked examples, and core code inside the main `deep` n
 
 ### Pause and Predict Plus Expert Anchors
 
-Keep checkpoints and *Pause and Predict* prompts visible at top level, and follow each with a sibling top-level `> [!success]- Answer` fold (never nested inside another callout). Leave zero unanswered questions.
+Keep checkpoints and at least two *Pause and Predict* prompts (including non-visual prompts before major equations or outputs) visible at top level, and follow each with a sibling top-level `> [!success]- Answer` fold (never nested inside another callout). Leave zero unanswered questions.
 
 Include one real-system mapping showing concrete objects, operations, and model limits. Add a 2-sentence *Practitioner Heuristic* for each major topic.
 

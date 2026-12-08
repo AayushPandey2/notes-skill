@@ -8,9 +8,9 @@ Enforce mechanical visual bans via [deny-rules.json](../config/deny-rules.json) 
 
 ### Multi-Visual Balance and Placement
 
-Include **2 to 7 purposeful visuals inside every `deep` chapter** when source rules permit visuals. Never count two images across a series as sufficient. Use 2 to 3 visuals for focused topics, and 4 to 7 for geometric, systems, ML, physics, or engineering chapters.
+Scale visual density to topic need inside every `deep` chapter—never fill an artificial quota. Use **7 to 12+ purposeful visuals** in visually rich, multi-concept, architectural, physical, or beginner-new chapters. Teach directly through every image.
 
-Never fill this quota with workflow Mermaids alone. Never replace ray diagrams, wavefronts, curves, circuits, energy levels, or geometric plots with text-only Mermaid boxes. Use verified open-web rasters for physical, spatial, and curve concepts. Place each visual beside the concept it explains, never bunched in the intro.
+Each image must explain a distinct new concept, geometry, or aspect; never include two visuals for the same idea. Skip images for pure symbolic topics (such as pure symbolic algebra) when equations and tables explain more clearly, and skip purely biographical portraits that teach no mechanism or historical artifact detail. Never replace ray diagrams, circuits, curves, architectures, or spatial geometry with text-only Mermaid boxes. Place every visual beside the concept it explains, never bunched in the intro.
 
 ### Open-Web Raster Selection and Scope Lock
 
@@ -24,9 +24,9 @@ Never embed a missing local path. Reject wrong-scope, unlabeled, blurry, or wate
 
 ### Mermaid Diagram Rules
 
-Reserve `mermaid` strictly for workflows, states, and decision trees. Check flowcharts chronologically so preprocessing precedes execution, and tuning follows fitting. Match every diagram branch order, tolerance/config guard, and edge condition verbatim against implemented control flow.
+Reserve `mermaid` strictly for workflows, states, and decision trees. Check flowcharts chronologically so preprocessing precedes execution, and tuning follows fitting. Verify every branch order, loop back-edge termination or `null` guard, compound condition, and exit path verbatim against implemented control flow. Match every diagram state and identifier strictly to the local section's code rather than later modules.
 
-Default to `flowchart TD` for four or more nodes; use `flowchart LR` for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX, and limit lateral fan-out so mobile diagrams stay legible (`<= 700px` wide). Wrap labels with punctuation in double quotes.
+Always use `flowchart TD` for four or more nodes; never use `flowchart LR` with four or more nodes. Use `flowchart LR` only for two or three nodes. Keep labels to 2–5 plain Unicode words without HTML tags or raw ASCII-TeX, use uniform node shapes across sibling leaves, label bypass and return edges explicitly, and limit lateral fan-out so mobile diagrams stay legible (`<= 700px` wide). Wrap labels with punctuation in double quotes.
 
 Every threshold diamond (`>` or `<`) must cover equality (`=`) explicitly. Use three branches (`>`, `=`, `<`) or `>=` and `<`. Keep compound (`and`/`or`) decision conditions mutually exclusive using explicit disqualifiers. In diagnostic decision trees, branch on normalized ratios or state regime preconditions before specialized fixes. Match adjacent prose counts and labels to exact diagram nodes. Place diagrams after defining all depicted terms.
 
@@ -36,7 +36,7 @@ Frame every raster figure and Mermaid diagram—including code pipelines—in th
 
 1. **Setup:** Write a 1-line setup naming what to inspect and any axis mapping.
 2. **Visual and caption:** Show the embed or `mermaid` block with `*Figure N. <Caption>.*` and source link. Wrap captions in one outer `*...*` pair without breaking italics around inline math.
-3. **Walkthrough and answer:** Explain visible landmarks, ask one check on printed labels, and follow immediately with `> [!success]- Answer`.
+3. **Walkthrough and answer:** Explain visible landmarks, ask one check strictly on printed landmarks and already-defined identifiers (no forward-referenced IDs), and follow immediately with `> [!success]- Answer`.
 
 If web search fails, refine queries, use Mermaid, use tables or equations, write clear prose, and log the gap.
 

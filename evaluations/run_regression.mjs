@@ -124,7 +124,7 @@ try {
   if(process.argv.includes('--arch')) {
     check('M1/M2 registry has conditional labs rather than compulsory bundle labs',()=>{
       const r=read('docs/dispatch/master-registry.yaml');
-      assert.equal((r.match(/conditional_members: \{experimental_lab: topic_practical_eligibility\}/g)||[]).length,2);
+      assert.equal((r.match(/conditional_members: \{experimental_lab: explicit_request_only\}/g)||[]).length,2);
       assert.ok(!r.includes('bundle_members: [theory, experimental_lab,'));
     });
     check('refactored format paths, deny rules, and companion rubrics resolve cleanly',()=>{

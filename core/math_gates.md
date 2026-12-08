@@ -18,7 +18,7 @@ Match math depth to the learning objective without forcing equations onto concep
 
 Climb the concrete-to-abstract ladder before introducing general notation. Give a plain-language goal, a small example, and operator meanings first. Never stack more than two consecutive display equations without an intervening numerical check.
 
-Define every symbol, unit, sign convention, and domain constraint before first use. Never preview derived symbols or equations inside early intuition blocks or prerequisites before defining them. Extract every symbol—including subscripted widths and derived constants—from all equations, prose, tables, and exercises into `## Notation Reference` without overloading letters.
+Define every symbol, unit, sign convention, and domain constraint before first use. Never preview derived symbols or equations inside early intuition blocks or prerequisites before defining them. Extract every symbol—including subscripted widths, derived constants, and companion variables—across the main note and companions into `## Notation Reference` without overloading letters across domains. Show the explicit differentiated or substituted expression in every verification check, including radical forms.
 
 Derive composite shortcuts from basic laws before using them. Show every non-trivial rearrangement, log or exponent identity, sign cancellation, and calculus step as explicit vertical `aligned` lines. Show a 2-to-3-line derivation for every numerical-stability identity used in code. Never jump from setup straight to the final expression, and keep objective proofs visible.
 
@@ -26,7 +26,7 @@ Derive composite shortcuts from basic laws before using them. Show every non-tri
 
 Put opening and closing `$$` delimiters on separate lines. Place strictly **one equation** inside each `$$ ... $$` block, or one step per `\\` row inside `aligned`. Never pack two formulas on one line separated by `,`, `;`, or `\qquad`.
 
-Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap the complete final RHS result in `\boxed{...}`—never box only one addend or factor. Keep `=`, `\approx`, and inequality operators outside the box.
+Wrap every standalone display formula in `\boxed{...}` on its own `$$` block. In multi-step `aligned` derivations, wrap the complete final RHS result in `\boxed{...}`—never box only one addend or factor. Keep `=`, `\approx`, and inequality operators outside the box, and NEVER place `&` alignment tabs or `\\` breaks inside `\boxed{...}`.
 
 Keep each `aligned` row under 50 rendered characters in prose and under 42 characters inside callouts. Place at most two small matrices on one row. Use `\frac` instead of `\tfrac` inside display blocks.
 
@@ -42,7 +42,7 @@ Verify every asymptotic term (*linear*, *quadratic*, *exponential*) and $O(\cdot
 
 When teaching multi-sample averaging, regularization, or multi-parameter updates, include a concrete multi-sample ($n > 1$) worked example.
 
-If Python runs safely, verify every literal printed number, inline arithmetic difference, binary/decimal unit divisor (`1024` versus `1000`), bound, and intermediate derivation step at asymmetric inputs. Test iterative bound solvers against closed-form formulas at boundary thresholds, and test sensitivity formulas at `<= 5%` perturbations. Otherwise note static review only in chat.
+If Python runs safely, verify every literal printed number, inline arithmetic difference, rate or scale multiplier ratio, binary/decimal unit divisor (`1024` versus `1000`), bound, and intermediate derivation step at asymmetric inputs. Test iterative bound solvers against closed-form formulas at boundary thresholds, and test sensitivity formulas at `<= 5%` perturbations. Otherwise note static review only in chat.
 
 ## Examples
 

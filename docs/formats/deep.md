@@ -6,7 +6,7 @@
 
 ### Default Comprehensive Structure (`M1`)
 
-Emit a self-contained learning chapter covering motivation, foundations, mechanisms, derivations, worked examples, edge cases, and practice. Default to a topic bundle containing the theory note, [mastery-pack.md](mastery-pack.md), and conditional [experimental-lab.md](experimental-lab.md), adding symmetric `Companion Navigation` wikilinks across all generated files. If the user asks for a single file or strict sources omit exercises, omit unrequested companions.
+Emit a self-contained learning chapter covering motivation, foundations, mechanisms, derivations, worked examples, edge cases, and practice. Default to a topic bundle containing the theory note and [mastery-pack.md](mastery-pack.md), adding [experimental-lab.md](experimental-lab.md) ONLY on explicit request, with symmetric `Companion Navigation` wikilinks across generated files. If the user asks for a single file or strict sources omit exercises, omit unrequested companions.
 
 Open with a motivating scenario and plain-language core idea before `## Learning Objectives` and a clickable Table of Contents. Follow this **interleaved intuition-first sequence** (never stack three or more formal math sections before the first concrete numerical example):
 
