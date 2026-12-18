@@ -1023,12 +1023,11 @@ flowchart TD
 </td>
 <td valign="top">
 
-### <img src="https://api.iconify.design/lucide/settings.svg?color=%23FBBF24" width="22" alt=""/> Development
+### <img src="https://api.iconify.design/lucide/settings.svg?color=%23FBBF24" width="22" alt=""/> Registry & Validation
 
 - [Policy registry](docs/dispatch/policy-registry.yaml)
 - [Master registry](docs/dispatch/master-registry.yaml)
 - [Bundle validator](evaluations/validate_bundles.py)
-- [Changelog](CHANGELOG.md)
 
 </td>
 </tr>

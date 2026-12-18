@@ -73,7 +73,7 @@ function readSkillMeta(repoRoot) {
   }
   return {
     name: "scriptorium",
-    version: "2.1.0-rc.1",
+    version: "1.0.0",
     description: "Create and organize Obsidian learning notes with Scriptorium (/scribe-notes and /scribe-setfolder).",
   };
 }
@@ -471,7 +471,7 @@ function buildProfile(repoRoot, outputDir, profile) {
 
   const manifest = {
     package_name: meta.name || "scriptorium",
-    version: meta.version || "2.1.0-rc.1",
+    version: meta.version || "1.0.0",
     distribution_profile: profile,
     source_commit: commit,
     commands: listCommands(repoRoot),
